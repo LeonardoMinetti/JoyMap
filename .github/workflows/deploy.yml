@@ -28,7 +28,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: bash scripts/build-pages.sh /JoyMap/
+      - run: bash scripts/build-pages.sh /
       - uses: actions/upload-pages-artifact@v3
         with:
           path: pages-dist

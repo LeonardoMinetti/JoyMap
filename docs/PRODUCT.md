@@ -2,8 +2,8 @@
 
 **JoyMap** é uma plataforma para quem indica lugares (criadores de conteúdo) transformarem essas indicações num **mapa público, com a sua identidade**, para usar na bio. Quem segue explora o mapa e salva lugares. Restaurantes veem quem os indica.
 
-- **Demonstração (sem servidor, dados fictícios):** https://leonardominetti.github.io/JoyMap/
-- **Página de vendas para restaurantes:** https://leonardominetti.github.io/JoyMap/para-restaurantes
+- **Demonstração (sem servidor, dados fictícios):** https://joymap.com.br/
+- **Página de vendas para restaurantes:** https://joymap.com.br/para-restaurantes
 - Código: Vite + React (`web/`), servidor Hono + SQLite (`server/`), testes `node --test` (`tests/`).
 
 > **Estado do projeto:** MVP/protótipo funcional. O servidor existe e é testado, mas ainda **não está hospedado**. A demonstração publicada roda só no navegador. Pagamento, conexão oficial com Instagram/TikTok e login com Google estão descritos abaixo como "ainda não reais".

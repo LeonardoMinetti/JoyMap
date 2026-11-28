@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Gera a versão estática (sem servidor) para o GitHub Pages em ./pages-dist
-# Uso: scripts/build-pages.sh [/subcaminho/]   (padrão: /JoyMap/)
+# Uso: scripts/build-pages.sh [/subcaminho/]   (padrão: /, o domínio joymap.com.br)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-BASE="${1:-/JoyMap/}"
+BASE="${1:-/}"
 OUT="$PWD/pages-dist"
 VITE_STATIC=1 WAGLI_BASE="$BASE" WAGLI_OUT="$OUT" npx vite build web
 

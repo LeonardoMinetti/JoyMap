@@ -4,7 +4,7 @@
 
 Food and travel recommendations get lost in a social feed. JoyMap gathers them in one map that fits in a bio link: followers explore and save places, and restaurants can see who recommends them.
 
-[**Open the example map**](https://leonardominetti.github.io/JoyMap/@demo) · [Website](https://leonardominetti.github.io/JoyMap/) · [For restaurants](https://leonardominetti.github.io/JoyMap/para-restaurantes)
+[**Open the example map**](https://joymap.com.br/@demo) · [Website](https://joymap.com.br/) · [For restaurants](https://joymap.com.br/para-restaurantes)
 
 > **Status:** working prototype. The public demo runs entirely in the browser with illustrative data. The server is written and tested but not hosted yet, and there are no real payments or social network connections. The interface is in Brazilian Portuguese.
 
