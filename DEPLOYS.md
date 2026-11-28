@@ -89,3 +89,4 @@ Os deploys anteriores a esta convenção (repositório antigo `wagli-demo`) não
 | 081 | 2026-11-28 17:46 | ajuste | correcoes de seguranca: nome no mapa, links e acesso admin | `deploy/ajuste/081-correcoes-de-seguranca-nome-no-mapa-lin` |
 | 082 | 2026-11-28 17:53 | ajuste | correcoes de seguranca: plano premium e candidatura confirmada | `deploy/ajuste/082-correcoes-de-seguranca-plano-premium-e-c` |
 | 083 | 2026-11-28 17:58 | ajuste | correcoes de seguranca: limite de pedidos e conferencia de imagens | `deploy/ajuste/083-correcoes-de-seguranca-limite-de-pedidos` |
+| 084 | 2026-11-28 19:39 | docs | README para visitantes, com telas | `deploy/docs/084-readme-para-visitantes-com-telas` |
