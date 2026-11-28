@@ -310,7 +310,7 @@ test('símbolo próprio passa por aprovação; domínio próprio só ativa com C
 
   assert.equal((await call(app, s.cookie, '/api/creator/cover', 'PUT', { mime: 'text/html', data: 'AAAA' })).status, 400)
   assert.equal((await call(app, s.cookie, '/api/creator/cover', 'PUT', { mime: 'image/png', data: Buffer.alloc(700 * 1024).toString('base64') })).status, 400)
-  assert.equal((await call(app, s.cookie, '/api/creator/cover', 'PUT', { mime: 'image/png', data: Buffer.from('png').toString('base64') })).status, 200)
+  assert.equal((await call(app, s.cookie, '/api/creator/cover', 'PUT', { mime: 'image/png', data: Buffer.from('\x89PNG\r\n\x1a\n', 'latin1').toString('base64') })).status, 200)
 })
 
 test('mapa de demonstração: público, sem login, sem dados inventados sobre lugares e slug reservado', async () => {

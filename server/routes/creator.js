@@ -6,6 +6,7 @@ import { sanitizeTheme, sanitizeSvg, accentProblem } from '../theme.js'
 import { RESERVED, j, placeKey } from '../lib.js'
 import { cleanGoogleUrl, cleanInstagramUrl, cleanPostUrl } from '../placelinks.js'
 import { cleanStops } from '../stops.js'
+import { isImage } from '../limits.js'
 import { cleanOffer, cleanVideoUrl } from '../offers.js'
 import { cleanHours } from '../hours.js'
 import { can, minTier, limitStats, roomFor, CAPS, tierOf, effectiveTier } from '../plans.js'
@@ -43,7 +44,8 @@ export default function creatorRoutes(app, x) {
   })
   cr.put('/accounts', async (c) => {
     const b = await c.req.json().catch(() => ({}))
-    const col = { instagram: 'instagram_state', tiktok: 'tiktok_state' }[b.network]
+    const cols = { instagram: 'instagram_state', tiktok: 'tiktok_state' }
+    const col = Object.hasOwn(cols, b.network) ? cols[b.network] : null
     if (!col || !['none', 'skipped', 'revoked'].includes(b.state)) return c.json({ error: 'dados' }, 400)
     db.prepare(`UPDATE creators SET ${col}=? WHERE id=?`).run(b.state, me(c).id)
     return c.json({ ok: true })
@@ -246,8 +248,7 @@ export default function creatorRoutes(app, x) {
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(b.mime)) return c.json({ error: 'formato' }, 400)
     const buf = Buffer.from(String(b.data || ''), 'base64')
     if (!buf.length || buf.length > 400 * 1024) return c.json({ error: 'tamanho' }, 400)
-    const magic = buf.subarray(0, 4).toString('latin1'), jpg = buf[0] === 0xff && buf[1] === 0xd8, png = magic === '\x89PNG', webp = magic === 'RIFF'
-    if (!(jpg || png || webp)) return c.json({ error: 'formato' }, 400)
+    if (!isImage(buf, b.mime)) return c.json({ error: 'formato' }, 400)
     const id = Number(c.req.param('id')), v = Date.now()
     db.prepare('INSERT INTO place_media(place_id,creator_id,mime,data) VALUES (?,?,?,?) ON CONFLICT(place_id) DO UPDATE SET mime=excluded.mime, data=excluded.data').run(id, me(c).id, b.mime, buf)
     db.prepare('UPDATE places SET photo_v=? WHERE id=?').run(v, id)
@@ -268,6 +269,7 @@ export default function creatorRoutes(app, x) {
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(b.mime)) return c.json({ error: 'formato' }, 400)
     const buf = Buffer.from(String(b.data || ''), 'base64')
     if (!buf.length || buf.length > 600 * 1024) return c.json({ error: 'tamanho' }, 400)
+    if (!isImage(buf, b.mime)) return c.json({ error: 'formato' }, 400)
     db.prepare('INSERT INTO media(creator_id,mime,data) VALUES (?,?,?) ON CONFLICT(creator_id) DO UPDATE SET mime=excluded.mime, data=excluded.data').run(me(c).id, b.mime, buf)
     return c.json({ ok: true })
   })

@@ -93,3 +93,28 @@ test('plano Grátis: restaurar lugar removido não fura o limite, e rebaixar enc
   await me('/api/creator/trial', 'POST', {}) // pedir de novo não reabre o teste
   assert.equal((await (await me('/api/me')).json()).creator.plan.tier, 'free')
 })
+
+test('limite de pedidos: por e-mail e por IP, sem confiar no X-Forwarded-For', async () => {
+  const app = createApp(openDb(':memory:'), { dev: true })
+  for (let i = 0; i < 5; i++) assert.equal((await send(app, '/api/auth/request', { email: 'a@x.com' })).status, 200)
+  assert.equal((await send(app, '/api/auth/request', { email: 'a@x.com' })).status, 429)
+  const forged = (i) => app.request('/api/auth/request', { method: 'POST', headers: { 'X-Forwarded-For': `10.0.0.${i}` }, body: JSON.stringify({ email: `p${i}@x.com` }) })
+  let last
+  for (let i = 0; i < 20; i++) last = await forged(i)
+  assert.equal(last.status, 429)
+})
+
+test('envio grande é recusado e a capa precisa ser mesmo a imagem declarada', async () => {
+  const db = openDb(':memory:')
+  const app = createApp(db, { dev: true, minFollowers: 0, adminEmail: 'admin@x.com', geocode: false })
+  const { me } = await creatorAndAdmin(app, db)
+  const big = JSON.stringify({ details: 'x'.repeat(1100000) })
+  assert.equal((await app.request('/api/report', { method: 'POST', headers: { 'Content-Length': String(big.length) }, body: big })).status, 413)
+  assert.equal((await app.request('/api/report', { method: 'POST', headers: { 'Transfer-Encoding': 'chunked' }, body: big })).status, 411)
+  const cover = (mime, text) => me('/api/creator/cover', 'PUT', { mime, data: Buffer.from(text, 'latin1').toString('base64') })
+  assert.equal((await cover('image/png', '<script>alert(1)</script>')).status, 400)
+  assert.equal((await cover('image/png', '\xff\xd8\xff\xe0')).status, 400)
+  assert.equal((await cover('image/jpeg', '\xff\xd8\xff\xe0')).status, 200)
+  assert.equal((await app.request('/api/config')).headers.get('x-content-type-options'), 'nosniff')
+  assert.equal((await me('/api/creator/accounts', 'PUT', { network: 'constructor', state: 'none' })).status, 400)
+})

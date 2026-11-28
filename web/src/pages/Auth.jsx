@@ -122,7 +122,7 @@ function EmailForm({ kind, criar, voltar }) {
       if (!(await isOwner(email))) { setErr('Na demonstração, o acesso por e-mail está liberado só para contas autorizadas.'); return }
       setSent({ demo: true }); setWait(30); return
     }
-    try { setSent(await api('/auth/request', { method: 'POST', body: kind === 'explorador' ? { email, next: 'viewer', back: voltar } : kind === 'restaurante' ? { email, next: 'restaurante' } : { email } })); setWait(30) } catch (x) { setErr(x.message === 'email_invalido' ? 'Digite um e-mail válido.' : 'Não foi possível enviar. Tente de novo.') }
+    try { setSent(await api('/auth/request', { method: 'POST', body: kind === 'explorador' ? { email, next: 'viewer', back: voltar } : kind === 'restaurante' ? { email, next: 'restaurante' } : { email } })); setWait(30) } catch (x) { setErr(x.message === 'muitas_tentativas' ? 'Muitos pedidos seguidos. Espere 15 minutos e tente de novo.' : x.message === 'email_invalido' ? 'Digite um e-mail válido.' : 'Não foi possível enviar. Tente de novo.') }
   }
   const openDemo = async () => { await api('/auth/demo-admin', { method: 'POST' }); await reload() }
 
@@ -178,7 +178,7 @@ function ApplyForm({ me, voltar }) {
       if (r.status === 'confirmar_email') setConfirm(r)
       else { await reload(); navigate('/candidatura/enviada') }
     } catch (x) {
-      setErr({ email_invalido: 'Digite um e-mail válido.', handle_invalido: 'Use só letras, números, ponto e sublinhado no @.', tiktok_invalido: 'O @ do TikTok parece inválido.', aceite_obrigatorio: 'É preciso aceitar os Termos e a Política de Privacidade.', ja_existe: 'Já existe uma conta com este e-mail.', handle_em_uso: 'Este @ já tem uma conta.' }[x.message] || 'Não foi possível enviar. Tente de novo.')
+      setErr({ email_invalido: 'Digite um e-mail válido.', handle_invalido: 'Use só letras, números, ponto e sublinhado no @.', tiktok_invalido: 'O @ do TikTok parece inválido.', aceite_obrigatorio: 'É preciso aceitar os Termos e a Política de Privacidade.', muitas_tentativas: 'Muitos pedidos seguidos. Espere 15 minutos e tente de novo.', ja_existe: 'Já existe uma conta com este e-mail.', handle_em_uso: 'Este @ já tem uma conta.' }[x.message] || 'Não foi possível enviar. Tente de novo.')
     } finally { setBusy(false) }
   }
   if (confirm) return (

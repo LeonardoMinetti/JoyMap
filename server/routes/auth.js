@@ -43,6 +43,8 @@ export default function auth(app, x) {
     if (!HANDLE.test(handle)) return c.json({ error: 'handle_invalido' }, 400)
     if (tiktok && !HANDLE.test(tiktok)) return c.json({ error: 'tiktok_invalido' }, 400)
     if (!b.acceptTerms) return c.json({ error: 'aceite_obrigatorio' }, 400)
+    const blocked = x.tooMany(c, 'access') || x.tooMany(c, 'email', email)
+    if (blocked) return blocked
     const data = { handle, tiktok, acceptedAt: new Date().toISOString() }
 
     // quem já está dentro com este e-mail não precisa confirmar de novo
@@ -67,6 +69,9 @@ export default function auth(app, x) {
     const { email, next, back } = await c.req.json().catch(() => ({}))
     const e = String(email || '').trim().toLowerCase()
     if (!EMAIL.test(e)) return c.json({ error: 'email_invalido' }, 400)
+    const blocked = x.tooMany(c, 'access') || x.tooMany(c, 'email', e)
+    if (blocked) return blocked
+    db.prepare('DELETE FROM login_tokens WHERE expires_at<?').run(Date.now())
     const token = randomBytes(24).toString('hex')
     db.prepare('INSERT INTO login_tokens(hash,email,expires_at) VALUES (?,?,?)').run(sha(token), e, Date.now() + 15 * 60000)
     const dest = next === 'restaurante' ? '&next=restaurante' : next === 'viewer' ? `&next=viewer${safeBack(back) ? `&back=${encodeURIComponent(safeBack(back))}` : ''}` : next === '/voo' ? '&next=voo' : ''

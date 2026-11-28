@@ -14,7 +14,7 @@ function LoginBox() {
   const [err, setErr] = useState('')
   const send = async (e) => {
     e.preventDefault(); setErr('')
-    try { setSent(await api('/auth/request', { method: 'POST', body: { email, next: '/voo' } })) } catch { setErr('Digite um e-mail válido.') }
+    try { setSent(await api('/auth/request', { method: 'POST', body: { email, next: '/voo' } })) } catch (x) { setErr(x.message === 'muitas_tentativas' ? 'Muitos pedidos seguidos. Espere 15 minutos e tente de novo.' : 'Digite um e-mail válido.') }
   }
   if (sent) return <div className="card col" style={{ maxWidth: 460 }}><b className="d s26">Link enviado</b><p className="mut sm">Abra o e-mail enviado para <b>{email}</b> e toque no botão. O link vale por 15 minutos.</p>{sent.devLink && <p className="note">Modo desenvolvimento: <a href={sent.devLink} style={{ fontWeight: 700 }}>abrir o link de acesso</a></p>}</div>
   return (

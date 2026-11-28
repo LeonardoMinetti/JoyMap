@@ -32,7 +32,7 @@ export default function MapLogin({ creator, slug, savedCount, onSaved, onClose }
       setSent({ demo: true }); return
     }
     setBusy(true)
-    try { setSent(await api('/auth/request', { method: 'POST', body: { email: m, next: 'viewer', back } })) } catch (x) { setMsg(x.message === 'email_invalido' ? 'Digite um e-mail válido.' : 'Não foi possível enviar. Tente de novo.') }
+    try { setSent(await api('/auth/request', { method: 'POST', body: { email: m, next: 'viewer', back } })) } catch (x) { setMsg(x.message === 'muitas_tentativas' ? 'Muitos pedidos seguidos. Espere 15 minutos e tente de novo.' : x.message === 'email_invalido' ? 'Digite um e-mail válido.' : 'Não foi possível enviar. Tente de novo.') }
     setBusy(false)
   }
   // só no protótipo e na demonstração: completa a entrada sem enviar nada

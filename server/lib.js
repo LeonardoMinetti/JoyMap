@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { normalizeAddress, strip } from './extract.js'
 import { sanitizeTheme, freeTheme } from './theme.js'
 import { safeUrl } from './placelinks.js'
+import { makeLimiter, clientIp } from './limits.js'
 
 export const TERMS_VERSION = '0.1'
 export const sha = (s) => createHash('sha256').update(s).digest('hex')
@@ -29,6 +30,9 @@ export function makeCtx(db, opts = {}) {
     metaConfigured: !!(process.env.META_APP_ID && process.env.META_APP_SECRET),
     tiktokConfigured: !!(process.env.TIKTOK_CLIENT_KEY && process.env.TIKTOK_CLIENT_SECRET),
   }
+  const limiter = makeLimiter()
+  // resposta 429 quando passa do limite; null quando pode seguir
+  const tooMany = (c, kind, key = clientIp(c)) => (limiter(kind, key) ? null : c.json({ error: 'muitas_tentativas' }, 429))
   const getSetting = (key, fb = null) => { const r = db.prepare('SELECT value FROM settings WHERE key=?').get(key); return r ? r.value : fb }
   const setSetting = (key, value) => db.prepare('INSERT INTO settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(key, String(value))
   const minFollowers = () => Number(getSetting('minFollowers', cfg.minFollowers))
@@ -91,5 +95,5 @@ export function makeCtx(db, opts = {}) {
     })
     return true
   }
-  return { db, cfg, getSetting, setSetting, minFollowers, user, creatorOf, view, auth, approved, admin, placeOut, notice, logConsent, sendMail, symbolMap }
+  return { tooMany, db, cfg, getSetting, setSetting, minFollowers, user, creatorOf, view, auth, approved, admin, placeOut, notice, logConsent, sendMail, symbolMap }
 }

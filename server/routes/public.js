@@ -6,6 +6,7 @@ import { DEFAULT_THEME, sanitizeTheme } from '../theme.js'
 import { can, effectiveTier } from '../plans.js'
 import { lockRoute } from '../offers.js'
 import { safeUrl } from '../placelinks.js'
+import { clientIp } from '../limits.js'
 
 // Cobrança ainda não existe: sem PAYMENTS=on, nenhum preço aparece no mapa público e nenhum roteiro fica trancado.
 const PAYMENTS = process.env.PAYMENTS === 'on'
@@ -80,6 +81,8 @@ export default function publicRoutes(app, x) {
     return c.body(m.data, 200, { 'Content-Type': m.mime, 'Cache-Control': 'public, max-age=300' })
   })
   app.post('/api/e', async (c) => {
+    const blocked = x.tooMany(c, 'event')
+    if (blocked) return blocked
     const b = await c.req.json().catch(() => ({}))
     if (b.slug === DEMO_SLUG) return c.json({ ok: true, demo: true }) // o mapa de demonstração não gera métricas
     const row = live(b.slug)
@@ -91,11 +94,13 @@ export default function publicRoutes(app, x) {
     return c.json({ ok: true })
   })
   app.post('/api/report', async (c) => {
+    const blocked = x.tooMany(c, 'report')
+    if (blocked) return blocked
     const b = await c.req.json().catch(() => ({}))
     const row = db.prepare('SELECT id FROM creators WHERE slug=?').get(String(b.slug || '').toLowerCase())
     if (!row || !REPORT_REASONS.includes(String(b.reason))) return c.json({ ok: false }, 400)
     const place = Number.isInteger(b.placeId) ? db.prepare('SELECT id FROM places WHERE id=? AND creator_id=?').get(b.placeId, row.id) : null
-    const ip = c.req.header('x-forwarded-for') || 'local'
+    const ip = clientIp(c)
     db.prepare('INSERT INTO reports(creator_id,place_id,reason,details,ip_hash) VALUES (?,?,?,?,?)').run(row.id, place ? place.id : null, String(b.reason), String(b.details || '').slice(0, 500), sha(`salt:${ip}`).slice(0, 16))
     return c.json({ ok: true })
   })
