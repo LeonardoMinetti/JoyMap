@@ -72,7 +72,7 @@ function Player({ post, onClose }) {
       <div className="postv-box">
         <div className="postv-top"><b>{post.tipo || 'Reel'} · {fmtDate(post.data)}</b><button type="button" onClick={onClose} aria-label="Fechar" autoFocus><Icon n="close" s={18} c="currentColor" /></button></div>
         <iframe src={e.src} title="Postagem no Instagram" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-        <a className="postv-out" href={post.url} target="_blank" rel="noopener noreferrer">Abrir no Instagram ↗</a>
+        <a className="postv-out" href={safeUrl(post.url) || '#'} target="_blank" rel="noopener noreferrer">Abrir no Instagram ↗</a>
       </div>
     </div>
   )

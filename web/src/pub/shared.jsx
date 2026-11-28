@@ -3,6 +3,7 @@ import MapSnippet from '../lib/MapSnippet.jsx'
 import React, { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { embedOf } from './embed.js'
+import { safeUrl } from '../../../server/placelinks.js'
 import { api, track } from '../api.js'
 import { toast, Link } from '../lib/router.jsx'
 import { useMe } from '../lib/me.jsx'
@@ -161,7 +162,7 @@ export function PostLink({ url, creator, preview, className = 'pb', onOpen }) {
     if (embed && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); setOpen(true) }
   }
   return <>
-    <a className={className} href={off ? '#' : url} target="_blank" rel="noopener noreferrer" tabIndex={preview ? -1 : 0} onClick={click}><Icon n={video || embed ? 'play' : 'ext'} s={16} c="currentColor" />{embed ? `Assistir post do ${embed.net}` : `${video ? 'Assistir' : 'Ver postagem'}${net ? ` no ${net}` : ''}`}</a>
+    <a className={className} href={off ? '#' : safeUrl(url) || '#'} target="_blank" rel="noopener noreferrer" tabIndex={preview ? -1 : 0} onClick={click}><Icon n={video || embed ? 'play' : 'ext'} s={16} c="currentColor" />{embed ? `Assistir post do ${embed.net}` : `${video ? 'Assistir' : 'Ver postagem'}${net ? ` no ${net}` : ''}`}</a>
     {open && <PostPlayer embed={embed} url={url} creator={creator} onClose={() => setOpen(false)} />}
   </>
 }
@@ -173,7 +174,7 @@ function PostPlayer({ embed, url, creator, onClose }) {
       <div className="postv-box" onClick={(e) => e.stopPropagation()}>
         <div className="postv-top"><b>@{creator?.handle}</b><button type="button" aria-label="Fechar" autoFocus onClick={onClose}><Icon n="close" s={20} c="currentColor" /></button></div>
         <iframe title={`Postagem no ${embed.net}`} src={embed.src} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-        <a className="postv-out" href={url} target="_blank" rel="noopener noreferrer">Abrir no {embed.net}</a>
+        <a className="postv-out" href={safeUrl(url) || '#'} target="_blank" rel="noopener noreferrer">Abrir no {embed.net}</a>
       </div>
     </div>, document.body)
 }

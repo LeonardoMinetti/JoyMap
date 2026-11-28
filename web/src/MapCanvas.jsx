@@ -55,7 +55,8 @@ export default function MapCanvas({ places, theme, symbols, selectedId, onSelect
         const { n, sym } = symOf(cat, symbols)
         const icon = L.divIcon({ className: 'pinwrap' + (fresh ? ' pinnew' : '') + (dim && selectedId != null && p.id !== selectedId ? ' dim' : ''), html: pinHtml({ color: cat.color, shape: theme.shape, n, sym, selected, size: theme.pinSize, border: theme.pinBorder, selStyle: theme.selected }), iconSize: [0, 0] })
         const marker = L.marker([p.lat, p.lon], { icon, zIndexOffset: selected ? 1000 : 0 }).addTo(layer.current)
-        marker.bindTooltip(p.name, { direction: 'top', offset: [0, theme.shape === 'drop' ? -36 : -18] })
+        // o Leaflet trata texto como HTML: o nome entra como nó de texto
+        marker.bindTooltip(document.createTextNode(String(p.name || '')), { direction: 'top', offset: [0, theme.shape === 'drop' ? -36 : -18] })
         marker.on('click', () => onSelect?.(p.id))
         return marker
       })

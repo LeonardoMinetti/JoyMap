@@ -4,7 +4,7 @@ import { extract, tiktokId, dateFromTiktokId } from '../extract.js'
 import { enqueueGeocode, searchPlaces } from '../geocode.js'
 import { sanitizeTheme, sanitizeSvg, accentProblem } from '../theme.js'
 import { RESERVED, j, placeKey } from '../lib.js'
-import { cleanGoogleUrl, cleanInstagramUrl } from '../placelinks.js'
+import { cleanGoogleUrl, cleanInstagramUrl, cleanPostUrl } from '../placelinks.js'
 import { cleanStops } from '../stops.js'
 import { cleanOffer, cleanVideoUrl } from '../offers.js'
 import { cleanHours } from '../hours.js'
@@ -86,7 +86,7 @@ export default function creatorRoutes(app, x) {
     const created = []
     const ins = db.prepare('INSERT INTO places(creator_id,name,address,category,post_url,post_id,posted_on,ad,rec,confidence,status,geo_status,name_src,post_key,snippet) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
     posts.forEach((p, i) => {
-      const url = String(p.url || '').slice(0, 300)
+      const url = cleanPostUrl(p.url) || ''
       const text = String(p.caption || '').slice(0, 4000)
       const tid = tiktokId(url)
       const date = /^\d{4}-\d{2}-\d{2}$/.test(p.date || '') ? p.date : tid ? dateFromTiktokId(tid) : null
@@ -114,7 +114,9 @@ export default function creatorRoutes(app, x) {
     const name = String(b.name || '').trim().slice(0, 80)
     if (!name) return c.json({ error: 'nome' }, 400)
     if (roomFor(fresh(c).plan_tier, db.prepare("SELECT COUNT(*) n FROM places WHERE creator_id=? AND status!='removed'").get(me(c).id).n) <= 0) return c.json({ error: 'plano', limit: 'lugares', max: CAPS[tierOf(fresh(c).plan_tier)].maxPlaces, need: 'creator' }, 403)
-    const url = String(b.postUrl || '').slice(0, 300)
+    const link = cleanPostUrl(b.postUrl)
+    if (link === undefined) return c.json({ error: 'post_invalido' }, 400)
+    const url = link || ''
     const tid = tiktokId(url)
     const found = Number.isFinite(Number(b.lat)) && Number.isFinite(Number(b.lon)) && b.lat !== null && b.lat !== ''
     const address = b.address ? String(b.address).slice(0, 200) : null
@@ -148,7 +150,8 @@ export default function creatorRoutes(app, x) {
     if (iUrl === undefined) return c.json({ error: 'instagram_invalido' }, 400)
     const cCode = 'couponCode' in b ? String(b.couponCode || '').trim().slice(0, 30) || null : p.coupon_code
     const cNote = 'couponNote' in b ? String(b.couponNote || '').trim().slice(0, 140) || null : p.coupon_note
-    const postUrl = 'postUrl' in b ? String(b.postUrl || '').slice(0, 300) || null : p.post_url
+    const postUrl = 'postUrl' in b ? cleanPostUrl(b.postUrl) : p.post_url
+    if (postUrl === undefined) return c.json({ error: 'post_invalido' }, 400)
     const tid = 'postUrl' in b ? tiktokId(postUrl) : p.post_id
     // corrigir o nome já resolve a dúvida sobre ele
     const nameSrc = 'name' in b && name !== p.name ? 'manual' : p.name_src

@@ -3,6 +3,7 @@ import { getCookie } from 'hono/cookie'
 import { createHash } from 'node:crypto'
 import { normalizeAddress, strip } from './extract.js'
 import { sanitizeTheme, freeTheme } from './theme.js'
+import { safeUrl } from './placelinks.js'
 
 export const TERMS_VERSION = '0.1'
 export const sha = (s) => createHash('sha256').update(s).digest('hex')
@@ -19,7 +20,8 @@ export function makeCtx(db, opts = {}) {
   const cfg = {
     minFollowers: Number(opts.minFollowers ?? process.env.MIN_FOLLOWERS ?? 10000),
     adminEmail: (opts.adminEmail ?? process.env.ADMIN_EMAIL ?? '').toLowerCase(),
-    dev: opts.dev ?? process.env.NODE_ENV !== 'production',
+    // modo de desenvolvimento só quando pedido: sem NODE_ENV o servidor se comporta como produção
+    dev: opts.dev ?? process.env.NODE_ENV === 'development',
     baseUrl: opts.baseUrl ?? process.env.BASE_URL ?? 'http://localhost:4300',
     fetchImpl: opts.fetchImpl ?? fetch,
     geocode: opts.geocode ?? true,
@@ -73,7 +75,7 @@ export function makeCtx(db, opts = {}) {
   const admin = async (c, next) => { if (c.get('u').role !== 'admin') return c.json({ error: 'forbidden' }, 403); await next() }
   const placeOut = (p) => ({
     id: p.id, name: p.name, address: p.address, municipality: p.municipality, neighborhood: p.neighborhood, lat: p.lat, lon: p.lon, geoStatus: p.geo_status, geoQuality: p.geo_quality,
-    category: p.category, postUrl: p.post_url, postedOn: p.posted_on, ad: !!p.ad, rec: p.rec, confidence: p.confidence, note: p.note, status: p.status,
+    category: p.category, postUrl: safeUrl(p.post_url), postedOn: p.posted_on, ad: !!p.ad, rec: p.rec, confidence: p.confidence, note: p.note, status: p.status,
     nameSrc: p.name_src, snippet: p.snippet, dupOk: !!p.dup_ok, hidden: !!p.hidden, reviewed: !!p.reviewed, tiktokId: p.post_id,
     couponCode: p.coupon_code || null, couponNote: p.coupon_note || null, googleUrl: p.google_url || null, instagramUrl: p.instagram_url || null, hours: j(p.hours, null), photo: p.photo_v ? `/api/creator/places/${p.id}/photo?v=${p.photo_v}` : null,
   })

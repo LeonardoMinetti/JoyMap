@@ -29,3 +29,20 @@ export function cleanInstagramUrl(v) {
 
 // Sem link do Google informado, o seguidor ainda chega ao lugar: busca no Google Maps por nome e endereço (formato oficial de URL, sem chave).
 export const googleSearchUrl = (p) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([p.name, p.address || p.neighborhood || p.municipality || 'São Paulo'].filter(Boolean).join(' '))}`
+
+// Link que vira href: só http(s). Qualquer outro esquema (javascript:, data:) é descartado.
+export function safeUrl(v) {
+  const s = s0(v)
+  try { return ['https:', 'http:'].includes(new URL(s).protocol) ? s : null } catch { return null }
+}
+
+// Link da postagem informado pelo criador. Sem esquema ou com http, vira https. null se vazio, undefined se não for um link.
+export function cleanPostUrl(v) {
+  let s = s0(v)
+  if (!s) return null
+  if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|\?|$)/i.test(s)) s = `https://${s}`
+  try {
+    const u = new URL(s.replace(/^http:/i, 'https:'))
+    return u.protocol === 'https:' && u.href.length <= 300 ? u.href : undefined
+  } catch { return undefined }
+}

@@ -8,6 +8,8 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // volta só para páginas do próprio site: um mapa (/@criador...) ou a lista de salvos
 const safeBack = (b) => (typeof b === 'string' && /^\/(@[a-z0-9_-]{1,40}(\/[a-z0-9\/_-]*)?|salvos)$/i.test(b) ? b : null)
 const HANDLE = /^[a-z0-9_.]{2,30}$/
+// o link de acesso na tela e o acesso de teste só valem para quem está no próprio computador
+const isLocal = (c) => ['localhost', '127.0.0.1', '[::1]'].includes(new URL(c.req.url).hostname)
 const clean = (h) => String(h || '').trim().replace(/^@/, '').toLowerCase()
 
 export default function auth(app, x) {
@@ -15,7 +17,7 @@ export default function auth(app, x) {
 
   // `providers` diz à tela de entrar quais acessos sociais já estão ligados. Para ligar o Google: defina GOOGLE_CLIENT_ID e implemente
   // GET /api/auth/google?as=viewer|creator&signup=1&back=/@slug (redireciona ao Google; no retorno cria/entra no usuário e define o cookie `sid`).
-  app.get('/api/config', (c) => c.json({ minFollowers: x.minFollowers(), devLinks: cfg.dev, providers: { google: !!process.env.GOOGLE_CLIENT_ID } }))
+  app.get('/api/config', (c) => c.json({ minFollowers: x.minFollowers(), devLinks: cfg.dev && isLocal(c), providers: { google: !!process.env.GOOGLE_CLIENT_ID } }))
 
   // Candidatura pública (B1): cria o cadastro "em análise". Seguidores e titularidade são conferidos por quem analisa.
   app.post('/api/apply', async (c) => {
@@ -52,7 +54,7 @@ export default function auth(app, x) {
     const dest = next === 'restaurante' ? '&next=restaurante' : next === 'viewer' ? `&next=viewer${safeBack(back) ? `&back=${encodeURIComponent(safeBack(back))}` : ''}` : next === '/voo' ? '&next=voo' : ''
     const link = `${cfg.baseUrl}/api/auth/verify?token=${token}${dest}`
     if (await x.sendMail(e, 'Seu link de acesso', `Abra para entrar (vale 15 minutos, uso único):\n${link}`)) return c.json({ ok: true })
-    return c.json({ ok: true, devLink: cfg.dev ? link : undefined })
+    return c.json({ ok: true, devLink: cfg.dev && isLocal(c) ? link : undefined })
   })
   app.get('/api/auth/verify', (c) => {
     const token = c.req.query('token') || ''
@@ -74,7 +76,7 @@ export default function auth(app, x) {
   })
   // Só em desenvolvimento: "Entrar com Instagram" simulado, sem Meta e sem e-mail. Entra num criador de teste já aprovado.
   app.post('/api/auth/demo', (c) => {
-    if (!cfg.dev) return c.json({ error: 'indisponivel' }, 404)
+    if (!cfg.dev || !isLocal(c)) return c.json({ error: 'indisponivel' }, 404)
     const email = 'criador.demo@wagli.local'
     db.prepare('INSERT OR IGNORE INTO users(email) VALUES (?)').run(email)
     const u = db.prepare('SELECT * FROM users WHERE email=?').get(email)

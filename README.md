@@ -158,7 +158,7 @@ npm run dev       # build + servidor em http://localhost:4300
 bash scripts/build-pages.sh   # gera a versão estática da demonstração em pages-dist/
 ```
 
-Requer Node ≥ 22.5 (`node:sqlite`). Para ser admin: `ADMIN_EMAIL=seu@email npm run dev` e entre com esse e-mail. Em desenvolvimento o link de acesso aparece na tela, sem enviar e-mail.
+Requer Node ≥ 22.5 (`node:sqlite`). Para ser admin: `ADMIN_EMAIL=seu@email npm run dev` e entre com esse e-mail. Em desenvolvimento (`NODE_ENV=development`, já ligado no `npm run dev`) o link de acesso aparece na tela, sem enviar e-mail, e o servidor só atende neste computador. Sem essa variável ele se comporta como produção.
 
 Variáveis (ver `.env.example`): `PORT`, `BASE_URL`, `MIN_FOLLOWERS`, `ADMIN_EMAIL`, `RESEND_API_KEY`, `MAIL_FROM`, `DB_PATH`, `GOOGLE_CLIENT_ID`, `META_APP_ID/SECRET`, `TIKTOK_CLIENT_KEY/SECRET`.
 

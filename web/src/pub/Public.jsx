@@ -1,5 +1,5 @@
 import { catsOf } from '../../../server/categories.js'
-import { googleSearchUrl } from '../../../server/placelinks.js'
+import { googleSearchUrl, safeUrl } from '../../../server/placelinks.js'
 import VisitButton from './VisitButton.jsx'
 import MapSheet, { PubTabs } from './MapSheet.jsx'
 import PlaceFicha from './PlaceFicha.jsx'
@@ -86,7 +86,7 @@ function VideoFull({ place, creator, onClose, onFicha }) {
       <div className="phd"><button className="picon" style={{ color: '#fff', borderColor: '#444' }} aria-label="Fechar" onClick={onClose}><Icon n="close" s={20} c="currentColor" /></button><span className="sp">{place.name}</span></div>
       <div className="col" style={{ alignItems: 'center', gap: 12, padding: 16, flex: 1 }}>
         <iframe className="pvideo" title={`Vídeo: ${place.name}`} src={`https://www.tiktok.com/player/v1/${place.tiktokId}?music_info=1&description=1`} allow="fullscreen" />
-        <div className="prow" style={{ width: 300, maxWidth: '100%' }}><div className="sp"><b>@{creator.handle}</b><div className="xs" style={{ color: '#bdbdbd' }}>{place.postedOn ? fmtDate(place.postedOn) : ''}{place.ad ? ' · publicidade declarada' : ''}</div></div>{place.postUrl && <a className="pb sm" href={place.postUrl} target="_blank" rel="noopener noreferrer">Abrir no app</a>}</div>
+        <div className="prow" style={{ width: 300, maxWidth: '100%' }}><div className="sp"><b>@{creator.handle}</b><div className="xs" style={{ color: '#bdbdbd' }}>{place.postedOn ? fmtDate(place.postedOn) : ''}{place.ad ? ' · publicidade declarada' : ''}</div></div>{safeUrl(place.postUrl) && <a className="pb sm" href={safeUrl(place.postUrl)} target="_blank" rel="noopener noreferrer">Abrir no app</a>}</div>
       </div>
       <div style={{ padding: '14px 20px 22px', width: '100%', maxWidth: 460 }}><button className="pb" style={{ width: '100%', background: '#fff', color: '#171717', borderColor: '#fff' }} onClick={onFicha}>Ver ficha do lugar</button></div>
     </div>

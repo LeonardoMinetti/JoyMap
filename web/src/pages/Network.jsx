@@ -6,6 +6,7 @@ import { Note, Switch, Loading, AdminPage, RestaurantPage, PageHead, useTitle } 
 import { useMe } from '../lib/me.jsx'
 import { withBase } from '../lib/base.js'
 import MapCanvas from '../MapCanvas.jsx'
+import { safeUrl } from '../../../server/placelinks.js'
 import { fmtDate, initial, onColor } from '../theme.jsx'
 
 const NET_THEME = (creators) => ({
@@ -69,7 +70,7 @@ export function AdminNetworkPlace() {
         <div className="g2">
           {g.creators.map((c) => (
             <div key={c.slug} className="card col" style={{ gap: 10 }}><div className="row"><div className="av" style={{ width: 36, height: 36, fontSize: 16, background: c.accent, color: onColor(c.accent) }}>{initial(c.name)}</div><div className="sp"><b className="sm">{c.name}</b><div className="xs mut">{c.postedOn ? fmtDate(c.postedOn) : '@' + c.handle}</div></div>{c.ad && <span className="tag wn">Publi</span>}</div>
-              <div className="row">{c.postUrl ? <a className="btn sm sp" href={c.postUrl} target="_blank" rel="noopener noreferrer">{c.tiktokId ? 'Ver vídeo' : 'Ver post'}</a> : <span className="btn sm sp off">Sem post</span>}<Link className="btn sm sec sp" to={`/@${c.slug}`}>Mapa dele(a)</Link></div></div>))}
+              <div className="row">{safeUrl(c.postUrl) ? <a className="btn sm sp" href={safeUrl(c.postUrl)} target="_blank" rel="noopener noreferrer">{c.tiktokId ? 'Ver vídeo' : 'Ver post'}</a> : <span className="btn sm sp off">Sem post</span>}<Link className="btn sm sec sp" to={`/@${c.slug}`}>Mapa dele(a)</Link></div></div>))}
         </div>
         <a className="btn" style={{ alignSelf: 'flex-start' }} href={`https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lon}`} target="_blank" rel="noopener noreferrer">Abrir rota</a></>}
     </AdminPage>

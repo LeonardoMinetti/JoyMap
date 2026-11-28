@@ -20,4 +20,8 @@ import './public.css'
 import './landing/landing.css'
 import App from './App.jsx'
 
+// domínio próprio: o servidor diz qual mapa abrir numa meta (a política de segurança não permite script embutido)
+const slug = document.querySelector('meta[name="jm-slug"]')?.content
+if (slug) window.__SLUG__ = slug
+
 createRoot(document.getElementById('root')).render(<App />)

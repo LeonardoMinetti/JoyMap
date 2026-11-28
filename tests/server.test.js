@@ -98,7 +98,7 @@ const waitGeo = async (app, cookie) => {
 
 test('fluxo: candidatura → análise → aprovação → onboarding → posts → publicação → mapa público → métricas', async () => {
   const db = openDb(':memory:')
-  const app = createApp(db, { minFollowers: 1000, adminEmail: 'admin@x.com', fetchImpl: nominatim })
+  const app = createApp(db, { dev: true, minFollowers: 1000, adminEmail: 'admin@x.com', fetchImpl: nominatim })
 
   // candidatura é pública e só cria cadastro em análise (sem seguidores ainda)
   assert.equal((await post(app, '/api/apply', { handle: 'dudacomesp', email: 'duda@x.com', acceptTerms: false })).status, 400)
@@ -239,7 +239,7 @@ test('fluxo: candidatura → análise → aprovação → onboarding → posts �
 
 test('rede e restaurantes: só entra quem consentiu; reivindicação passa por aprovação', async () => {
   const db = openDb(':memory:')
-  const app = createApp(db, { minFollowers: 0, adminEmail: 'admin@x.com', fetchImpl: nominatim })
+  const app = createApp(db, { dev: true, minFollowers: 0, adminEmail: 'admin@x.com', fetchImpl: nominatim })
   const adm = await login(app, 'admin@x.com')
   const mk = async (email, handle, consents) => {
     await post(app, '/api/apply', { handle, email, acceptTerms: true })
@@ -275,7 +275,7 @@ test('rede e restaurantes: só entra quem consentiu; reivindicação passa por a
 test('símbolo próprio passa por aprovação; domínio próprio só ativa com CNAME correto; capa limitada', async () => {
   const db = openDb(':memory:')
   let cname = []
-  const app = createApp(db, { minFollowers: 0, adminEmail: 'admin@x.com', baseUrl: 'https://mapa.exemplo', resolveCname: async () => cname })
+  const app = createApp(db, { dev: true, minFollowers: 0, adminEmail: 'admin@x.com', baseUrl: 'https://mapa.exemplo', resolveCname: async () => cname })
   await post(app, '/api/apply', { handle: 'estilo', email: 'e@x.com', acceptTerms: true })
   const s = await login(app, 'e@x.com'); const adm = await login(app, 'admin@x.com')
   await call(app, adm.cookie, `/api/admin/creators/${(await (await call(app, s.cookie, '/api/me')).json()).creator.id}/decision`, 'POST', { status: 'approved', followers: 1 })
@@ -452,7 +452,7 @@ test('horário: aberto agora (com virada de meia-noite) e rótulos', async () =>
 
 test('espectador: entra com e-mail, salva lugares de um mapa e os vê em todos os mapas', async () => {
   const db = openDb(':memory:')
-  const app = createApp(db, { minFollowers: 0, adminEmail: 'admin@x.com', fetchImpl: nominatim })
+  const app = createApp(db, { dev: true, minFollowers: 0, adminEmail: 'admin@x.com', fetchImpl: nominatim })
   const adm = await login(app, 'admin@x.com')
   await post(app, '/api/apply', { handle: 'criadora', email: 'c@x.com', acceptTerms: true })
   const c = await login(app, 'c@x.com')

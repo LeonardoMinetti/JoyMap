@@ -234,7 +234,7 @@ export function EditPlace({ id }) {
   const theme = me.creator.theme
   const save = async () => {
     try { await api(`/creator/places/${p.id}`, { method: 'PATCH', body: f }); toast('Alterações salvas'); navigate('/painel/lugares') }
-    catch (x) { toast(x.message === 'google_invalido' ? 'O link do Google precisa ser do Google Maps (maps.app.goo.gl ou google.com/maps).' : x.message === 'instagram_invalido' ? 'Use o @ ou o link do perfil do Instagram do lugar (não de um post).' : 'Não foi possível salvar.') }
+    catch (x) { toast(x.message === 'post_invalido' ? 'O link da postagem precisa começar com https://' : x.message === 'google_invalido' ? 'O link do Google precisa ser do Google Maps (maps.app.goo.gl ou google.com/maps).' : x.message === 'instagram_invalido' ? 'Use o @ ou o link do perfil do Instagram do lugar (não de um post).' : 'Não foi possível salvar.') }
   }
   const sendPhoto = async (file) => {
     try { const im = await resizeImage(file); const r = await api(`/creator/places/${p.id}/photo`, { method: 'PUT', body: { mime: im.mime, data: im.data } }); setPhoto(r.photo || im.url); toast('Foto salva') }
@@ -316,7 +316,7 @@ export function AddPlace() {
       await api('/creator/places', { method: 'POST', body })
       if (old) await api(`/creator/places/${old.id}`, { method: 'PATCH', body: { status: 'removed' } })
       navigate(resolve ? '/sem-lugar' : '/painel/lugares')
-    } catch (e) { setErr(e.data?.error === 'plano' ? 'Você chegou ao limite de 20 lugares do plano Grátis. Exclua um lugar para adicionar outro, ou passe para o plano Criador.' : 'Não foi possível adicionar.') }
+    } catch (e) { setErr(e.data?.error === 'post_invalido' ? 'O link da postagem precisa começar com https://' : e.data?.error === 'plano' ?'Você chegou ao limite de 20 lugares do plano Grátis. Exclua um lugar para adicionar outro, ou passe para o plano Criador.' : 'Não foi possível adicionar.') }
   }
   return (
     <FlowShell>

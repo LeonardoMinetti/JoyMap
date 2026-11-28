@@ -5,6 +5,7 @@ import { DEMO_SLUG, demoMapArrival } from '../../web/src/demoData.js'
 import { DEFAULT_THEME, sanitizeTheme } from '../theme.js'
 import { can } from '../plans.js'
 import { lockRoute } from '../offers.js'
+import { safeUrl } from '../placelinks.js'
 
 // Cobrança ainda não existe: sem PAYMENTS=on, nenhum preço aparece no mapa público e nenhum roteiro fica trancado.
 const PAYMENTS = process.env.PAYMENTS === 'on'
@@ -20,7 +21,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '
 export default function publicRoutes(app, x) {
   const { db, cfg } = x
   const live = (slug) => db.prepare("SELECT * FROM creators WHERE slug=? AND status='approved' AND published=1").get(String(slug || '').toLowerCase())
-  const pubPlace = (p, slug) => ({ photo: p.photo_v && slug ? `/api/public/${slug}/places/${p.id}/photo?v=${p.photo_v}` : null, id: p.id, name: p.name, address: p.address, municipality: p.municipality, neighborhood: p.neighborhood, lat: p.lat, lon: p.lon, geoQuality: p.geo_quality, category: p.category, postUrl: p.post_url, postedOn: p.posted_on, ad: !!p.ad, tiktokId: p.post_id, couponCode: p.coupon_code || null, couponNote: p.coupon_note || null, googleUrl: p.google_url || null, instagramUrl: p.instagram_url || null, hours: j(p.hours, null) })
+  const pubPlace = (p, slug) => ({ photo: p.photo_v && slug ? `/api/public/${slug}/places/${p.id}/photo?v=${p.photo_v}` : null, id: p.id, name: p.name, address: p.address, municipality: p.municipality, neighborhood: p.neighborhood, lat: p.lat, lon: p.lon, geoQuality: p.geo_quality, category: p.category, postUrl: safeUrl(p.post_url), postedOn: p.posted_on, ad: !!p.ad, tiktokId: p.post_id, couponCode: p.coupon_code || null, couponNote: p.coupon_note || null, googleUrl: p.google_url || null, instagramUrl: p.instagram_url || null, hours: j(p.hours, null) })
   const livePlaces = (id) => db.prepare("SELECT * FROM places WHERE creator_id=? AND status='confirmed' AND geo_status='found' AND lat IS NOT NULL AND hidden=0 ORDER BY id").all(id)
 
   // ---------- miniguias: roteiros que o criador liberou e a equipe escolheu ----------
@@ -108,7 +109,7 @@ export default function publicRoutes(app, x) {
       const key = placeKey(r)
       if (!key) continue
       if (!map.has(key)) map.set(key, { key, name: r.name, address: r.address, lat: r.lat, lon: r.lon, municipality: r.municipality, neighborhood: r.neighborhood, quality: r.geo_quality, creators: [] })
-      map.get(key).creators.push({ slug: r.slug, name: r.display_name, handle: r.handle, accent, postedOn: r.posted_on, tiktokId: r.post_id, postUrl: r.post_url, ad: !!r.ad, shared: consent ? !!cons[consent] : true })
+      map.get(key).creators.push({ slug: r.slug, name: r.display_name, handle: r.handle, accent, postedOn: r.posted_on, tiktokId: r.post_id, postUrl: safeUrl(r.post_url), ad: !!r.ad, shared: consent ? !!cons[consent] : true })
     }
     return [...map.values()].map((g) => ({ ...g, creators: g.creators.filter((cr) => cr.shared) })).filter((g) => g.creators.length)
   }
@@ -168,15 +169,15 @@ export default function publicRoutes(app, x) {
     let slug = (c.req.path.match(/^\/@([a-z0-9_-]+)/i) || [])[1]?.toLowerCase()
     if (!slug && host && host !== baseHost && host !== 'localhost' && host !== '127.0.0.1') {
       const d = db.prepare("SELECT slug FROM creators WHERE domain=? AND domain_status='active'").get(host)
-      if (d) { slug = d.slug; html = html.replace('<head>', `<head><script>window.__SLUG__=${JSON.stringify(d.slug)}</script>`) }
+      if (d) { slug = d.slug; html = html.replace('</head>', () => `<meta name="jm-slug" content="${esc(d.slug)}"></head>`) }
     }
     const row = slug && live(slug)
     if (row) {
       const n = livePlaces(row.id).length
       const title = esc(`${row.display_name} · mapa de lugares indicados`)
       const desc = esc(`${n} lugares indicados por @${row.handle}`)
-      html = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
-        .replace('</head>', `<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"></head>`)
+      html = html.replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
+        .replace('</head>', () => `<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"></head>`)
     }
     return c.html(html)
   })
