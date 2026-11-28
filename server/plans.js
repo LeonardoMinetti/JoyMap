@@ -10,6 +10,10 @@ export const CAPS = {
 // quem já existia antes dos planos (e quem está no teste) fica no Criador
 export const tierOf = (t) => (TIERS.includes(t) ? t : 'creator')
 export const can = (tier, cap) => !!CAPS[tierOf(tier)][cap]
+// teste de 30 dias: vale até o fim do dia de trial_ends
+export const trialActive = (row, today = new Date().toISOString().slice(0, 10)) => !!row.trial_ends && row.trial_ends >= today
+// o plano que vale agora: o pago (definido pela equipe) ou, para quem está no Grátis, o Criador enquanto o teste durar
+export const effectiveTier = (row, today) => (tierOf(row.plan_tier) === 'free' && trialActive(row, today) ? 'creator' : tierOf(row.plan_tier))
 export const planView = (tier) => { const t = tierOf(tier); return { tier: t, tierName: TIER_NAMES[t], can: CAPS[t] } }
 // plano mínimo que libera uma permissão (para dizer "disponível no plano X")
 export const minTier = (cap) => TIERS.find((t) => CAPS[t][cap]) || null

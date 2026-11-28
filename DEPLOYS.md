@@ -87,3 +87,4 @@ Os deploys anteriores a esta convenção (repositório antigo `wagli-demo`) não
 | 079 | 2026-11-28 17:02 | mapa | demo agora e o criador demo | `deploy/mapa/079-demo-agora-e-o-criador-demo` |
 | 080 | 2026-11-28 17:14 | mapa | foto de perfil do criador demo | `deploy/mapa/080-foto-de-perfil-do-criador-demo` |
 | 081 | 2026-11-28 17:46 | ajuste | correcoes de seguranca: nome no mapa, links e acesso admin | `deploy/ajuste/081-correcoes-de-seguranca-nome-no-mapa-lin` |
+| 082 | 2026-11-28 17:53 | ajuste | correcoes de seguranca: plano premium e candidatura confirmada | `deploy/ajuste/082-correcoes-de-seguranca-plano-premium-e-c` |

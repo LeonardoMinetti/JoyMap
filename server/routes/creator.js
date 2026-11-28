@@ -8,7 +8,7 @@ import { cleanGoogleUrl, cleanInstagramUrl, cleanPostUrl } from '../placelinks.j
 import { cleanStops } from '../stops.js'
 import { cleanOffer, cleanVideoUrl } from '../offers.js'
 import { cleanHours } from '../hours.js'
-import { can, minTier, limitStats, roomFor, CAPS, tierOf } from '../plans.js'
+import { can, minTier, limitStats, roomFor, CAPS, tierOf, effectiveTier } from '../plans.js'
 
 const STEPS = ['start', 'instagram', 'tiktok', 'consents', 'plan', 'payment', 'welcome', 'done']
 const CATEGORY = /^[a-z0-9_-]{1,20}$/
@@ -20,6 +20,9 @@ export default function creatorRoutes(app, x) {
   cr.use('*', x.auth, x.approved)
   const me = (c) => c.get('cr')
   const fresh = (c) => db.prepare('SELECT * FROM creators WHERE id=?').get(me(c).id)
+  const tierNow = (c) => effectiveTier(fresh(c))
+  const roomNow = (c) => roomFor(tierNow(c), db.prepare("SELECT COUNT(*) n FROM places WHERE creator_id=? AND status!='removed'").get(me(c).id).n)
+  const noRoom = (c) => c.json({ error: 'plano', limit: 'lugares', max: CAPS[tierNow(c)].maxPlaces, need: 'creator' }, 403)
   const settingsOf = (id) => j(db.prepare('SELECT settings FROM creators WHERE id=?').get(id).settings, {})
   const saveSettings = (id, patch) => { const s = { ...settingsOf(id), ...patch }; db.prepare('UPDATE creators SET settings=? WHERE id=?').run(JSON.stringify(s), id); return s }
 
@@ -79,8 +82,8 @@ export default function creatorRoutes(app, x) {
     const creator = me(c)
     const { posts } = await c.req.json().catch(() => ({}))
     if (!Array.isArray(posts) || !posts.length || posts.length > 30) return c.json({ error: 'posts_1_a_30' }, 400)
-    const room = roomFor(fresh(c).plan_tier, db.prepare("SELECT COUNT(*) n FROM places WHERE creator_id=? AND status!='removed'").get(creator.id).n)
-    if (room <= 0) return c.json({ error: 'plano', limit: 'lugares', max: CAPS[tierOf(fresh(c).plan_tier)].maxPlaces, need: 'creator' }, 403)
+    const room = roomNow(c)
+    if (room <= 0) return noRoom(c)
     const batch = randomBytes(4).toString('hex')
     const auto = !!settingsOf(creator.id).autoConfirmHigh
     const created = []
@@ -113,7 +116,7 @@ export default function creatorRoutes(app, x) {
     const b = await c.req.json().catch(() => ({}))
     const name = String(b.name || '').trim().slice(0, 80)
     if (!name) return c.json({ error: 'nome' }, 400)
-    if (roomFor(fresh(c).plan_tier, db.prepare("SELECT COUNT(*) n FROM places WHERE creator_id=? AND status!='removed'").get(me(c).id).n) <= 0) return c.json({ error: 'plano', limit: 'lugares', max: CAPS[tierOf(fresh(c).plan_tier)].maxPlaces, need: 'creator' }, 403)
+    if (roomNow(c) <= 0) return noRoom(c)
     const link = cleanPostUrl(b.postUrl)
     if (link === undefined) return c.json({ error: 'post_invalido' }, 400)
     const url = link || ''
@@ -144,6 +147,8 @@ export default function creatorRoutes(app, x) {
     let status = ['confirmed', 'pending', 'removed'].includes(b.status) ? b.status : p.status
     if (p.status === 'unresolved' && name && !('status' in b)) status = 'pending'
     if (status === 'confirmed' && !name) status = p.status
+    // restaurar um lugar removido conta no limite do plano, como adicionar
+    if (p.status === 'removed' && status !== 'removed' && roomNow(c) <= 0) return noRoom(c)
     const gUrl = 'googleUrl' in b ? cleanGoogleUrl(b.googleUrl) : p.google_url
     const iUrl = 'instagramUrl' in b ? cleanInstagramUrl(b.instagramUrl) : p.instagram_url
     if (gUrl === undefined) return c.json({ error: 'google_invalido' }, 400)
@@ -187,9 +192,9 @@ export default function creatorRoutes(app, x) {
   cr.put('/theme', async (c) => {
     const cur = fresh(c)
     const prev = (x.view(cur).theme.categories || []).filter((k) => k.custom)
-    const allow = can(cur.plan_tier, 'customCategories')
+    const allow = can(effectiveTier(cur), 'customCategories')
     const body = await c.req.json().catch(() => ({}))
-    if (!can(cur.plan_tier, 'studioFull')) return c.json({ error: 'plano', need: minTier('studioFull') }, 403)
+    if (!can(effectiveTier(cur), 'studioFull')) return c.json({ error: 'plano', need: minTier('studioFull') }, 403)
     const theme = sanitizeTheme(body, allow ? {} : { only: new Set(prev.map((k) => k.id)) })
     if (!allow && sanitizeTheme(body).categories.some((k) => k.custom && !prev.some((o) => o.id === k.id))) return c.json({ error: 'plano', need: minTier('customCategories') }, 403)
     const problem = accentProblem(theme)
@@ -274,9 +279,9 @@ export default function creatorRoutes(app, x) {
   cr.get('/routes', (c) => c.json({ routes: db.prepare('SELECT id, name, note, color, place_ids, stops, price, products, sponsor, share, video FROM routes WHERE creator_id=? ORDER BY pos, id').all(me(c).id).map((r) => ({ video: r.video || null, share: !!r.share, sponsor: j(r.sponsor, null), id: r.id, name: r.name, note: r.note, color: r.color || null, price: r.price || null, products: j(r.products, []), placeIds: j(r.place_ids, []), stops: j(r.stops, []) })) }))
   cr.put('/routes', async (c) => {
     const { routes } = await c.req.json().catch(() => ({}))
-    if (!can(fresh(c).plan_tier, 'roteiros')) return c.json({ error: 'plano', need: minTier('roteiros') }, 403)
+    if (!can(tierNow(c), 'roteiros')) return c.json({ error: 'plano', need: minTier('roteiros') }, 403)
     const own = new Set(db.prepare("SELECT id FROM places WHERE creator_id=?").all(me(c).id).map((r) => r.id))
-    const tier = fresh(c).plan_tier
+    const tier = tierNow(c)
     // o id do roteiro se mantém entre salvamentos, e com ele a escolha da equipe para os Miniguias
     const old = new Map(db.prepare('SELECT id, featured FROM routes WHERE creator_id=?').all(me(c).id).map((r) => [r.id, r.featured]))
     db.prepare('DELETE FROM routes WHERE creator_id=?').run(me(c).id)
@@ -294,7 +299,7 @@ export default function creatorRoutes(app, x) {
   cr.put('/domain', async (c) => {
     const { domain } = await c.req.json().catch(() => ({}))
     const d = String(domain || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '')
-    if (d && !can(fresh(c).plan_tier, 'customDomain')) return c.json({ error: 'plano', need: minTier('customDomain') }, 403)
+    if (d && !can(tierNow(c), 'customDomain')) return c.json({ error: 'plano', need: minTier('customDomain') }, 403)
     if (!d) { db.prepare("UPDATE creators SET domain=NULL, domain_status='none' WHERE id=?").run(me(c).id); return c.json({ domain: null }) }
     if (!DOMAIN.test(d) || d === new URL(cfg.baseUrl).hostname) return c.json({ error: 'dominio_invalido' }, 400)
     if (db.prepare('SELECT 1 FROM creators WHERE domain=? AND id!=?').get(d, me(c).id)) return c.json({ error: 'dominio_em_uso' }, 409)
@@ -397,7 +402,7 @@ export default function creatorRoutes(app, x) {
         origins: enough ? Object.entries(origins).map(([ref, k]) => ({ ref, pct: pct(k) })).sort((a, b) => b.pct - a.pct) : [], cities: null },
       note: 'Clique em rota indica interesse, não visita confirmada. Números são estimativas e nunca identificam pessoas.',
     }
-    return c.json(can(fresh(c).plan_tier, 'insights') ? full : limitStats(full))
+    return c.json(can(tierNow(c), 'insights') ? full : limitStats(full))
   })
 
   app.route('/api/creator', cr)

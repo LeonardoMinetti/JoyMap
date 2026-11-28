@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { sha, j, placeKey } from '../lib.js'
 import { DEMO_SLUG, demoMapArrival } from '../../web/src/demoData.js'
 import { DEFAULT_THEME, sanitizeTheme } from '../theme.js'
-import { can } from '../plans.js'
+import { can, effectiveTier } from '../plans.js'
 import { lockRoute } from '../offers.js'
 import { safeUrl } from '../placelinks.js'
 
@@ -26,11 +26,13 @@ export default function publicRoutes(app, x) {
 
   // ---------- miniguias: roteiros que o criador liberou e a equipe escolheu ----------
   app.get('/api/miniguias', (c) => {
-    const rows = db.prepare("SELECT r.id, r.name, r.note, r.place_ids, c.* , r.id AS rid, r.name AS rname FROM routes r JOIN creators c ON c.id=r.creator_id WHERE r.share=1 AND r.featured=1 AND c.status='approved' AND c.published=1 ORDER BY r.id DESC").all()
+    const rows = db.prepare("SELECT r.id, r.name, r.note, r.place_ids, r.price AS rprice, r.stops AS rstops, c.* , r.id AS rid, r.name AS rname FROM routes r JOIN creators c ON c.id=r.creator_id WHERE r.share=1 AND r.featured=1 AND c.status='approved' AND c.published=1 ORDER BY r.id DESC").all()
     const guides = rows.flatMap((r) => {
       const v = x.view(live(r.slug))
       if (!can(v.plan.tier, 'roteiros')) return []
-      const ids = new Set(j(r.place_ids, []))
+      // roteiro pago: só saem as paradas da prévia, como no mapa do criador
+      const price = PAYMENTS && can(v.plan.tier, 'sellRoteiros') ? r.rprice : null
+      const ids = new Set(lockRoute({ price, stops: j(r.rstops, []), placeIds: j(r.place_ids, []) }, false).placeIds)
       const places = livePlaces(v.id).filter((p) => ids.has(p.id)).map((p) => pubPlace(p, r.slug))
       if (!places.length) return []
       return [{ id: r.rid, name: r.rname, note: r.note || '', by: v.displayName, handle: v.handle, count: places.length, city: places[0].municipality || '', photo: places.find((p) => p.photo)?.photo || null, avatar: null, href: `/@${r.slug}/roteiros/${r.rid}` }]
@@ -168,8 +170,8 @@ export default function publicRoutes(app, x) {
     const baseHost = new URL(cfg.baseUrl).hostname
     let slug = (c.req.path.match(/^\/@([a-z0-9_-]+)/i) || [])[1]?.toLowerCase()
     if (!slug && host && host !== baseHost && host !== 'localhost' && host !== '127.0.0.1') {
-      const d = db.prepare("SELECT slug FROM creators WHERE domain=? AND domain_status='active'").get(host)
-      if (d) { slug = d.slug; html = html.replace('</head>', () => `<meta name="jm-slug" content="${esc(d.slug)}"></head>`) }
+      const d = db.prepare("SELECT slug, plan_tier, trial_ends FROM creators WHERE domain=? AND domain_status='active'").get(host)
+      if (d && can(effectiveTier(d), 'customDomain')) { slug = d.slug; html = html.replace('</head>', () => `<meta name="jm-slug" content="${esc(d.slug)}"></head>`) }
     }
     const row = slug && live(slug)
     if (row) {

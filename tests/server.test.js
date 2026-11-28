@@ -79,6 +79,15 @@ const nominatim = async (url) => {
   return new Response(JSON.stringify(body), { status: 200 })
 }
 
+// candidatura completa: envia e abre o link de confirmação
+async function apply(app, body) {
+  const res = await post(app, '/api/apply', body)
+  if (res.status === 200) {
+    const u = new URL((await res.clone().json()).devLink)
+    await app.request(u.pathname + u.search)
+  }
+  return res
+}
 async function login(app, email) {
   const r = await (await app.request('/api/auth/request', { method: 'POST', body: JSON.stringify({ email }) })).json()
   const token = new URL(r.devLink).searchParams.get('token')
@@ -101,11 +110,11 @@ test('fluxo: candidatura → análise → aprovação → onboarding → posts �
   const app = createApp(db, { dev: true, minFollowers: 1000, adminEmail: 'admin@x.com', fetchImpl: nominatim })
 
   // candidatura é pública e só cria cadastro em análise (sem seguidores ainda)
-  assert.equal((await post(app, '/api/apply', { handle: 'dudacomesp', email: 'duda@x.com', acceptTerms: false })).status, 400)
-  assert.equal((await post(app, '/api/apply', { handle: 'dudacomesp', email: 'duda@x.com', tiktok: '@duda.tt', acceptTerms: true })).status, 200)
-  assert.equal((await post(app, '/api/apply', { handle: 'outra', email: 'duda@x.com', acceptTerms: true })).status, 409)
-  assert.equal((await post(app, '/api/apply', { handle: 'dudacomesp', email: 'b@x.com', acceptTerms: true })).status, 409)
-  await post(app, '/api/apply', { handle: 'pequena', email: 'pequena@x.com', acceptTerms: true })
+  assert.equal((await apply(app, { handle: 'dudacomesp', email: 'duda@x.com', acceptTerms: false })).status, 400)
+  assert.equal((await apply(app, { handle: 'dudacomesp', email: 'duda@x.com', tiktok: '@duda.tt', acceptTerms: true })).status, 200)
+  assert.equal((await post(app, '/api/apply', { handle: 'outra', email: 'duda@x.com', acceptTerms: true })).status, 200)
+  assert.equal((await apply(app, { handle: 'dudacomesp', email: 'b@x.com', acceptTerms: true })).status, 409)
+  await apply(app, { handle: 'pequena', email: 'pequena@x.com', acceptTerms: true })
 
   // link de uso único
   const a = await login(app, 'duda@x.com')
@@ -242,7 +251,7 @@ test('rede e restaurantes: só entra quem consentiu; reivindicação passa por a
   const app = createApp(db, { dev: true, minFollowers: 0, adminEmail: 'admin@x.com', fetchImpl: nominatim })
   const adm = await login(app, 'admin@x.com')
   const mk = async (email, handle, consents) => {
-    await post(app, '/api/apply', { handle, email, acceptTerms: true })
+    await apply(app, { handle, email, acceptTerms: true })
     const s = await login(app, email)
     const id = (await (await call(app, s.cookie, '/api/me')).json()).creator.id
     await call(app, adm.cookie, `/api/admin/creators/${id}/decision`, 'POST', { status: 'approved', followers: 10 })
@@ -276,7 +285,7 @@ test('símbolo próprio passa por aprovação; domínio próprio só ativa com C
   const db = openDb(':memory:')
   let cname = []
   const app = createApp(db, { dev: true, minFollowers: 0, adminEmail: 'admin@x.com', baseUrl: 'https://mapa.exemplo', resolveCname: async () => cname })
-  await post(app, '/api/apply', { handle: 'estilo', email: 'e@x.com', acceptTerms: true })
+  await apply(app, { handle: 'estilo', email: 'e@x.com', acceptTerms: true })
   const s = await login(app, 'e@x.com'); const adm = await login(app, 'admin@x.com')
   await call(app, adm.cookie, `/api/admin/creators/${(await (await call(app, s.cookie, '/api/me')).json()).creator.id}/decision`, 'POST', { status: 'approved', followers: 1 })
 
@@ -454,7 +463,7 @@ test('espectador: entra com e-mail, salva lugares de um mapa e os vê em todos o
   const db = openDb(':memory:')
   const app = createApp(db, { dev: true, minFollowers: 0, adminEmail: 'admin@x.com', fetchImpl: nominatim })
   const adm = await login(app, 'admin@x.com')
-  await post(app, '/api/apply', { handle: 'criadora', email: 'c@x.com', acceptTerms: true })
+  await apply(app, { handle: 'criadora', email: 'c@x.com', acceptTerms: true })
   const c = await login(app, 'c@x.com')
   const id = (await (await call(app, c.cookie, '/api/me')).json()).creator.id
   await call(app, adm.cookie, `/api/admin/creators/${id}/decision`, 'POST', { status: 'approved', followers: 10 })

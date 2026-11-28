@@ -1,4 +1,4 @@
-import { planView, can } from './plans.js'
+import { planView, can, effectiveTier, trialActive } from './plans.js'
 import { getCookie } from 'hono/cookie'
 import { createHash } from 'node:crypto'
 import { normalizeAddress, strip } from './extract.js'
@@ -50,12 +50,13 @@ export function makeCtx(db, opts = {}) {
     const s = j(cr.settings, {})
     const hasCover = !!db.prepare('SELECT 1 FROM media WHERE creator_id=?').get(cr.id)
     let theme = sanitizeTheme(j(cr.theme, {}))
-    if (!can(cr.plan_tier, 'studioFull')) theme = freeTheme(theme)
+    const tier = effectiveTier(cr)
+    if (!can(tier, 'studioFull')) theme = freeTheme(theme)
     theme.layout.cover = theme.layout.cover && hasCover
     return {
       id: cr.id, handle: cr.handle, tiktok: cr.tiktok, slug: cr.slug, displayName: cr.display_name, followers: cr.followers, status: cr.status, verified: !!cr.verified,
       published: !!cr.published, onboarding: cr.onboarding, accounts: { instagram: cr.instagram_state, tiktok: cr.tiktok_state },
-      plan: { name: 'trial', billing: cr.billing, trialEnds: cr.trial_ends, ...planView(cr.plan_tier) },
+      plan: { name: 'trial', billing: cr.billing, trialEnds: trialActive(cr) ? cr.trial_ends : null, ...planView(tier) },
       theme,
       links: links(cr), consents: j(cr.consents, {}),
       settings: { autoConfirmHigh: !!s.autoConfirmHigh, bioLinkIg: !!s.bioLinkIg, bioLinkTiktok: !!s.bioLinkTiktok, paused: !!s.paused, adminPaused: !!s.adminPaused },

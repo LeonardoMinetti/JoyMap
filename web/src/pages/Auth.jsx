@@ -164,6 +164,8 @@ function ApplyForm({ me, voltar }) {
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
   const [demoDone, setDemoDone] = useState(false)
+  const [confirm, setConfirm] = useState(null)
+  const handleGone = new URLSearchParams(location.search).get('erro') === 'handle'
   useEffect(() => { api('/config').then((c) => setMin(c.minFollowers)).catch(() => {}) }, [])
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
   const submit = async (e) => {
@@ -171,13 +173,23 @@ function ApplyForm({ me, voltar }) {
     if (STATIC) { setDemoDone(true); return }
     setBusy(true)
     try {
-      await api('/apply', { method: 'POST', body: f })
+      const r = await api('/apply', { method: 'POST', body: f })
       try { sessionStorage.setItem('applied_email', f.email.trim().toLowerCase()) } catch { /* ok */ }
-      navigate('/candidatura/enviada')
+      if (r.status === 'confirmar_email') setConfirm(r)
+      else { await reload(); navigate('/candidatura/enviada') }
     } catch (x) {
       setErr({ email_invalido: 'Digite um e-mail válido.', handle_invalido: 'Use só letras, números, ponto e sublinhado no @.', tiktok_invalido: 'O @ do TikTok parece inválido.', aceite_obrigatorio: 'É preciso aceitar os Termos e a Política de Privacidade.', ja_existe: 'Já existe uma conta com este e-mail.', handle_em_uso: 'Este @ já tem uma conta.' }[x.message] || 'Não foi possível enviar. Tente de novo.')
     } finally { setBusy(false) }
   }
+  if (confirm) return (
+    <>
+      <IconCircle n="clock" c="#93370d" bg="var(--suns)" />
+      <h1 className="d s44">Confirme seu e-mail</h1>
+      <p className="mut">Enviamos um link para <b>{f.email}</b>. Sua candidatura só é registrada depois que você abrir esse link, que vale por 1 hora.</p>
+      {confirm.devLink && <><Note>Modo desenvolvimento: este ambiente não envia e-mails.</Note><a className="btn blk" href={confirm.devLink}>Abrir o link (modo desenvolvimento)</a></>}
+      <button type="button" className="btn ln blk" onClick={() => setConfirm(null)}>Corrigir os dados</button>
+    </>
+  )
   if (demoDone) return (
     <>
       <IconCircle n="clock" c="#93370d" bg="var(--suns)" />
@@ -194,6 +206,7 @@ function ApplyForm({ me, voltar }) {
     <form onSubmit={submit} className="col" style={{ gap: 16 }}>
       <Head kind="criador" criar>Conta de criador: você pede o seu mapa e analisamos o perfil.{minF != null && <> Mínimo de {num(minF)} seguidores.</>}</Head>
       <Social kind="criador" criar voltar={voltar} />
+      {handleGone && <Note>Esse @ foi registrado por outra conta antes da confirmação. Confira o @ e envie de novo.</Note>}
       <div className="au-two">
       <Field label="Seu @ no Instagram" id="a"><div className="in"><span className="mut">@</span><input id="a" value={f.handle} onChange={set('handle')} placeholder="seuperfil" autoComplete="off" required /></div></Field>
       <Field label="@ no TikTok (opcional)" id="t"><div className="in"><input id="t" value={f.tiktok} onChange={set('tiktok')} placeholder="@seuperfil" autoComplete="off" /></div></Field>

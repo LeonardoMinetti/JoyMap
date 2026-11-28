@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { openDb } from '../server/db.js'
 import { createApp } from '../server/app.js'
 import { cleanPostUrl, safeUrl } from '../server/placelinks.js'
+import { effectiveTier } from '../server/plans.js'
 
 const send = (app, url, body) => app.request(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 
@@ -37,4 +38,58 @@ test('o nome do lugar não entra como HTML no mapa e a página tem política de 
   const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
   assert.match(read('web/src/MapCanvas.jsx'), /bindTooltip\(document\.createTextNode\(/)
   assert.match(read('web/index.html'), /Content-Security-Policy[^>]*script-src 'self';/)
+})
+
+// candidatura → confirma o e-mail → aprovação; devolve quem chama a API como o criador e como o admin
+async function creatorAndAdmin(app, db) {
+  const open = async (res) => { const u = new URL((await res.json()).devLink); const v = await app.request(u.pathname + u.search); return v.headers.get('set-cookie').split(';')[0] }
+  const creator = await open(await send(app, '/api/auth/request', { email: 'c@x.com' }))
+  assert.equal((await app.request('/api/apply', { method: 'POST', headers: { Cookie: creator }, body: JSON.stringify({ email: 'c@x.com', handle: 'criadora', acceptTerms: true }) })).status, 200)
+  const admin = await open(await send(app, '/api/auth/request', { email: 'admin@x.com' }))
+  const as = (cookie) => (url, method = 'GET', body) => app.request(url, { method, headers: { Cookie: cookie, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
+  const id = db.prepare("SELECT id FROM creators WHERE handle='criadora'").get().id
+  await as(admin)(`/api/admin/creators/${id}/decision`, 'POST', { status: 'approved', followers: 1 })
+  return { me: as(creator), adm: as(admin), id }
+}
+
+test('candidatura só é gravada depois de confirmar o e-mail, e não revela quem tem conta', async () => {
+  const db = openDb(':memory:')
+  const app = createApp(db, { dev: true })
+  const body = { email: 'dona@x.com', handle: 'dona', acceptTerms: true }
+  const first = await (await send(app, '/api/apply', body)).json()
+  assert.equal(first.status, 'confirmar_email')
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM users').get().n, 0)
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM creators').get().n, 0)
+  const u = new URL(first.devLink)
+  assert.equal((await app.request(u.pathname + u.search)).headers.get('location'), '/candidatura/enviada')
+  assert.equal(db.prepare('SELECT plan_tier FROM creators').get().plan_tier, 'free')
+  const again = await send(app, '/api/apply', { ...body, handle: 'outro' })
+  assert.equal(again.status, 200)
+  assert.equal((await again.json()).status, 'confirmar_email')
+})
+
+test('teste vence: o plano volta para o Grátis', () => {
+  assert.equal(effectiveTier({ plan_tier: 'free', trial_ends: '2026-01-10' }, '2026-01-10'), 'creator')
+  assert.equal(effectiveTier({ plan_tier: 'free', trial_ends: '2026-01-10' }, '2026-01-11'), 'free')
+  assert.equal(effectiveTier({ plan_tier: 'free', trial_ends: null }), 'free')
+  assert.equal(effectiveTier({ plan_tier: 'pro', trial_ends: '2000-01-01' }), 'pro')
+})
+
+test('plano Grátis: restaurar lugar removido não fura o limite, e rebaixar encerra o teste', async () => {
+  const db = openDb(':memory:')
+  const app = createApp(db, { dev: true, minFollowers: 0, adminEmail: 'admin@x.com', geocode: false })
+  const { me, adm, id } = await creatorAndAdmin(app, db)
+  const add = async (name) => me('/api/creator/places', 'POST', { name, lat: -23.5, lon: -46.6 })
+  const old = []
+  for (let i = 0; i < 20; i++) old.push((await (await add(`a${i}`)).json()).place.id)
+  assert.equal((await add('a mais')).status, 403)
+  for (const p of old) await me(`/api/creator/places/${p}`, 'PATCH', { status: 'removed' })
+  for (let i = 0; i < 20; i++) await add(`b${i}`)
+  assert.equal((await me(`/api/creator/places/${old[0]}`, 'PATCH', { status: 'confirmed' })).status, 403)
+
+  await me('/api/creator/trial', 'POST', {})
+  assert.equal((await me(`/api/creator/places/${old[0]}`, 'PATCH', { status: 'confirmed' })).status, 200)
+  await adm(`/api/admin/creators/${id}/plan`, 'POST', { tier: 'free' })
+  await me('/api/creator/trial', 'POST', {}) // pedir de novo não reabre o teste
+  assert.equal((await (await me('/api/me')).json()).creator.plan.tier, 'free')
 })

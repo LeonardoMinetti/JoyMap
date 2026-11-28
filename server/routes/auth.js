@@ -1,6 +1,6 @@
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie'
 import { randomBytes } from 'node:crypto'
-import { sha, RESERVED, TERMS_VERSION } from '../lib.js'
+import { sha, j, RESERVED, TERMS_VERSION } from '../lib.js'
 import { DEFAULT_THEME } from '../theme.js'
 import { humanize } from '../extract.js'
 
@@ -19,7 +19,21 @@ export default function auth(app, x) {
   // GET /api/auth/google?as=viewer|creator&signup=1&back=/@slug (redireciona ao Google; no retorno cria/entra no usuário e define o cookie `sid`).
   app.get('/api/config', (c) => c.json({ minFollowers: x.minFollowers(), devLinks: cfg.dev && isLocal(c), providers: { google: !!process.env.GOOGLE_CLIENT_ID } }))
 
-  // Candidatura pública (B1): cria o cadastro "em análise". Seguidores e titularidade são conferidos por quem analisa.
+  const handleTaken = (handle) => !!db.prepare('SELECT 1 FROM creators WHERE handle=?').get(handle)
+
+  // cria o cadastro "em análise" de um e-mail já confirmado
+  const createCreator = (userId, { handle, tiktok, acceptedAt }) => {
+    let slug = handle.replace(/[._]/g, '-').slice(0, 30)
+    if (slug.length < 3 || RESERVED.has(slug)) slug = `${slug}-sp`
+    while (db.prepare('SELECT 1 FROM creators WHERE slug=?').get(slug)) slug = `${slug.slice(0, 26)}-${randomBytes(2).toString('hex')}`
+    const consents = { hosting: true, acceptedAt, termsVersion: TERMS_VERSION }
+    const r = db.prepare("INSERT INTO creators(user_id,handle,tiktok,slug,display_name,followers,status,plan_tier,theme,consents) VALUES (?,?,?,?,?,?,?,'free',?,?)")
+      .run(userId, handle, tiktok || null, slug, humanize(handle).slice(0, 60), 0, 'pending', JSON.stringify(DEFAULT_THEME), JSON.stringify(consents))
+    x.logConsent(Number(r.lastInsertRowid), 'terms', true)
+  }
+
+  // Candidatura pública (B1). Nada é gravado em nome de um e-mail antes de a pessoa abrir o link que chega nele,
+  // e a resposta é a mesma quer o e-mail já tenha conta ou não. Seguidores e titularidade são conferidos por quem analisa.
   app.post('/api/apply', async (c) => {
     const b = await c.req.json().catch(() => ({}))
     const email = String(b.email || '').trim().toLowerCase()
@@ -29,19 +43,23 @@ export default function auth(app, x) {
     if (!HANDLE.test(handle)) return c.json({ error: 'handle_invalido' }, 400)
     if (tiktok && !HANDLE.test(tiktok)) return c.json({ error: 'tiktok_invalido' }, 400)
     if (!b.acceptTerms) return c.json({ error: 'aceite_obrigatorio' }, 400)
-    db.prepare('INSERT OR IGNORE INTO users(email) VALUES (?)').run(email)
-    const u = db.prepare('SELECT * FROM users WHERE email=?').get(email)
-    const existing = x.creatorOf(u.id)
-    if (existing) return c.json({ error: 'ja_existe', status: existing.status }, 409)
-    if (db.prepare('SELECT 1 FROM creators WHERE handle=?').get(handle)) return c.json({ error: 'handle_em_uso' }, 409)
-    let slug = handle.replace(/[._]/g, '-').slice(0, 30)
-    if (slug.length < 3 || RESERVED.has(slug)) slug = `${slug}-sp`
-    while (db.prepare('SELECT 1 FROM creators WHERE slug=?').get(slug)) slug = `${slug.slice(0, 26)}-${randomBytes(2).toString('hex')}`
-    const consents = { hosting: true, acceptedAt: new Date().toISOString(), termsVersion: TERMS_VERSION }
-    const r = db.prepare('INSERT INTO creators(user_id,handle,tiktok,slug,display_name,followers,status,theme,consents) VALUES (?,?,?,?,?,?,?,?,?)')
-      .run(u.id, handle, tiktok || null, slug, humanize(handle).slice(0, 60), 0, 'pending', JSON.stringify(DEFAULT_THEME), JSON.stringify(consents))
-    x.logConsent(Number(r.lastInsertRowid), 'terms', true)
-    return c.json({ status: 'pending' })
+    const data = { handle, tiktok, acceptedAt: new Date().toISOString() }
+
+    // quem já está dentro com este e-mail não precisa confirmar de novo
+    const me = x.user(c)
+    if (me && me.email === email) {
+      if (x.creatorOf(me.id)) return c.json({ error: 'ja_existe', status: x.creatorOf(me.id).status }, 409)
+      if (handleTaken(handle)) return c.json({ error: 'handle_em_uso' }, 409)
+      createCreator(me.id, data)
+      return c.json({ status: 'pending' })
+    }
+
+    if (handleTaken(handle)) return c.json({ error: 'handle_em_uso' }, 409)
+    const token = randomBytes(24).toString('hex')
+    db.prepare('INSERT INTO login_tokens(hash,email,expires_at,apply) VALUES (?,?,?,?)').run(sha(token), email, Date.now() + 60 * 60000, JSON.stringify(data))
+    const link = `${cfg.baseUrl}/api/auth/verify?token=${token}`
+    const sent = await x.sendMail(email, 'Confirme sua candidatura', `Recebemos um pedido de mapa para @${handle} com este e-mail. Para confirmar, abra (vale 1 hora, uso único):\n${link}\n\nSe não foi você, ignore esta mensagem.`)
+    return c.json({ status: 'confirmar_email', devLink: !sent && cfg.dev && isLocal(c) ? link : undefined })
   })
 
   // Link mágico, sem senha
@@ -70,6 +88,14 @@ export default function auth(app, x) {
     const sid = randomBytes(24).toString('hex')
     db.prepare('INSERT INTO sessions(hash,user_id,expires_at) VALUES (?,?,?)').run(sha(sid), u.id, Date.now() + 30 * 86400000)
     setCookie(c, 'sid', sid, { httpOnly: true, sameSite: 'Lax', path: '/', maxAge: 30 * 86400, secure: !cfg.dev })
+    const application = j(row.apply, null)
+    if (application) {
+      if (!x.creatorOf(u.id)) {
+        if (handleTaken(application.handle)) return c.redirect('/entrar?como=criador&criar=1&erro=handle')
+        createCreator(u.id, application)
+      }
+      return c.redirect('/candidatura/enviada')
+    }
     if (restaurant) return c.redirect('/restaurante')
     if (viewer) return c.redirect(safeBack(c.req.query('back')) || '/salvos')
     return c.redirect(c.req.query('next') === 'voo' ? '/voo' : '/painel')

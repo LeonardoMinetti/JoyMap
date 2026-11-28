@@ -101,6 +101,7 @@ export function openDb(path = process.env.DB_PATH || 'data/mvp.sqlite') {
   ensureColumn(db, 'places', 'google_url', 'TEXT')
   ensureColumn(db, 'places', 'instagram_url', 'TEXT')
   ensureColumn(db, 'places', 'photo_v', 'INTEGER')
+  ensureColumn(db, 'login_tokens', 'apply', 'TEXT') // candidatura à espera da confirmação do e-mail
   db.exec('CREATE TABLE IF NOT EXISTS place_media (place_id INTEGER PRIMARY KEY, creator_id INTEGER NOT NULL, mime TEXT NOT NULL, data BLOB NOT NULL)')
   ensureColumn(db, 'events', 'dev', 'TEXT')
   ensureColumn(db, 'events', 'ref', 'TEXT')
