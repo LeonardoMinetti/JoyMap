@@ -95,3 +95,4 @@ Os deploys anteriores a esta convenção (repositório antigo `wagli-demo`) não
 | 087 | 2026-11-29 11:53 | ajuste | mascote abelha aposentado | `deploy/ajuste/087-mascote-abelha-aposentado` |
 | 088 | 2026-11-29 12:02 | ajuste | simbolos silhueta e 3d, sem contorno | `deploy/ajuste/088-simbolos-silhueta-e-3d-sem-contorno` |
 | 089 | 2026-11-29 14:35 | ajuste | simbolos basicos emoji e mapa | `deploy/ajuste/089-simbolos-basicos-emoji-e-mapa` |
+| 090 | 2026-11-29 15:26 | ajuste | icones de peruano e frutos do mar | `deploy/ajuste/090-icones-de-peruano-e-frutos-do-mar` |
