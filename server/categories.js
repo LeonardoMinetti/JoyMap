@@ -25,14 +25,14 @@ export const CATEGORIES = [
   c('sea', 'Frutos do mar', 'Comer', '#0369a1', e('fried-shrimp')),
   c('veg', 'Vegano e saudável', 'Comer', '#4d7c0f', e('green-salad')),
   c('brunch', 'Brunch', 'Comer', '#ca8a04', e('pancakes')),
-  c('petisco', 'Botecos e petiscos', 'Comer', '#92400e', e('french-fries')),
+  c('petisco', 'Botecos e petiscos', 'Comer', '#92400e', e('olive')),
   // doces, cafés e padarias
   c('cafe', 'Cafés', 'Cafés e doces', '#a16207', e('hot-beverage')),
   c('bread', 'Padarias', 'Cafés e doces', '#f59e0b', e('croissant')),
   c('cake', 'Doces e sobremesas', 'Cafés e doces', '#ec4899', e('birthday-cake')),
   c('ice', 'Sorvetes', 'Cafés e doces', '#2aa6f5', e('soft-ice-cream')),
   // beber e noite
-  c('bar', 'Bares', 'Beber e noite', '#7c3aed', e('cocktail-glass')),
+  c('bar', 'Bares', 'Beber e noite', '#7c3aed', e('clinking-glasses')),
   c('drink', 'Drinks', 'Beber e noite', '#6d28d9', e('cocktail-glass')),
   c('beer', 'Cerveja artesanal', 'Beber e noite', '#b45309', e('beer-mug')),
   c('wine', 'Vinhos', 'Beber e noite', '#881337', e('wine-glass')),
