@@ -88,10 +88,28 @@ function focusPlaces(places, mode) {
 }
 // a prévia no visual novo: a mesma tela do seguidor, com o tema que está sendo editado
 const NO_SAVED = { ids: [], toggle: () => {}, logged: false }
+// celular de verdade (375 × 812) reduzido para caber na janela, sem rolagem: o que se vê é a proporção que o seguidor tem
+const PW = 375, PH = 812, BAR = 40
+const fitScale = () => Math.max(0.62, Math.min(0.92, (window.innerHeight - 235) / (PH + 20), (window.innerWidth - 40) / (PW + 20)))
 function NewPreview({ data, view }) {
   const first = data.places.find((p) => p.lat != null)
   const ctx = useMemo(() => ({ saved: NO_SAVED, track: () => {}, video: () => {}, share: () => {}, report: () => {} }), [])
-  return <div className="sk-preview"><div className="sk-scroll"><div className="pub" style={pubVars(data.creator.theme)}><DeskAscend key={view} data={data} slug={data.creator.slug} ctx={ctx} mobile preview initialShowMap={view === 'map'} initialPlace={view === 'place' ? first?.id : null} /></div></div></div>
+  const [k, setK] = useState(fitScale)
+  useEffect(() => { const f = () => setK(fitScale()); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f) }, [])
+  // mapa no nível de cidade (onde está a maioria dos lugares), como o seguidor encontra
+  const start = useMemo(() => {
+    const ok = data.places.filter((p) => p.lat != null && p.lon != null)
+    const mid = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)]
+    return data.creator.theme.startView || data.fixedView || (ok.length ? { lat: mid(ok.map((p) => p.lat)), lon: mid(ok.map((p) => p.lon)), zoom: 12 } : undefined)
+  }, [data.places, data.fixedView, data.creator.theme.startView])
+  return (
+    <div className="sk-frame" style={{ width: (PW + 20) * k, height: (PH + 20) * k }}>
+      <div className="sk-preview" style={{ transform: `scale(${k})` }}>
+        <div className="sk-status" style={{ background: data.creator.theme.bg, color: data.creator.theme.fg }} aria-hidden="true"><b>9:41</b><i /></div>
+        <div className="sk-screen" style={{ top: BAR, height: PH - BAR }}><div className="sk-scroll"><div className="pub" style={pubVars(data.creator.theme)}><DeskAscend key={view === 'place' ? 'place:' + first?.id : view} data={{ ...data, fixedView: start }} slug={data.creator.slug} ctx={ctx} mobile preview initialShowMap={view === 'map'} initialPlace={view === 'place' ? first?.id : null} /></div></div></div>
+      </div>
+    </div>
+  )
 }
 function StudioPhone({ active, fake }) {
   const fresh = newMap()

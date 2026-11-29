@@ -126,6 +126,45 @@ export function Searches() {
 }
 
 // F3 · lugares
+// Filtro de categorias em uma linha: as mais usadas à vista e o restante num painel com busca (abre no clique)
+function CatFilter({ cats, places, value, onChange }) {
+  const [open, setOpen] = useState(false)
+  const [q, setQ] = useState('')
+  const root = useRef(null)
+  const n = useMemo(() => places.reduce((m, p) => m.set(p.category, (m.get(p.category) || 0) + 1), new Map()), [places])
+  const sorted = [...cats].sort((a, b) => (n.get(b.id) || 0) - (n.get(a.id) || 0) || a.name.localeCompare(b.name))
+  const top = sorted.slice(0, 5)
+  const sel = cats.find((c) => c.id === value)
+  if (sel && !top.includes(sel)) top[top.length - 1] = sel
+  useEffect(() => {
+    if (!open) return setQ('')
+    const out = (e) => { if (!root.current?.contains(e.target)) setOpen(false) }
+    const esc = (e) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', out); document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('pointerdown', out); document.removeEventListener('keydown', esc) }
+  }, [open])
+  const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const found = [...cats].sort((a, b) => a.name.localeCompare(b.name)).filter((c) => plain(c.name).includes(plain(q)))
+  const dot = (c) => <i className="cf-dot" style={{ background: c.color }} aria-hidden="true" />
+  const pick = (id) => { onChange(id); setOpen(false) }
+  return (
+    <div className="cf" ref={root}>
+      <div className="cf-row" role="group" aria-label="Filtrar por categoria">
+        <button type="button" className={'chip' + (!value ? ' on' : '')} aria-pressed={!value} onClick={() => pick('')}>Todas</button>
+        {top.map((c) => <button key={c.id} type="button" className={'chip' + (value === c.id ? ' on' : '')} aria-pressed={value === c.id} onClick={() => pick(value === c.id ? '' : c.id)}>{dot(c)}{c.name}<small>{n.get(c.id) || 0}</small></button>)}
+        {cats.length > top.length && <button type="button" className="chip cf-more" aria-expanded={open} onClick={() => setOpen(!open)}><Icon n="filter" s={14} c="currentColor" />Ver as {cats.length} categorias<Icon n={open ? 'caretup' : 'down'} s={14} c="currentColor" /></button>}
+      </div>
+      {open && (
+        <div className="cf-pop">
+          <div className="in" style={{ minHeight: 40 }}><Icon n="search" s={16} /><input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar categoria" aria-label="Buscar categoria" /></div>
+          <div className="cf-grid">{found.map((c) => <button key={c.id} type="button" className={'cf-item' + (value === c.id ? ' on' : '')} aria-pressed={value === c.id} onClick={() => pick(value === c.id ? '' : c.id)}>{dot(c)}<span>{c.name}</span><small>{n.get(c.id) || 0}</small></button>)}</div>
+          {!found.length && <p className="sm mut">Nenhuma categoria com esse nome.</p>}
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function PlacesPage() {
   useTitle('Lugares')
   const [places, reload] = usePlacesList()
@@ -167,7 +206,7 @@ export function PlacesPage() {
           <select className="selbox" aria-label="Ordenar" value={sort} onChange={(e) => setSort(e.target.value)}><option value="recent">Mais recentes</option><option value="opens">Mais abertos</option><option value="name">Nome (A–Z)</option></select>
           <div className="seg" role="group" aria-label="Visualização"><button className={view === 'grid' ? 'on' : ''} aria-label="Cartões" onClick={() => setView('grid')}><Icon n="grid" s={16} c={view === 'grid' ? '#fff' : '#6b6b6b'} /></button><button className={view === 'list' ? 'on' : ''} aria-label="Lista" onClick={() => setView('list')}><Icon n="menu" s={16} c={view === 'list' ? '#fff' : '#6b6b6b'} /></button></div></div>
       </div>
-      <div className="row wrap" style={{ gap: 6 }}><button className={'chip' + (!cat ? ' on' : '')} onClick={() => setCat('')}>Todas as categorias</button>{cats.map((c) => <button key={c.id} className={'chip' + (cat === c.id ? ' on' : '')} onClick={() => setCat(cat === c.id ? '' : c.id)}><span style={{ width: 10, height: 10, borderRadius: '50%', background: c.color, display: 'inline-block' }} />{c.name}</button>)}</div>
+      <CatFilter cats={cats} places={live} value={cat} onChange={setCat} />
       {view === 'grid' ? (
         <div className="plgrid">{list.map((p) => { const st = status(p); const pf = perf.get(p.id); const cc = catOf(theme, p.category); return (
           <div key={p.id} className="card plc" role="button" tabIndex={0} onClick={() => navigate(`/revisar/${p.id}`)} onKeyDown={(e) => e.key === 'Enter' && navigate(`/revisar/${p.id}`)}>

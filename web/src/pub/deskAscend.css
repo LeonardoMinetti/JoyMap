@@ -109,12 +109,11 @@
 .as.m .as-brand{padding-right:8px}.as.m .as-brand .jm-brand,.as.m .as-brand .jm-brand span{width:44px;height:22px}
 .as.m .as-tools .ms-ib{width:36px;height:36px}
 .as.m.map .as-side{top:126px;height:calc(100dvh - 188px)}
-.sk-preview .as.m.map .as-side{height:calc(100% - 188px)}
 .as.m .as-filters .ms-subnav{gap:6px}.as.m .as-filters .ms-subnav>button{padding:0 8px;gap:4px}.as.m .as-filters .ms-subnav>button>svg{display:none}
 .as.m .as-quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.as.m .as-quick>button{flex:none}
 .as.m .as-filters .ms-subnav>button{font-size:12.5px!important;padding:0 6px}
 .as.m.has-brand .as-id{flex-wrap:wrap;row-gap:6px}.as.m.has-brand .as-brand{flex-basis:100%;border:0;padding:0}.as.m.has-brand .as-right{align-self:end}
-.as.m.map.has-brand .as-side{top:156px;height:calc(100dvh - 218px)}.sk-preview .as.m.map.has-brand .as-side{height:calc(100% - 218px)}
+.as.m.map.has-brand .as-side{top:156px;height:calc(100dvh - 218px)}
 
 /* computador: salvar, compartilhar e conta (ações de quem visita) num bloco na cor de destaque */
 .as-tools{background:var(--acc);color:var(--onacc);border-radius:99px;padding:3px}

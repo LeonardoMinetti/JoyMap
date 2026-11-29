@@ -17,9 +17,33 @@ body.skin-new .chip{border-width:1px;border-color:#e4e4e8;font-weight:500}body.s
 body.skin-new .in,body.skin-new .selbox{border-width:1px;border-color:#e0e0e4;box-shadow:none}
 body.skin-new .tab{box-shadow:none;border:1px solid #e9e9ec;font-weight:500}body.skin-new .tab.on{border-color:#171713}
 body.skin-new .stm-h{background:#fafafa}
-body.skin-new .sk-preview{width:300px;height:610px;border-radius:34px;border:8px solid #171713;overflow:hidden;position:relative;transform:translateZ(0);background:#fff;margin:0 auto}
-body .sk-preview>.sk-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden}
-.sk-preview .as.m.map .as-side{top:70px;height:calc(100% - 132px)}
-/* prévia do Estúdio: cantos redondos do aparelho não podem cortar a navegação */
-.sk-preview .as .as-tabs{height:80px;padding-bottom:18px}.sk-preview .as .as-flip{bottom:94px}.sk-preview .as-peek{bottom:88px}
-.sk-preview .as.m.map .as-side{height:calc(100% - 206px)}.sk-preview .as.m.map.has-brand .as-side{height:calc(100% - 236px)}
+/* prévia do Estúdio: tela de 375 × 812 reduzida por inteiro (a escala vem do componente) */
+.sk-frame{position:relative;margin:0 auto}
+.sk-preview{position:absolute;left:0;top:0;width:395px;height:832px;box-sizing:border-box;border:10px solid #171713;border-radius:54px;overflow:hidden;background:#fff;transform-origin:0 0}
+.sk-status{position:absolute;left:0;right:0;top:0;height:40px;display:flex;align-items:center;padding:0 30px;font:600 15px var(--body)}
+.sk-status i{position:absolute;left:50%;top:9px;width:108px;height:28px;margin-left:-54px;border-radius:99px;background:#000}
+.sk-screen{position:absolute;left:0;width:375px;overflow:hidden;transform:translateZ(0)}
+.sk-screen .sk-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.sk-screen .pub,.sk-screen .as{height:100%;min-height:0}
+.sk-screen .as.m.map{overflow:hidden}
+/* tela cheia de mapa: da busca até as abas, como no celular */
+.sk-screen .as.m.map .as-side{top:126px;height:calc(100% - 126px - 80px)}
+.sk-screen .as.m.map.has-brand .as-side{top:156px;height:calc(100% - 156px - 80px)}
+.sk-screen .as .as-tabs{height:80px;padding-bottom:18px}
+.sk-screen .as .as-flip{bottom:94px}.sk-screen .as-peek{bottom:88px}
+/* no computador e no celular a prévia já vem na medida: sem zoom extra */
+.stbody .prev>div,.studio .prev>div{zoom:1}
+
+
+/* filtro de categorias (Lugares) */
+.cf{position:relative}
+.cf-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cf-row .chip small,.cf-item small{font-size:11.5px;opacity:.55;font-weight:500}
+.cf-dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.cf-pop{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 8px);background:#fff;border:1px solid #e4e4e8;border-radius:16px;box-shadow:0 18px 40px rgba(23,23,19,.14);padding:14px;display:flex;flex-direction:column;gap:12px}
+.cf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px;max-height:min(46vh,360px);overflow:auto}
+.cf-item{display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:10px;padding:9px 10px;font:500 13px var(--body);color:var(--ink);text-align:left;cursor:pointer}
+.cf-item span{flex:1;min-width:0}
+.cf-item:hover{background:#f4f4f5}
+.cf-item.on{background:var(--ink);color:#fff}
+@media (max-width:700px){.cf-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.cf-row .chip{flex:none}.cf-grid{grid-template-columns:1fr}}
