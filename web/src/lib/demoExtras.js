@@ -1,11 +1,10 @@
 // Telas que dependem do servidor, com dados fictícios, só para a demonstração publicada (GitHub Pages):
-// administração, mapa geral, restaurantes e "Meu voo". Nada é enviado: o estado vive na memória da aba (some ao recarregar)
-// e, no voo, no sessionStorage. Os nomes e números são inventados.
+// administração, mapa geral e restaurantes. Nada é enviado: o estado vive na memória da aba (some ao recarregar).
+// Os nomes e números são inventados.
 import { DEMO_GUIDES } from '../demoGuides.js'
 import { withBase } from './base.js'
-import { DEMO_PLACES, DEMO_ALL } from '../demoData.js'
+import { DEMO_PLACES } from '../demoData.js'
 import { ICON_PATHS } from './icons.jsx'
-import { PERSONALITIES, XP_PER_VISIT, levelOf, nextOf } from '../levels.js'
 
 const err = (m, status = 400) => Object.assign(new Error(m), { status, data: { error: m } })
 const ROLE = 'wagli_role_demo'
@@ -70,18 +69,6 @@ function pick(i) { const p = DEMO_PLACES[i] || DEMO_PLACES[0]; return { lat: p.l
 const crit = (c) => (!c.followers ? 'unknown' : c.followers >= adm().min ? 'met' : 'below')
 const adminCreators = () => ({ minFollowers: adm().min, creators: adm().creators.map((c) => ({ ...c, criterion: crit(c) })) })
 
-// ---------- voo ----------
-const VK = 'wagli_voo_demo_v1'
-const voo = () => {
-  try { const r = sessionStorage.getItem(VK); if (r) return JSON.parse(r) } catch { /* ok */ }
-  return { personality: 'brincalhona', visits: DEMO_PLACES.slice(0, 12).map((p) => p.id) }
-}
-const saveVoo = (v) => { try { sessionStorage.setItem(VK, JSON.stringify(v)) } catch { /* ok */ } }
-const vooState = (v) => {
-  const xp = v.visits.length * XP_PER_VISIT, lv = levelOf(xp), nx = nextOf(xp)
-  const recent = [...v.visits].reverse().slice(0, 5).map((id) => ({ name: DEMO_ALL.find((p) => p.id === id)?.name || 'Lugar', slug: 'demo', creator: 'Mapa de demonstração' }))
-  return { personality: v.personality, xp, visits: v.visits.length, level: lv.n, levelName: lv.name, next: nx ? { level: nx.n, name: nx.name, at: nx.min, missing: nx.min - xp } : null, recent }
-}
 
 export async function demoExtrasApi(path, { method = 'GET', body = {} } = {}) {
   const [p, qs = ''] = path.split('?')
@@ -132,17 +119,5 @@ export async function demoExtrasApi(path, { method = 'GET', body = {} } = {}) {
   if ((m = p.match(/^\/admin\/claims\/(\d+)$/))) { const c = adm().claims.find((x) => x.id === Number(m[1])); if (c) c.status = body.status; return { ok: true } }
   if (p === '/admin/metrics') return { funnel: [['Candidaturas', 120], ['Aprovados', 64], ['Conectaram conta', 51], ['Publicaram o mapa', 43], ['Pagantes', 0]], studio: { changedVisual: 62, customSymbol: 18, customDomain: 7, network: 35 } }
 
-  // meu voo
-  if (p === '/voo' && method === 'GET') return vooState(voo())
-  if (p === '/voo' && method === 'PUT') { if (!PERSONALITIES.some(([k]) => k === body.personality)) throw err('personalidade_invalida'); const v = voo(); v.personality = body.personality; saveVoo(v); return vooState(v) }
-  if ((m = p.match(/^\/voo\/visited\/([\w-]+)$/))) return { ids: m[1] === 'demo' ? voo().visits : [] }
-  if (p === '/voo/visits' && method === 'POST') {
-    const v = voo(), before = vooState(v), id = Number(body.placeId)
-    if (body.slug !== 'demo' || !DEMO_ALL.some((x) => x.id === id)) throw err('lugar_indisponivel', 404)
-    if (!v.visits.includes(id)) v.visits.push(id)
-    saveVoo(v)
-    const after = vooState(v)
-    return { ...after, gained: after.xp - before.xp, leveledUp: after.level > before.level }
-  }
   return null
 }

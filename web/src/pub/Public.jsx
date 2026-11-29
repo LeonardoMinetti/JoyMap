@@ -1,6 +1,5 @@
 import { catsOf } from '../../../server/categories.js'
 import { googleSearchUrl, safeUrl } from '../../../server/placelinks.js'
-import VisitButton from './VisitButton.jsx'
 import MapSheet, { PubTabs } from './MapSheet.jsx'
 import PlaceFicha from './PlaceFicha.jsx'
 import DeskAscend from './DeskAscend.jsx'

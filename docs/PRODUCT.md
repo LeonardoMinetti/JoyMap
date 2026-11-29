@@ -36,7 +36,7 @@ Além deles existe o **administrador** (equipe JoyMap), que não aparece como bo
 7. **Roteiros**: monta trilhas de paradas com texto. Podem ser **vendidos** (com produtos e pré-visualização gratuita) ou **patrocinados** por uma marca.
 
 ### 2.2 Explorador
-Abre o mapa de um criador, filtra (categoria, bairro, cidade, "abertos agora", perto de mim), vê Novidades, fichas e roteiros e **salva lugares** com o coração. Sem conta, os salvos ficam no aparelho; com conta, ficam no servidor e aparecem em **Meus salvos** de todos os mapas. O criador **não sabe quem salvou**. Há também o recurso "Já fui", que dá XP à abelha do usuário (seção 5).
+Abre o mapa de um criador, filtra (categoria, bairro, cidade, "abertos agora", perto de mim), vê Novidades, fichas e roteiros e **salva lugares** com o coração. Sem conta, os salvos ficam no aparelho; com conta, ficam no servidor e aparecem em **Meus salvos** de todos os mapas. O criador **não sabe quem salvou**.
 
 ### 2.3 Restaurante
 Cria conta, **reivindica um lugar** (busca nos mapas dos criadores e informa um contato), a equipe confere que a pessoa é responsável e libera o painel. O painel mostra **quais criadores indicaram** o lugar (só os que consentiram em compartilhar dados agregados), quantas indicações têm publicidade declarada e a **percepção de confiança**. Reivindicar dá o direito de corrigir os dados do lugar e ver contagens agregadas, **nunca poder sobre o que os criadores publicam**.
@@ -114,9 +114,9 @@ Fila de candidaturas (com critério de seguidores ajustável), revisão de mapas
 
 ---
 
-## 5. Gamificação (abelha)
+## 5. Gamificação
 
-24 abelhas (4 níveis × 6 personalidades). Níveis: **Primeiro voo** (0–99 XP), **Exploradora** (100–299), **Polinizadora** (300–699), **Guardiã** (700+). Hoje só há uma forma de ganhar XP: marcar **"Já fui"** em um lugar (+10 XP, até 10 por dia, declarado pelo usuário). A personalidade é só expressão e não muda o nível.
+O mascote abelha e o recurso "Já fui" foram aposentados em 29/11/2026.
 
 ---
 
@@ -165,7 +165,7 @@ Variáveis (ver `.env.example`): `PORT`, `BASE_URL`, `MIN_FOLLOWERS`, `ADMIN_EMA
 ## 9. Estrutura
 
 ```
-server/        API (Hono + node:sqlite): auth, criador, público, viewer, admin, voo
+server/        API (Hono + node:sqlite): auth, criador, público, viewer, admin
   plans.js     planos e permissões (fonte única)   offers.js  roteiros pagos, produtos e patrocínio
   hours.js     horários                            theme.js   tema e SVG seguros
 web/src/
@@ -178,7 +178,7 @@ tests/         testes do servidor
 
 ## 10. Identidade
 
-Amarelo `#FFC400`, preto `#171713`, creme e Inter. O logotipo e as abelhas vêm do Figma e ficam em `web/src/brand/` sem alteração. Símbolos do Estúdio: Básicos (próprios), 3D (Fluent Emoji, MIT), Emoji (Noto, Apache-2.0) e Contorno (Lucide, ISC), além de SVGs enviados pelo criador.
+Amarelo `#FFC400`, preto `#171713`, creme e Inter. O logotipo vem do Figma e fica em `web/src/brand/` sem alteração. Símbolos do Estúdio: Básicos (próprios), 3D (Fluent Emoji, MIT), Emoji (Noto, Apache-2.0) e Contorno (Lucide, ISC), além de SVGs enviados pelo criador.
 
 ## 11. Deploys: nome e categoria
 

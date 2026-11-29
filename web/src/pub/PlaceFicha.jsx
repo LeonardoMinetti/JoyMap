@@ -1,7 +1,6 @@
 // Ficha do lugar, igual no computador e no celular: imagem à esquerda; nome, descrição e categorias à direita; endereço, horário e contato embaixo.
 import React, { useState } from 'react'
 import { PlacePhoto, PostLink, OpenTag } from './shared.jsx'
-import VisitButton from './VisitButton.jsx'
 import { Icon } from '../lib/icons.jsx'
 import { catOf } from '../theme.jsx'
 import { Link } from '../lib/router.jsx'
@@ -55,7 +54,6 @@ export default function PlaceFicha({ place, data, ctx }) {
           <div className="fx-actions">
             <button type="button" className="pb sec" aria-pressed={isSaved} onClick={() => ctx.saved.toggle(place.id)}><Icon n="heart" s={16} c={isSaved ? '#d93a1c' : 'currentColor'} />{isSaved ? 'Salvo' : 'Salvar'}</button>
             <button type="button" className="pb sec" aria-label="Compartilhar" onClick={() => ctx.share(place)}><Icon n="share" s={18} c="currentColor" /></button>
-            {!creator.demo && !creator.noVisit && <VisitButton slug={creator.slug} placeId={place.id} />}
           </div>
           {place.about && <p className="fx-about">{place.about}</p>}
           <div className="fx-cats">{cats.map((c) => <span key={c.id}>{c.name}</span>)}</div>

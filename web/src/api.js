@@ -11,11 +11,10 @@ async function staticApi(path, opts) {
   if (path === '/auth/demo-restaurante' || path === '/auth/demo-admin') { demoLeave(); roleEnter(path.endsWith('admin') ? 'admin' : 'restaurante'); return { ok: true } }
   if (path === '/auth/demo' || path === '/auth/logout') { roleLeave(); if (path === '/auth/logout') viewerLeave(); return demoCreatorApi(path, opts) }
   if (path === '/me') {
-    // telas de administração, restaurante e voo: abrir o endereço direto já entra com um perfil fictício
+    // telas de administração e restaurante: abrir o endereço direto já entra com um perfil fictício
     const rp = stripBase(location.pathname)
     const want = /^\/admin(\/|$)/.test(rp) ? 'admin' : /^\/restaurante/.test(rp) ? 'restaurante' : ''
     if (want) { demoLeave(); roleEnter(want) }
-    else if (/^\/voo/.test(rp) && !viewerEmail() && !demoOn()) { roleLeave(); viewerEnter('explorador@teste.wagli') }
     else if (!demoOn() && isCreatorPath(rp)) { roleLeave(); demoEnter() }
   }
   if (demoOn()) { const r = await demoCreatorApi(path, opts); if (r) return r }

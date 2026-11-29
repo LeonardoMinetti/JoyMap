@@ -239,7 +239,7 @@ export function FinalCta() {
     <section className="sec fc" aria-labelledby="fim" style={{ overflow: 'hidden', paddingBottom: 110 }}>
       <Floaters set="g" />
       <div className="w col" style={{ alignItems: 'center', textAlign: 'center', gap: 22, position: 'relative' }}>
-        <span className="tag" style={{ background: 'var(--cream)' }}>Seu jeito. Seu voo.</span>
+        <span className="tag" style={{ background: 'var(--cream)' }}>Seu jeito. Seu mapa.</span>
         <h2 id="fim" className="d h-sec" style={{ maxWidth: 760 }}>Você já tem o conteúdo. Falta o mapa.</h2>
         <p className="lead" style={{ maxWidth: 560 }}>Dê um novo destino às suas recomendações e descubra até onde elas podem levar sua audiência.</p>
         <div className="row wrap" style={{ gap: 12, justifyContent: 'center' }}><Link className="btn dk btn-lg" to="/entrar?criar=1">Pedir convite</Link><Link className="btn ln btn-lg" to="/@demo">Ver um mapa de exemplo</Link></div>

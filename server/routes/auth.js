@@ -74,7 +74,7 @@ export default function auth(app, x) {
     db.prepare('DELETE FROM login_tokens WHERE expires_at<?').run(Date.now())
     const token = randomBytes(24).toString('hex')
     db.prepare('INSERT INTO login_tokens(hash,email,expires_at) VALUES (?,?,?)').run(sha(token), e, Date.now() + 15 * 60000)
-    const dest = next === 'restaurante' ? '&next=restaurante' : next === 'viewer' ? `&next=viewer${safeBack(back) ? `&back=${encodeURIComponent(safeBack(back))}` : ''}` : next === '/voo' ? '&next=voo' : ''
+    const dest = next === 'restaurante' ? '&next=restaurante' : next === 'viewer' ? `&next=viewer${safeBack(back) ? `&back=${encodeURIComponent(safeBack(back))}` : ''}` : ''
     const link = `${cfg.baseUrl}/api/auth/verify?token=${token}${dest}`
     if (await x.sendMail(e, 'Seu link de acesso', `Abra para entrar (vale 15 minutos, uso único):\n${link}`)) return c.json({ ok: true })
     return c.json({ ok: true, devLink: cfg.dev && isLocal(c) ? link : undefined })
@@ -103,7 +103,7 @@ export default function auth(app, x) {
     }
     if (restaurant) return c.redirect('/restaurante')
     if (viewer) return c.redirect(safeBack(c.req.query('back')) || '/salvos')
-    return c.redirect(c.req.query('next') === 'voo' ? '/voo' : '/painel')
+    return c.redirect('/painel')
   })
   // Só em desenvolvimento: "Entrar com Instagram" simulado, sem Meta e sem e-mail. Entra num criador de teste já aprovado.
   app.post('/api/auth/demo', (c) => {
