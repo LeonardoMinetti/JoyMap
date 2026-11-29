@@ -30,20 +30,24 @@ export const EMOJI = [
   ['light-bulb', 'Ideia', 'Destaques'], ['magnifying-glass-tilted-left', 'Busca', 'Destaques'], ['bar-chart', 'Gráfico', 'Destaques'], ['locked', 'Privado', 'Destaques'], ['handshake', 'Parceria', 'Destaques'], ['map', 'Mapa', 'Lugares'],
 ]
 
+// Material Icons (Google, Apache-2.0), no estilo dos marcadores de mapa. MAPA = ícone de cada categoria.
+export const MAPA = {'stuffed-flatbread':'kebab-dining','cut-of-meat':'outdoor-grill','pot-of-food':'soup-kitchen','dumpling':'takeout-dining','curry-rice':'rice-bowl','baguette-bread':'bakery-dining','spaghetti':'dinner-dining','sushi':'set-meal','taco':'tapas','fish':'set-meal','steaming-bowl':'ramen-dining','fork-and-knife-with-plate':'restaurant','pizza':'local-pizza','hamburger':'lunch-dining','sandwich':'fastfood','poultry-leg':'outdoor-grill','fried-shrimp':'set-meal','green-salad':'eco','pancakes':'brunch-dining','french-fries':'fastfood','hot-beverage':'local-cafe','croissant':'bakery-dining','birthday-cake':'cake','soft-ice-cream':'icecream','ice-cream':'icecream','cocktail-glass':'local-bar','beer-mug':'sports-bar','wine-glass':'wine-bar','party-popper':'celebration','ticket':'local-activity','artist-palette':'palette','clapper-board':'theaters','books':'menu-book','national-park':'park','hotel':'hotel','bicycle':'fitness-center','paw-prints':'pets','shopping-bags':'shopping-bag','house-with-garden':'yard','tomato':'shopping-basket'}
+const MATERIAL = [...new Set(Object.values(MAPA))].map((n) => [n, n, 'Mapa'])
+
 // Estilos de biblioteca. `color`: o desenho já traz as próprias cores (não herda a cor da categoria).
 export const LIBS = {
   fluent3d: { label: '3D', long: 'Emojis 3D (Fluent Emoji, Microsoft)', license: 'MIT', color: true, vb: '0 0 32 32', cat: EMOJI, src: 'https://github.com/microsoft/fluentui-emoji' },
   noto: { label: 'Emoji', long: 'Emojis coloridos (Noto Emoji, Google)', license: 'Apache-2.0', color: true, vb: '0 0 128 128', cat: EMOJI, src: 'https://github.com/googlefonts/noto-emoji' },
-  silhueta: { label: 'Silhueta', long: 'Desenhos cheios de uma cor só (Fluent Emoji High Contrast, Microsoft)', license: 'MIT', color: false, vb: '0 0 32 32', cat: EMOJI, src: 'https://github.com/microsoft/fluentui-emoji' },
-  volume: { label: '3D', long: 'Desenhos com volume e sombra (Fluent Emoji 3D, Microsoft)', license: 'MIT', color: true, png: 'emoji3d', cat: EMOJI, src: 'https://github.com/microsoft/fluentui-emoji' },
+  mapa: { label: 'Mapa', long: 'Ícones de uma cor, no estilo de marcadores de mapa (Material Icons, Google)', license: 'Apache-2.0', color: false, vb: '0 0 24 24', cat: MATERIAL, src: 'https://github.com/google/material-design-icons' },
 }
-export const LIB_ID = /^lib:(fluent3d|noto|silhueta|volume):([a-z0-9-]{1,48})$/
+export const LIB_ID = /^lib:(fluent3d|noto|mapa):([a-z0-9-]{1,48})$/
 
 // Equivalência entre as categorias dos exemplos (cafe, bar...) e o ícone de cada biblioteca.
 export const SAMPLE_ICON = {
   fluent3d: { cafe: 'hot-beverage', bar: 'cocktail-glass', rest: 'fork-and-knife-with-plate', fish: 'sushi', burger: 'hamburger', pizza: 'pizza', cake: 'birthday-cake', bread: 'croissant', tour: 'shopping-bags', ice: 'ice-cream' },
 }
-SAMPLE_ICON.noto = SAMPLE_ICON.silhueta = SAMPLE_ICON.volume = SAMPLE_ICON.fluent3d
+SAMPLE_ICON.noto = SAMPLE_ICON.fluent3d
+SAMPLE_ICON.mapa = Object.fromEntries(Object.entries(SAMPLE_ICON.fluent3d).map(([k, v]) => [k, MAPA[v]]).filter(([, v]) => v))
 
 // Rostos e pessoas usados só nas ilustrações da landing (fora do seletor de símbolos do Estúdio).
 export const EXTRA_EMOJI = ['person-shrugging', 'person-facepalming', 'unamused-face', 'thinking-face', 'pouting-face', 'weary-face', 'confused-face', 'face-with-monocle']

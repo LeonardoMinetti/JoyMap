@@ -178,7 +178,7 @@ tests/         testes do servidor
 
 ## 10. Identidade
 
-Amarelo `#FFC400`, preto `#171713`, creme e Inter. O logotipo vem do Figma e fica em `web/src/brand/` sem alteração. Símbolos do Estúdio: Básicos (próprios), (Fluent Emoji, MIT), Emoji (Noto, Apache-2.0) e Silhueta (Fluent High Contrast, MIT) e 3D (Fluent Emoji 3D, MIT), além de SVGs enviados pelo criador.
+Amarelo `#FFC400`, preto `#171713`, creme e Inter. O logotipo vem do Figma e fica em `web/src/brand/` sem alteração. Símbolos do Estúdio: Básicos (Fluent Emoji, MIT), Emoji (Noto, Apache-2.0) e Mapa (Material Icons, Apache-2.0), além de SVGs enviados pelo criador.
 
 ## 11. Deploys: nome e categoria
 
