@@ -20,3 +20,6 @@ body.skin-new .stm-h{background:#fafafa}
 body.skin-new .sk-preview{width:300px;height:610px;border-radius:34px;border:8px solid #171713;overflow:hidden;position:relative;transform:translateZ(0);background:#fff;margin:0 auto}
 body .sk-preview>.sk-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden}
 .sk-preview .as.m.map .as-side{top:70px;height:calc(100% - 132px)}
+/* prévia do Estúdio: cantos redondos do aparelho não podem cortar a navegação */
+.sk-preview .as .as-tabs{height:80px;padding-bottom:18px}.sk-preview .as .as-flip{bottom:94px}.sk-preview .as-peek{bottom:88px}
+.sk-preview .as.m.map .as-side{height:calc(100% - 206px)}.sk-preview .as.m.map.has-brand .as-side{height:calc(100% - 236px)}

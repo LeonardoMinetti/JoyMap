@@ -91,3 +91,4 @@ Os deploys anteriores a esta convenção (repositório antigo `wagli-demo`) não
 | 083 | 2026-11-28 17:58 | ajuste | correcoes de seguranca: limite de pedidos e conferencia de imagens | `deploy/ajuste/083-correcoes-de-seguranca-limite-de-pedidos` |
 | 084 | 2026-11-28 19:39 | docs | README para visitantes, com telas | `deploy/docs/084-readme-para-visitantes-com-telas` |
 | 085 | 2026-11-28 20:50 | site | dominio joymap.com.br | `deploy/site/085-dominio-joymap-com-br` |
+| 086 | 2026-11-29 09:13 | site | mockups com espaco para a navegacao | `deploy/site/086-mockups-com-espaco-para-a-navegacao` |

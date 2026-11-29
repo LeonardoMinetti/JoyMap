@@ -666,3 +666,11 @@
 .pn-c .pn-wait,.pn-c.pn-pro .pn-wait{background:transparent;border:2px dashed currentColor;color:inherit;cursor:default;box-shadow:none;transform:none}
 .pn-c.pn-pro .pn-badge{background:#fff;color:var(--ink)}
 .pn-c.pn-pro .pn-wait{color:#fff}
+/* mockup inteiro (com cantos redondos e barra de início): a navegação sobe para ficar toda visível */
+.dv:not(.cut) .lpv-new .as-tabs{height:86px;padding-bottom:24px}
+.dv:not(.cut) .lpv-new .as .as-flip{bottom:100px}.dv:not(.cut) .lpv-new .as-peek{bottom:94px}
+.dv:not(.cut) .lpv-new .as.m.map .as-side{height:calc(100% - 212px)}.dv:not(.cut) .lpv-new .as.m.map.has-brand .as-side{height:calc(100% - 242px)}
+/* mockup cortado embaixo: um respiro para os nomes das abas não encostarem na borda */
+.dv.cut .lpv-new .as-tabs{height:76px;padding-bottom:14px}
+.dv.cut .lpv-new .as .as-flip{bottom:90px}.dv.cut .lpv-new .as-peek{bottom:84px}
+.dv.cut .lpv-new .as.m.map .as-side{height:calc(100% - 202px)}.dv.cut .lpv-new .as.m.map.has-brand .as-side{height:calc(100% - 232px)}
