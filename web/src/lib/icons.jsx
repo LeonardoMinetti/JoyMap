@@ -71,7 +71,7 @@ export function Icon({ n = 'pin', s = 24, c = '#171717', sym: sym0 }) {
   useLibVersion()
   const lib = sym0 && sym0.lib ? libIcon(sym0.lib) : null
   const sym = sym0 && sym0.d ? sym0 : null
-  if (lib) return <span style={{ display: 'inline-flex', lineHeight: 0 }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: libHtml(lib, s, c, 2) }} />
+  if (lib) return <span style={{ display: 'inline-flex', lineHeight: 0 }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: libHtml(lib, s, c) }} />
   const fill = sym && sym.mode === 'fill'
   return (
     <span style={{ display: 'inline-flex', lineHeight: 0 }}>

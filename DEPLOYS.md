@@ -93,3 +93,4 @@ Os deploys anteriores a esta convenção (repositório antigo `wagli-demo`) não
 | 085 | 2026-11-28 20:50 | site | dominio joymap.com.br | `deploy/site/085-dominio-joymap-com-br` |
 | 086 | 2026-11-29 09:13 | site | mockups com espaco para a navegacao | `deploy/site/086-mockups-com-espaco-para-a-navegacao` |
 | 087 | 2026-11-29 11:53 | ajuste | mascote abelha aposentado | `deploy/ajuste/087-mascote-abelha-aposentado` |
+| 088 | 2026-11-29 12:02 | ajuste | simbolos silhueta e 3d, sem contorno | `deploy/ajuste/088-simbolos-silhueta-e-3d-sem-contorno` |

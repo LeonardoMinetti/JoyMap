@@ -300,13 +300,13 @@ export function StudioCategories() {
 
 // D4 · biblioteca de símbolos
 // Pacote de símbolos: vale para todas as categorias de uma vez (o criador não escolhe símbolo por categoria)
-const PACKS = [['base', 'Básicos', 'Ícones simples do JoyMap'], ...Object.entries(LIBS).map(([k, v]) => [k, v.label, v.long])]
+const PACKS = [['base', 'Básicos', 'Ícones simples do JoyMap'], ...Object.entries(LIBS).filter(([k]) => k !== 'fluent3d').map(([k, v]) => [k, v.label, v.long])]
 const packIcon = (pack, cat) => { const b = cat.base || cat.id; return pack === 'base' ? CATEGORIES.find((c) => c.id === b).icon : SAMPLE_ICON[pack][b] ? `lib:${pack}:${SAMPLE_ICON[pack][b]}` : cat.icon }
 function SymbolPicker() {
   const { theme: T, setTheme, c: cr } = useStudio()
   const current = PACKS.find(([k]) => T.categories.every((c) => c.icon === packIcon(k, c)))?.[0] || null
   const apply = (k, label) => { setTheme((t) => ({ categories: t.categories.map((c) => ({ ...c, icon: packIcon(k, c) })) })); toast(`Pacote ${label} aplicado a todas as categorias`) }
-  const show = (k, c) => { const id = packIcon(k, c); const lib = LIBS[k]; return <span key={c.id} title={c.name} style={{ width: 34, height: 34, borderRadius: '50%', background: lib?.color ? '#f1f1f4' : c.color, display: 'grid', placeItems: 'center' }}>{k === 'base' ? <Icon {...symOf({ icon: id }, cr.symbols)} s={18} c="#fff" /> : <Icon sym={{ lib: id }} s={lib.color ? 24 : 18} c="#fff" />}</span> }
+  const show = (k, c) => { const id = packIcon(k, c); const lib = LIBS[k]; return <span key={c.id} title={c.name} style={{ width: 34, height: 34, borderRadius: '50%', background: lib?.color ? '#f1f1f4' : c.color, display: 'grid', placeItems: 'center' }}>{k === 'base' ? <Icon {...symOf({ icon: id }, cr.symbols)} s={18} c="#fff" /> : <Icon sym={{ lib: id }} s={24} c="#fff" />}</span> }
   return (
     <>
       <div><h2 className="d s26">Pacote de símbolos</h2><p className="sm mut">O pacote vale para todas as categorias de uma vez, no mapa e nos pins.</p></div>

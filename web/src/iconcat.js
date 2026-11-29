@@ -30,39 +30,20 @@ export const EMOJI = [
   ['light-bulb', 'Ideia', 'Destaques'], ['magnifying-glass-tilted-left', 'Busca', 'Destaques'], ['bar-chart', 'Gráfico', 'Destaques'], ['locked', 'Privado', 'Destaques'], ['handshake', 'Parceria', 'Destaques'], ['map', 'Mapa', 'Lugares'],
 ]
 
-// Lucide (ISC): ícones de contorno, de uma cor.
-export const LUCIDE = [
-  ['utensils', 'Restaurante', 'Comida'], ['utensils-crossed', 'Talheres', 'Comida'], ['pizza', 'Pizza', 'Comida'], ['sandwich', 'Sanduíche', 'Comida'], ['soup', 'Sopa', 'Comida'],
-  ['salad', 'Salada', 'Comida'], ['beef', 'Carne', 'Comida'], ['drumstick', 'Frango', 'Comida'], ['ham', 'Presunto', 'Comida'], ['fish', 'Peixe', 'Comida'],
-  ['egg-fried', 'Ovo', 'Comida'], ['croissant', 'Padaria', 'Comida'], ['wheat', 'Grãos', 'Comida'], ['cooking-pot', 'Panela', 'Comida'], ['chef-hat', 'Chef', 'Comida'],
-  ['cake-slice', 'Bolo', 'Doces'], ['cookie', 'Biscoito', 'Doces'], ['candy', 'Bala', 'Doces'], ['ice-cream-cone', 'Sorvete', 'Doces'], ['donut', 'Donut', 'Doces'],
-  ['apple', 'Fruta', 'Doces'], ['cherry', 'Cereja', 'Doces'], ['citrus', 'Cítrico', 'Doces'], ['popcorn', 'Pipoca', 'Doces'],
-  ['coffee', 'Café', 'Bebidas'], ['wine', 'Vinho', 'Bebidas'], ['beer', 'Cerveja', 'Bebidas'], ['martini', 'Drinks', 'Bebidas'], ['cup-soda', 'Refresco', 'Bebidas'], ['milk', 'Leite', 'Bebidas'],
-  ['store', 'Loja', 'Lugares'], ['shopping-bag', 'Compras', 'Lugares'], ['shopping-cart', 'Mercado', 'Lugares'], ['house', 'Casa', 'Lugares'], ['hotel', 'Hotel', 'Lugares'],
-  ['bed-double', 'Hospedagem', 'Lugares'], ['building-2', 'Prédio', 'Lugares'], ['ferris-wheel', 'Roda-gigante', 'Lugares'], ['music', 'Música', 'Lugares'], ['mic', 'Karaokê', 'Lugares'],
-  ['film', 'Cinema', 'Lugares'], ['book-open', 'Livros', 'Lugares'], ['camera', 'Foto', 'Lugares'], ['palette', 'Arte', 'Lugares'], ['tent', 'Camping', 'Lugares'],
-  ['tree-palm', 'Praia', 'Lugares'], ['mountain', 'Montanha', 'Lugares'], ['trees', 'Parque', 'Lugares'], ['bike', 'Bicicleta', 'Lugares'], ['car', 'Carro', 'Lugares'],
-  ['ticket', 'Ingresso', 'Lugares'], ['map-pin', 'Marcador', 'Lugares'], ['compass', 'Bússola', 'Lugares'], ['paw-print', 'Pet friendly', 'Lugares'], ['dumbbell', 'Academia', 'Lugares'],
-  ['flower-2', 'Flores', 'Lugares'], ['leaf', 'Natural', 'Lugares'], ['umbrella', 'Guarda-sol', 'Lugares'],
-  ['heart', 'Favorito', 'Destaques'], ['star', 'Estrela', 'Destaques'], ['flag', 'Imperdível', 'Destaques'], ['clock', 'Aberto tarde', 'Destaques'], ['sparkles', 'Novo', 'Destaques'],
-  ['flame', 'Em alta', 'Destaques'], ['gift', 'Presente', 'Destaques'], ['party-popper', 'Festa', 'Destaques'], ['crown', 'Coroa', 'Destaques'], ['trophy', 'Troféu', 'Destaques'],
-  ['gem', 'Joia', 'Destaques'], ['sun', 'Sol', 'Destaques'], ['moon', 'Noite', 'Destaques'], ['thumbs-up', 'Aprovado', 'Destaques'], ['badge-dollar-sign', 'Bom e barato', 'Destaques'],
-]
-
 // Estilos de biblioteca. `color`: o desenho já traz as próprias cores (não herda a cor da categoria).
 export const LIBS = {
   fluent3d: { label: '3D', long: 'Emojis 3D (Fluent Emoji, Microsoft)', license: 'MIT', color: true, vb: '0 0 32 32', cat: EMOJI, src: 'https://github.com/microsoft/fluentui-emoji' },
   noto: { label: 'Emoji', long: 'Emojis coloridos (Noto Emoji, Google)', license: 'Apache-2.0', color: true, vb: '0 0 128 128', cat: EMOJI, src: 'https://github.com/googlefonts/noto-emoji' },
-  lucide: { label: 'Contorno', long: 'Ícones de contorno (Lucide)', license: 'ISC', color: false, vb: '0 0 24 24', cat: LUCIDE, src: 'https://lucide.dev' },
+  silhueta: { label: 'Silhueta', long: 'Desenhos cheios de uma cor só (Fluent Emoji High Contrast, Microsoft)', license: 'MIT', color: false, vb: '0 0 32 32', cat: EMOJI, src: 'https://github.com/microsoft/fluentui-emoji' },
+  volume: { label: '3D', long: 'Desenhos com volume e sombra (Fluent Emoji 3D, Microsoft)', license: 'MIT', color: true, png: 'emoji3d', cat: EMOJI, src: 'https://github.com/microsoft/fluentui-emoji' },
 }
-export const LIB_ID = /^lib:(fluent3d|noto|lucide):([a-z0-9-]{1,48})$/
+export const LIB_ID = /^lib:(fluent3d|noto|silhueta|volume):([a-z0-9-]{1,48})$/
 
 // Equivalência entre as categorias dos exemplos (cafe, bar...) e o ícone de cada biblioteca.
 export const SAMPLE_ICON = {
   fluent3d: { cafe: 'hot-beverage', bar: 'cocktail-glass', rest: 'fork-and-knife-with-plate', fish: 'sushi', burger: 'hamburger', pizza: 'pizza', cake: 'birthday-cake', bread: 'croissant', tour: 'shopping-bags', ice: 'ice-cream' },
-  lucide: { cafe: 'coffee', bar: 'martini', rest: 'utensils', fish: 'fish', burger: 'sandwich', pizza: 'pizza', cake: 'cake-slice', bread: 'croissant', tour: 'store', ice: 'ice-cream-cone' },
 }
-SAMPLE_ICON.noto = SAMPLE_ICON.fluent3d
+SAMPLE_ICON.noto = SAMPLE_ICON.silhueta = SAMPLE_ICON.volume = SAMPLE_ICON.fluent3d
 
 // Rostos e pessoas usados só nas ilustrações da landing (fora do seletor de símbolos do Estúdio).
 export const EXTRA_EMOJI = ['person-shrugging', 'person-facepalming', 'unamused-face', 'thinking-face', 'pouting-face', 'weary-face', 'confused-face', 'face-with-monocle']

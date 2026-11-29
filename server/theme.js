@@ -88,7 +88,7 @@ export function sanitizeTheme(input = {}, opts = {}) {
     layout: { ...DEFAULT_LAYOUT, blocks: DEFAULT_LAYOUT.blocks.map((b) => ({ ...b })) }, // o layout da página é fixo: o criador não o edita
   }
   const given = new Map((Array.isArray(t.categories) ? t.categories : []).map((c) => [String(c?.id), c || {}]))
-  const okIcon = (i) => ICONS.includes(i) || /^custom:\d{1,9}$/.test(String(i)) || /^lib:(fluent3d|noto|lucide):[a-z0-9-]{1,48}$/.test(String(i))
+  const okIcon = (i) => ICONS.includes(i) || /^custom:\d{1,9}$/.test(String(i)) || /^lib:(fluent3d|noto|silhueta|volume):[a-z0-9-]{1,48}$/.test(String(i))
   out.categories = CATEGORIES.map((d) => { const g = given.get(d.id) || {}; return { ...d, color: HEX.test(g.color) ? g.color : d.color, icon: okIcon(g.icon) ? g.icon : d.icon } })
   const fixed = new Set(CATEGORIES.map((d) => d.id))
   const names = new Set(CATEGORIES.map((d) => d.name.toLowerCase()))

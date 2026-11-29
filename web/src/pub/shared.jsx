@@ -329,7 +329,7 @@ const PLAIN = { rest: 'fork-and-knife-with-plate', store: 'ticket', pizza: 'pizz
 export function RouteEmojis({ places, theme }) {
   useLibVersion()
   const count = places.reduce((m, p) => m.set(p.category, (m.get(p.category) || 0) + 1), new Map())
-  const icons = [...new Set([...count].sort((a, b) => b[1] - a[1]).map(([id]) => { const i = catOf(theme, id).icon; return isLib(i) && !i.startsWith('lib:lucide:') ? i : EMOJI + (PLAIN[i] || (i.startsWith('lib:lucide:ice') ? 'soft-ice-cream' : 'round-pushpin')) }))].slice(0, 3)
+  const icons = [...new Set([...count].sort((a, b) => b[1] - a[1]).map(([id]) => { const i = catOf(theme, id).icon; return isLib(i) ? i : EMOJI + (PLAIN[i] || 'round-pushpin') }))].slice(0, 3)
   return <span className="rc-emo" aria-hidden="true">{icons.map((id) => { const ic = libIcon(id); return <i key={id} dangerouslySetInnerHTML={{ __html: ic ? libHtml(ic, 28) : '' }} /> })}</span>
 }
 // Roteiro patrocinado: etiqueta e logo da marca parceira, sempre visíveis no cartão

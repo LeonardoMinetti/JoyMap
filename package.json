@@ -31,6 +31,7 @@
   },
   "devDependencies": {
     "@iconify-json/fluent-emoji": "1.2.7",
+    "@iconify-json/fluent-emoji-high-contrast": "1.2.6",
     "@iconify-json/lucide": "1.2.157",
     "@iconify-json/noto": "1.2.10",
     "@vitejs/plugin-react": "4.3.4",

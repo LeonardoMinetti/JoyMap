@@ -59,7 +59,7 @@ export const onAccent = (theme) => (theme.contrastAuto ? onColor(theme.accent) :
 export const catOf = (theme, id) => theme.categories.find((c) => c.id === id) || { id, name: 'Outros', color: theme.accent, icon: 'rest' }
 // símbolo da categoria: ícone do conjunto ou desenho próprio aprovado
 export function symOf(cat, symbols) {
-  if (isLib(cat.icon)) return { n: 'rest', sym: { lib: cat.icon } } // ícone das bibliotecas (3D, emoji, contorno)
+  if (isLib(cat.icon)) return { n: 'rest', sym: { lib: cat.icon } } // ícone das bibliotecas (3D, emoji)
   const m = /^custom:(\d+)$/.exec(cat.icon || '')
   if (!m) return { n: cat.icon in ICON_PATHS ? cat.icon : 'rest', sym: null }
   const list = Array.isArray(symbols) ? symbols : Object.entries(symbols || {}).map(([id, s]) => ({ id: Number(id), ...s }))
@@ -77,7 +77,7 @@ export function pinHtml({ color, shape, n, sym: sym0, selected, size = 55, borde
   const bg = lib && lib.color ? '#fff' : bg0 // emojis coloridos ficam sobre fundo branco, com a cor da categoria no contorno
   const sym = sym0 && sym0.d ? sym0 : null
   const fill = sym && sym.mode === 'fill'
-  const svg = lib ? libHtml(lib, lib.color ? Math.round(z * 0.66) : is) : `<svg width="${is}" height="${is}" viewBox="${sym ? sym.vb : '0 0 24 24'}" style="display:block;fill:${fill ? '#fff' : 'none'};stroke:${fill ? 'none' : '#fff'};stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="${sym ? sym.d : ICON_PATHS[n] || ICON_PATHS.rest}"/></svg>`
+  const svg = lib ? libHtml(lib, Math.round(z * 0.66), '#fff') : `<svg width="${is}" height="${is}" viewBox="${sym ? sym.vb : '0 0 24 24'}" style="display:block;fill:${fill ? '#fff' : 'none'};stroke:${fill ? 'none' : '#fff'};stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="${sym ? sym.d : ICON_PATHS[n] || ICON_PATHS.rest}"/></svg>`
   const ring = selected && selStyle === 'outline' ? 'outline:3px solid #171717;outline-offset:2px;' : ''
   const cls = selected && selStyle === 'pulse' ? ' pin-pulse' : ''
   const b = border ? `3px solid ${lib && lib.color ? bg0 : '#fff'}` : '0'
