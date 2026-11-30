@@ -1,0 +1,37 @@
+/* ajustes da página inicial */
+.page.lp{position:relative}
+/* roteiros com texto curto: o espaço se ajusta ao que ficou */
+.curto .md-idea{display:none}
+.curto .gd-c{min-height:230px}
+/* sem marca-texto, perguntas sem cor e planos no mesmo desenho dos outros cartões */
+
+/* destaque dos títulos por peso: a parte comum em letra normal, a parte importante em negrito, na mesma cor */
+.lp.inicio h2:has(>span[style]){font-weight:400!important}
+.lp.inicio h2 span[style]{background:none!important;padding:0!important;color:inherit;font-weight:700}
+.lp.inicio .p2-post mark{background:none!important;text-decoration:underline 2px transparent;text-underline-offset:3px;transition:text-decoration-color .4s}
+.lp.inicio .p2-post.lido mark{text-decoration-color:#171713}
+
+/* perguntas: números simples */
+.lp.inicio .faq-n{background:none!important;border-radius:0;width:24px;justify-content:start;color:#85847c;font-size:13px}
+
+/* planos: blocos chapados de canto grande, como os de Insights e Roteiros */
+.lp.inicio .pn .pn-c{border-radius:34px;padding:30px;gap:14px;background:#fff;color:var(--ink);box-shadow:0 14px 34px rgba(23,23,19,.08);opacity:1;transform:none}
+.lp.inicio .pn .pn-creator{background:var(--acc)}
+.lp.inicio .pn .pn-pro{background:var(--ink);color:#fff}
+.lp.inicio .pn-free:before,.lp.inicio .pn .pn-badge{position:static;align-self:flex-start;background:none;color:inherit;padding:0;margin:0;border-radius:0;font:700 11px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;opacity:.65}
+.lp.inicio .pn-free:before{content:'Por convite'}
+.lp.inicio .pn-em{display:none}
+.lp.inicio .pn-head b{font:800 clamp(28px,2.6vw,34px)/1 var(--disp);letter-spacing:-.03em}
+.lp.inicio .pn .pn-who{opacity:.82;min-height:44px}
+.lp.inicio .pn-price b{letter-spacing:-.04em}
+.lp.inicio .pn .pn-ul i{background:#fff}
+.lp.inicio .pn .pn-free .pn-ul i{background:#F1F1EE}
+.lp.inicio .pn .pn-pro .pn-cta.pn-wait{color:#fff}
+.lp.inicio .pn-cmp{border-radius:34px}
+/* "Em breve" já está na etiqueta e no botão: a terceira repetição sai, sem desalinhar as listas */
+.lp.inicio .pn .pn-off .pn-note{visibility:hidden}
+
+/* galeria: sem o nome do perfil e o botão repetidos sob o celular */
+.lp.inicio .gx-cap{display:none}
+/* títulos de duas frases: a parte em negrito começa em linha própria */
+.lp.inicio :is(.gx h2,.fqt h2,#comparativo)>span[style]{display:block}

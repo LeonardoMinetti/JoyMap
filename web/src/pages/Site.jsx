@@ -6,17 +6,15 @@ import { Top, SiteFooter, Toggle, useTitle } from '../lib/ui.jsx'
 import { Phone, Native } from '../landing/device.jsx'
 import { PubPreview, makeTheme, DEMO_THEME, PLACES, withView } from '../landing/pubpreview.jsx'
 import BgMap from '../BgMap.jsx'
-import { Hero } from '../landing/hero.jsx'
 import { FeedVsMap } from '../landing/story.jsx'
 import { HowItWorks } from '../landing/flow.jsx'
 import { Gallery } from '../landing/showcase.jsx'
-import { Insights } from '../landing/insights.jsx'
 import { Monetize, PlansBlock, FaqTeaser, FinalCta } from '../landing/trust.jsx'
 import { FaqPage } from '../landing/faqpage.jsx'
 import { PauseCtx } from '../landing/motion.jsx'
-import { InsightsControl } from '../landing/panel.jsx'
-import { Floaters, DoodleDefs } from '../landing/doodles.jsx'
-const Deco = ({ set, children }) => <div className="fl-host">{children}<Floaters set={set} /></div>
+import { InsightsControl } from '../landing/bento.jsx'
+import { Entrada } from '../landing/entrada.jsx'
+import '../landing/inicio.css'
 import { SHAPES, TONES, num } from '../theme.jsx'
 import { SAMPLE_ICON, EMOJI } from '../iconcat.js'
 
@@ -43,18 +41,17 @@ export function Landing() {
   useTitle('')
   return (
     <PauseCtx.Provider value={{ paused, setPaused }}>
-      <div className={'page lp' + (paused ? ' nomo' : '')}>
-        <Top active={-1} overlay dark />
-        <DoodleDefs />
-        <Deco set="hero"><Hero /></Deco>
-        <Deco set="a"><FeedVsMap /></Deco>
-        <Deco set="b"><HowItWorks /></Deco>
-        <Deco set="c"><Gallery /></Deco>
-        <Deco set="d"><InsightsControl /></Deco>
+      <div className={'page lp inicio' + (paused ? ' nomo' : '')}>
+        <Top active={-1} overlay />
+        <Entrada />
+        <FeedVsMap />
+        <HowItWorks />
+        <Gallery />
+        <InsightsControl />
         <Monetize />
-        <Deco set="f"><PlansBlock min={min} /></Deco>
+        <PlansBlock min={min} />
         <FaqTeaser />
-        <FinalCta />
+        <FinalCta inicio />
         <SiteFooter />
       </div>
     </PauseCtx.Provider>

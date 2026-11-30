@@ -38,6 +38,21 @@ function foldCredit(map) {
   map.once('unload', () => clearTimeout(timer))
 }
 
+// O plugin ajusta o desenho no quadro seguinte (após zoom ou mudança de tamanho). Se o mapa for fechado nesse
+// intervalo, a versão original quebra com "getZoom of null": esta repete o ajuste e confere antes se ainda há mapa.
+function guardTransition(layer) {
+  layer._transitionEnd = function () {
+    L.Util.requestAnimFrame(() => {
+      const map = this._map, gl = this._glMap
+      if (!map || !gl) return
+      const center = map.getCenter(), zoom = map.getZoom()
+      L.DomUtil.setTransform(gl._actualCanvas, map.latLngToContainerPoint(map.getBounds().getNorthWest()), 1)
+      gl.once('moveend', () => { if (this._map && this._glMap) this._zoomEnd() })
+      gl.jumpTo({ center, zoom: zoom - 1 })
+    })
+  }
+}
+
 // Adiciona ao mapa Leaflet uma camada vetorial com o estilo `tone`; devolve uma função que remove a camada.
 export function addBasemap(map, tone, { labels = true, labelOpacity = 1, attribution = true } = {}) {
   let layer = null, dead = false
@@ -47,6 +62,7 @@ export function addBasemap(map, tone, { labels = true, labelOpacity = 1, attribu
     if (!labels) style.layers = style.layers.filter((l) => l.type !== 'symbol')
     else if (labelOpacity < 1) for (const l of style.layers) if (l.type === 'symbol') { l.paint = l.paint || {}; l.paint['text-opacity'] = labelOpacity; l.paint['icon-opacity'] = labelOpacity }
     layer = L.maplibreGL({ style, attribution: attribution ? ATTRIBUTION : '', interactive: false, padding: 0.2 })
+    guardTransition(layer)
     layer.addTo(map)
     if (attribution) foldCredit(map)
   }).catch(() => {})

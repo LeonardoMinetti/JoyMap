@@ -1,0 +1,106 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { Link } from '../lib/router.jsx'
+import LogoWrite from '../lib/LogoWrite.jsx'
+import { Phone, Native } from './device.jsx'
+import { PubPreview, MAP_THEME, PLACES6 } from './pubpreview.jsx'
+import './entrada.css'
+
+// Abertura da página inicial: colagem com paradas em foto ligadas por uma rota.
+// 1) o logo se escreve  2) os recortes sobem das bordas  3) ao rolar, a colagem se abre e o mapa aparece no meio.
+
+const art = (n) => `${import.meta.env.BASE_URL}art/entrada/${n}.webp`
+
+// [foto, lado, distância da borda vw, base vh, largura vw, camada, giro°, entrada s, celular?]
+const PECAS = [
+  // fundo: a cidade sobe primeiro
+  ['palmeiras', 'l', -1, 42, 11, 0, -4, 0.8],
+  ['ponte', 'l', 1, 37, 25, 1, 0, 0.6, true],
+  ['copan', 'r', -1, 37, 14, 0, 0, 0.7],
+  ['torre', 'r', 24, 14, 8, 1, 0, 0.9],
+  // esquerda, de trás para a frente
+  ['duda-lu', 'l', -3, 13, 21, 3, 0, 1.2, true],
+  ['trilha', 'l', 15, 13, 10, 4, -3, 1.6],
+  ['sorvete', 'l', 17, -3, 12, 5, 8, 1.65],
+  ['croissant', 'l', -6, -6, 22, 5, -6, 1.0, true],
+  // base
+  ['paodequeijo', 'l', 14, -9, 17, 6, 3, 1.3],
+  ['bonde', 'l', 27, -3, 13, 7, 0, 1.35],
+  ['ramen', 'l', 40, -11, 17, 7, -3, 1.1, true],
+  ['bola', 'l', 56, -5, 9, 8, -12, 1.5],
+  ['pedal', 'r', 20, -2, 17, 7, 0, 1.45, true],
+  // direita
+  ['surfe', 'r', 5, 48, 19, 4, -5, 1.9],
+  ['bia-caio', 'r', -2, 12, 21, 3, 0, 1.25, true],
+  ['matcha', 'r', 17, 6, 11, 4, -10, 1.75],
+  ['burger2', 'r', -4, -6, 22, 5, 7, 1.05, true],
+  // folhas na frente, fechando os cantos
+  ['folhas', 'l', -6, -3, 21, 8, 16, 0.95, true],
+  ['folhas', 'r', -6, -3, 19, 8, -16, 1.0],
+]
+// paradas ligadas pela rota [foto, x %, y %, rótulo]
+const PARADAS = [['feijoada', 8, 34, 'Comer'], ['cafe', 20, 18, 'Cafés'], ['p-balao', 80, 18, 'Viajar'], ['p-bola', 92, 34, 'Jogar']]
+const ROTA = 'M8 34 C4 22 14 26 20 18 S32 6 40 12 S56 18 62 10 S76 10 80 18 S96 22 92 34'
+
+export function Entrada() {
+  const ref = useRef(null)
+  const [p, setP] = useState(0)
+  const [fase, setFase] = useState(0)
+  useEffect(() => {
+    const rolar = () => {
+      const el = ref.current
+      if (!el) return
+      const r = el.getBoundingClientRect(), total = r.height - window.innerHeight
+      setP(total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0)
+    }
+    rolar()
+    window.addEventListener('scroll', rolar, { passive: true }); window.addEventListener('resize', rolar)
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const t = setTimeout(() => setFase(1), parado ? 0 : 2600) // depois do logo escrito, entra a frase
+    return () => { clearTimeout(t); window.removeEventListener('scroll', rolar); window.removeEventListener('resize', rolar) }
+  }, [])
+  const suave = (a, b) => { const x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x) }
+  const abre = suave(0.05, 0.6), mapa = suave(0.18, 0.62), rota = suave(0.3, 0.85), texto = 1 - suave(0.08, 0.3)
+  return (
+    <section ref={ref} className={'sec en' + (fase ? ' en-fase' : '')} aria-label="Abertura">
+      <div className="en-palco">
+        <div className="en-pontos" />
+        {PECAS.map(([n, lado, x, y, w, z, giro, d, cel], i) => (
+          <div key={n + lado} className={'en-peca en-p-' + n + (cel ? ' en-cel' : '') + ' en-' + lado}
+            style={{ [lado === 'l' ? 'left' : 'right']: `${x}vw`, bottom: `${y}vh`, width: `calc(${w}vw * var(--esc, 1))`, zIndex: z,
+              translate: `${(lado === 'l' ? -1 : 1) * abre * (y > 20 ? 9 : 5)}vw ${abre * (y < 0 ? 5 : -z * 1.1)}vh` }}>
+            <img src={art(n)} alt="" draggable="false" style={{ '--giro': `${giro}deg`, animationDelay: `${d}s, ${d + 1.2}s`, animationDuration: `1.1s, ${7 + (i % 4)}s` }} />
+          </div>
+        ))}
+
+        <svg className="en-rota" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style={{ clipPath: `inset(0 ${100 - (6 + rota * 90)}% 0 0)` }}>
+          <path d={ROTA} />
+        </svg>
+        {PARADAS.map(([n, x, y, t], i) => (
+          <div key={n} className="en-parada" style={{ left: `clamp(46px, ${x}%, calc(100% - 46px))`, top: `${y}%`, animationDelay: `${2.2 + i * 0.18}s` }} aria-hidden="true">
+            <span><img src={art(n)} alt="" /></span><b>{t}</b>
+          </div>
+        ))}
+
+        <div className="en-meio" style={{ opacity: texto, translate: `0 ${-(1 - texto) * 6}vh`, pointerEvents: texto > 0.5 ? 'auto' : 'none' }}>
+          <div className="en-logo"><LogoWrite height="100%" /></div>
+          <div className="en-tx">
+            <h1 className="d">Suas indicações merecem um mapa.</h1>
+            <div className="row wrap" style={{ gap: 12, justifyContent: 'center' }}>
+              <Link className="btn dk btn-lg" to="/entrar?criar=1">Pedir convite</Link>
+              <Link className="btn ln btn-lg" to="/@demo">Ver um mapa de exemplo</Link>
+            </div>
+          </div>
+        </div>
+
+        <h2 className="d en-chamada" style={{ opacity: suave(0.4, 0.6) }}>Do seu feed para o mapa.</h2>
+        <div className="en-fone" style={{ translate: `-50% ${(1 - mapa) * 110}%`, visibility: mapa > 0.01 ? 'visible' : 'hidden' }}>
+          <Phone h={560} label="Mapa de demonstração de um criador">
+            <Native h={560} theme={MAP_THEME}><PubPreview name="Sabor da Cidade" handle="sabordacidade.demo" theme={MAP_THEME} places={PLACES6} view="map" /></Native>
+          </Phone>
+        </div>
+
+        <span className="en-role" style={{ opacity: 1 - suave(0, 0.08) }} aria-hidden="true">role para abrir o mapa ↓</span>
+      </div>
+    </section>
+  )
+}

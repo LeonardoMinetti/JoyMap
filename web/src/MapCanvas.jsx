@@ -31,7 +31,8 @@ export default function MapCanvas({ places, theme, symbols, selectedId, onSelect
     extraLayer.current = L.layerGroup().addTo(m)
     m.on('zoomend', () => draw.current())
     m.on('moveend', () => onMove?.({ lat: m.getCenter().lat, lon: m.getCenter().lng, zoom: m.getZoom() }))
-    return () => m.remove()
+    // se o mapa fechar no meio de um zoom animado, o aviso de fim de animação do Leaflet não pode mais agir
+    return () => { m._animatingZoom = false; m.remove() }
   }, [])
 
   // base vetorial estilizada: tom, rótulos (ligar/desligar) e densidade de rótulos

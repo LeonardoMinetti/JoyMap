@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Adesivos } from './adesivos.jsx'
 import { Link } from '../lib/router.jsx'
 import { withBase } from '../lib/base.js'
 import { Icon } from '../lib/icons.jsx'
@@ -7,8 +8,6 @@ import { Switch } from '../lib/ui.jsx'
 import { Scene } from './motion.jsx'
 import { Floaters } from './doodles.jsx'
 import { FAQ } from './faq.js'
-import { Phone, Native } from './device.jsx'
-import { PubPreview, MAP_THEME } from './pubpreview.jsx'
 
 const em = (n) => ({ lib: `lib:fluent3d:${n}` })
 const hl = { background: 'linear-gradient(transparent 60%, var(--hl, var(--acc)) 60%)', padding: '0 4px' }
@@ -52,28 +51,18 @@ const GUIDES = [
 ]
 export function Monetize() {
   return (
-    <section className="sec" aria-labelledby="mon" style={{ background: '#fff', overflow: 'hidden' }}>
+    <section className="sec curto" aria-labelledby="mon" style={{ background: '#fff', overflow: 'hidden' }}>
       <div className="w col" style={{ gap: 36 }}>
         <div className="sec-h"><span className="eb">Roteiros e monetização</span><h2 id="mon" className="d h-sec">Suas recomendações também podem virar um negócio.</h2>
-          <p className="lead">Transforme seu repertório de lugares em roteiros exclusivos, guias digitais e seleções que sua audiência poderá adquirir diretamente de você.</p></div>
+          <p className="lead">Venda roteiros à sua audiência. Em breve.</p></div>
         <Scene className="gd" threshold={0.3}>
           {GUIDES.map((g, i) => (
             <article key={g.t} className="gd-c" style={{ '--i': i, '--r': `${g.r}deg`, background: g.bg, color: g.fg }}>
               <span className="gd-ex">Exemplo</span>
               <div className="gd-top"><h3>{g.t}</h3><Icon n="next" s={22} c="currentColor" /></div>
               <div className="gd-av" aria-hidden="true">{g.photos ? g.photos.map((k) => <img key={k} src={withBase(`/photos/${k}.jpg`)} alt="" loading="lazy" decoding="async" />) : g.icons.map((k) => <span key={k} className="gd-em"><Icon s={32} sym={em(k)} /></span>)}<b>+{g.more}</b></div>
-              <hr />
-              <p>{g.d}</p>
             </article>))}
         </Scene>
-        <div className="rt-now">
-          <div className="col" style={{ gap: 14 }}>
-            <h3 className="d s32">Como um roteiro aparece no mapa</h3>
-            <ul className="tr-l">{['Paradas em ordem, por dia e horário', 'Linha do tempo ou lista, como o seguidor preferir', 'O trajeto desenhado no mapa', 'Um botão para levar o roteiro ao Google Maps', 'Parcerias sempre identificadas, com o logo da marca'].map((t) => <li key={t}><i aria-hidden="true"><Icon n="check" s={12} c="#171713" /></i>{t}</li>)}</ul>
-            <p className="xs mut">Roteiros fazem parte dos planos Criador e Pro, e parcerias do Pro, ambos em breve. A venda ainda não está disponível. Roteiros, nomes e quantidades desta seção são exemplos, sem valores definidos.</p>
-          </div>
-          <Phone h={560} label="Um roteiro aberto no mapa de demonstração"><Native h={560} theme={MAP_THEME}><PubPreview theme={MAP_THEME} view="rota" /></Native></Phone>
-        </div>
       </div>
     </section>
   )
@@ -198,8 +187,8 @@ export function PlansBlock({ min, compact }) {
 
 // Seção 12 · FAQ (accordion acessível)
 const FAQ_COLORS = ['#FF6A4D', '#7FB0FF', '#4FD8B0', '#B79CFF', '#FF8FB1', '#FFC400']
-export function Accordion({ items = FAQ }) {
-  const [open, setOpen] = useState(0)
+export function Accordion({ items = FAQ, fechado = false }) {
+  const [open, setOpen] = useState(fechado ? -1 : 0)
   const refs = React.useRef([])
   // setas, Home e End percorrem as perguntas
   const key = (e, i) => {
@@ -224,24 +213,23 @@ export function FaqTeaser() {
         <div className="fqt-l">
           <span className="eb">Perguntas frequentes</span>
           <h2 id="faq-h" className="d h-sec">Ainda tem dúvidas? <span style={hl}>A gente responde.</span></h2>
-          <p className="lead">As perguntas que todo criador faz antes de começar: integrações, privacidade, personalização e planos.</p>
-          <Link className="btn dk btn-lg fqt-btn" to="/perguntas">Ver todas as {FAQ.length} perguntas<Icon n="back" s={16} c="currentColor" /></Link>
+          <Link className="btn dk btn-lg fqt-btn" to="/perguntas">Ver todas<Icon n="back" s={16} c="currentColor" /></Link>
         </div>
-        <Accordion items={FAQ.slice(0, 5)} />
+        <Accordion items={FAQ.slice(0, 4)} fechado />
       </div>
     </section>
   )
 }
 
 // Seção 13 · CTA final com rota animada
-export function FinalCta() {
+export function FinalCta({ inicio = false }) {
   return (
-    <section className="sec fc" aria-labelledby="fim" style={{ overflow: 'hidden', paddingBottom: 110 }}>
-      <Floaters set="g" />
+    <section className={'sec fc' + (inicio ? ' fc-adesivos' : '')} aria-labelledby="fim" style={{ overflow: 'hidden', paddingBottom: 110 }}>
+      {inicio ? <Adesivos /> : <Floaters set="g" />}
       <div className="w col" style={{ alignItems: 'center', textAlign: 'center', gap: 22, position: 'relative' }}>
         <span className="tag" style={{ background: 'var(--cream)' }}>Seu jeito. Seu mapa.</span>
         <h2 id="fim" className="d h-sec" style={{ maxWidth: 760 }}>Você já tem o conteúdo. Falta o mapa.</h2>
-        <p className="lead" style={{ maxWidth: 560 }}>Dê um novo destino às suas recomendações e descubra até onde elas podem levar sua audiência.</p>
+        {!inicio && <p className="lead" style={{ maxWidth: 560 }}>Dê um novo destino às suas recomendações e descubra até onde elas podem levar sua audiência.</p>}
         <div className="row wrap" style={{ gap: 12, justifyContent: 'center' }}><Link className="btn dk btn-lg" to="/entrar?criar=1">Pedir convite</Link><Link className="btn ln btn-lg" to="/@demo">Ver um mapa de exemplo</Link></div>
       </div>
     </section>
