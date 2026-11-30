@@ -3,12 +3,11 @@
 .lp .sec.fc.fc-adesivos h2.h-sec{font-size:clamp(40px,5.4vw,80px);line-height:1.02;max-width:880px!important;text-wrap:balance}
 .fc-adesivos>.w{z-index:2}
 .ad{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-.ad-i{position:absolute;width:calc(var(--w) * var(--k,1));height:auto;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45));opacity:0;scale:1.5;rotate:calc(var(--giro) * 3);transition:opacity .25s var(--d),scale .5s cubic-bezier(.2,1.5,.35,1) var(--d),rotate .5s cubic-bezier(.2,1.5,.35,1) var(--d)}
+.ad-i{position:absolute;width:var(--w);height:auto;z-index:var(--z);filter:drop-shadow(0 10px 18px rgba(0,0,0,.6));opacity:0;scale:1.5;rotate:calc(var(--giro) * 3);transition:opacity .25s var(--d),scale .5s cubic-bezier(.2,1.5,.35,1) var(--d),rotate .5s cubic-bezier(.2,1.5,.35,1) var(--d)}
 .ad.on .ad-i,.ad.rm .ad-i{opacity:1;scale:1;rotate:var(--giro)}
 .ad.rm .ad-i{transition:none}
-@media (max-width:1280px){.ad{--k:.72}}
 @media (max-width:900px){
-  .lp .sec.fc.fc-adesivos{min-height:0;padding:230px 0 230px!important}
+  .lp .sec.fc.fc-adesivos{min-height:0;padding:230px 0 240px!important}
   .ad-i{display:none}
-  .ad-i.ad-cel{display:block;width:var(--mw);left:var(--ml,auto)!important;right:var(--mr,auto)!important;top:var(--mt,auto)!important;bottom:var(--mb,auto)}
+  .ad-i.ad-cel{display:block;width:var(--mw);z-index:var(--mz);left:var(--ml,auto)!important;right:var(--mr,auto)!important;top:var(--mt,auto)!important;bottom:var(--mb,auto)!important}
 }

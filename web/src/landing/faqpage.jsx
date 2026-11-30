@@ -6,22 +6,27 @@ import { Accordion, FinalCta } from './trust.jsx'
 import { Adesivos } from './adesivos.jsx'
 import { FAQ } from './faq.js'
 
-// adesivos à direita do título; no celular, uma faixa no pé da abertura
+// colagem à direita do título, em camadas como a abertura; no celular, um monte no pé
 const RECORTES = [
-  ['coquetel', 'r', 31, 11, 62, -8],
-  ['pizza', 'r', 21.5, 13, 150, -9, ['l', 20, 'b', 18, 92]],
-  ['bola', 'r', 16, 11, 76, 12],
-  ['burger', 'r', 3, 13, 172, 8, ['r', -3, 'b', 12, 112]],
-  ['latte', 'r', 32, 31, 112, 10],
-  ['sorvete', 'r', 20, 32, 88, -9, ['r', 25, 'b', 22, 52]],
-  ['donut', 'r', 11, 36, 104, 14, ['l', 44, 'b', 14, 70]],
-  ['trilha', 'r', 1.5, 32, 90, 6],
-  ['tacos', 'r', 23, 55, 176, -7],
-  ['acai', 'r', 11.5, 54, 138, 9],
-  ['ramen', 'r', 1, 57, 132, -8, ['l', -3, 'b', 20, 100]],
-  ['croissant', 'r', 34, 63, 104, -12],
-  ['sushi', 'r', 9.5, 79, 112, 7],
-  ['bonde', 'r', 2, 76, 142, -5],
+  ['copan', 'r', -3, 48, 12, 1, 4],
+  ['torre', 'r', 15, 50, 6, 1, -5],
+  ['pizza', 'r', 17, 56, 16, 2, -9, ['l', 13, 'b', 22, 36, 3]],
+  ['coquetel', 'r', 31, 56, 7, 3, -10],
+  ['surfe', 'r', -4, 68, 19, 4, 8],
+  ['bola', 'r', 12, 66, 7, 5, 12],
+  ['massa', 'r', 2, 46, 14, 5, 7],
+  ['croissant', 'r', 30, 37, 12, 3, -12],
+  ['latte', 'r', 24, 41, 12, 4, 10, ['r', 27, 'b', 40, 26, 2]],
+  ['trilha', 'r', 13, 37, 8, 6, 5],
+  ['donut', 'r', 18, 33, 10, 7, 14, ['l', 40, 'b', -8, 28, 6]],
+  ['tacos', 'r', 22, 20, 20, 6, -8, ['l', 22, 'b', -26, 42, 4]],
+  ['sorvete', 'r', 19, 22, 8, 8, -9, ['r', 25, 'b', -2, 19, 7]],
+  ['acai', 'r', 8, 20, 16, 9, 9, ['r', 9, 'b', -16, 32, 5]],
+  ['ramen', 'r', -3, 17, 14, 8, -8, ['l', -9, 'b', -8, 38, 5]],
+  ['panquecas', 'r', 24, -7, 14, 7, 6],
+  ['sushi', 'r', 12, -8, 14, 10, 7],
+  ['bonde', 'r', -2, -3, 13, 11, -5],
+  ['burger', 'r', 3, -12, 17, 12, 8, ['r', -10, 'b', 0, 44, 9]],
 ]
 // Tema de cada pergunta, na ordem de faq.js
 const CAT = ['Começar', 'Conexão', 'Conexão', 'Mapa', 'Mapa', 'Mapa', 'Seguidores', 'Seguidores', 'Seguidores', 'Seguidores', 'Insights', 'Privacidade', 'Privacidade', 'Privacidade', 'Privacidade', 'Planos', 'Planos', 'Planos', 'Planos']

@@ -40,7 +40,6 @@
 .lp.novo .fqp-hero h1{font-weight:400;text-wrap:balance}
 .lp.novo .fqp-hero h1 span{display:block;font-weight:700}
 .fqp-hero{position:relative}
-.fqp-hero .ad-i{filter:drop-shadow(0 16px 20px rgba(0,0,0,.45))}
-@media (max-width:1360px){.fqp-hero .ad-i[src*="coquetel"],.fqp-hero .ad-i[src*="latte"],.fqp-hero .ad-i[src*="croissant"]{display:none}}
+@media (max-width:1360px){.fqp-hero .ad-longe{display:none}}
 @media (max-width:1100px) and (min-width:901px){.fqp-hero .ad{display:none}}
-@media (max-width:900px){.lp.fqp .fqp-hero{padding-bottom:150px}.fqp-hero .ad{--k:1}}
+@media (max-width:900px){.lp.fqp .fqp-hero{padding-bottom:170px}.fqp-hero .ad-longe.ad-cel{display:block}}
