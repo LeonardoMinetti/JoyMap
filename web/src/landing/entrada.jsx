@@ -45,7 +45,7 @@ const PECAS = [
   ['martini', 'r', 16, 9, 9, 4, -10, 1.75],
   ['coquetel', 'r', 25, 6, 6, 5, 8, 1.8],
   ['panquecas', 'r', 6, 4, 13, 6, 5, 1.5],
-  ['burger', 'r', -3, -6, 20, 10, 7, 1.05, true],
+  ['burger', 'r', 1.5, 2.5, 19, 12, 5, 1.05, true],
   // folhas na frente, fechando os cantos
   ['folhas', 'l', -8, -5, 17, 9, 16, 0.95, true],
   ['folhas', 'r', -8, -5, 16, 11, -16, 1.0],
@@ -96,12 +96,13 @@ export function Entrada() {
     <section ref={ref} className={'sec en' + (fase ? ' en-fase' : '')} aria-label="Abertura">
       <div className="en-palco" style={{ '--some': 1 - suave(0.28, 0.46) }}>
         <div className="en-pontos" />
-        {/* o fundo acompanha o movimento: céu inteiro, fim de tarde e, no fim, só o mapa (o céu some) */}
-        <div className="en-ceu" style={{ opacity: 1 - suave(0.4, 0.6) }} aria-hidden="true">
-          <i className="en-tarde" style={{ opacity: suave(0.14, 0.36) }} />
-          <i className="en-nuvens" style={{ translate: `${p * -12}vw 0` }} />
+        {/* o fundo acompanha o movimento: céu inteiro e, ao rolar, o amarelo da marca com o desenho das ruas */}
+        <div className="en-ceu" aria-hidden="true">
+          <i className="en-nuvens" style={{ translate: `${p * -12}vw 0`, opacity: 0.85 * (1 - suave(0.18, 0.36)) }} />
+          {/* o amarelo da marca sobe de baixo e toma o céu */}
+          <i className="en-sol" style={{ clipPath: `circle(${suave(0.16, 0.52) * 150}% at 50% 108%)` }} />
         </div>
-        <div className="en-chao" style={{ '--chao': suave(0.42, 0.7) * 0.5 }} aria-hidden="true">{p > 0.2 && <MapCanvas places={NO_CHAO} theme={CHAO} symbols={{}} interactive={false} />}</div>
+        <div className="en-chao" style={{ '--chao': suave(0.42, 0.7) * 0.42 }} aria-hidden="true">{p > 0.2 && <MapCanvas places={NO_CHAO} theme={CHAO} symbols={{}} interactive={false} />}</div>
         {PECAS.map(([n, lado, x, y, w, z, giro, d, cel], i) => (
           <div key={n + lado} className={'en-peca en-p-' + n + (cel ? ' en-cel' : '') + ' en-' + lado}
             style={{ [lado === 'l' ? 'left' : 'right']: `${x}vw`, bottom: `${y}vh`, width: `calc(${w}vw * var(--esc, 1))`, zIndex: z,
