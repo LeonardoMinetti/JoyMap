@@ -48,18 +48,18 @@ export function useEver(on) {
 }
 
 // Escala um palco de tamanho fixo (w × h) para caber na largura disponível.
-export function useFit(w) {
+export function useFit(w, max = 1) {
   const ref = useRef(null)
   const [s, setS] = useState(1)
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const f = () => setS(Math.min(1, el.clientWidth / w))
+    const f = () => setS(Math.min(max, el.clientWidth / w))
     f()
     const ro = new ResizeObserver(f)
     ro.observe(el)
     return () => ro.disconnect()
-  }, [w])
+  }, [w, max])
   return [ref, s]
 }
 

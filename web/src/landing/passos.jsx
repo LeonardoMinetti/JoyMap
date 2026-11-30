@@ -15,7 +15,7 @@ const Logo = ({ w }) => <svg viewBox="0 0 37 17" width={w} aria-label="JoyMap">{
 const Lugar = () => <svg className="pm-ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11zM12 7.500a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
 
 /* ---------- 1 · autorização ---------- */
-const W = 480, H = 480
+const W = 480, H = 416
 // [imagem, quando, legenda, lugar, tipo, x, y]
 const POSTS = [
   [foto('latte'), 'há 2 dias', 'Latte com quintal', 'Vila Madalena', 'Foto', 10, 4],
@@ -30,9 +30,11 @@ function Conectar() {
   const f = useCycle([1200, 800, 420, 420, 420, 420, 420, 420, 3600], cena)
   // no celular: quatro publicações maiores, em duas fileiras, para o texto ficar legível
   const mini = useMedia('(max-width: 600px)')
-  const larg = mini ? 350 : W, alt = mini ? 592 : H, meio = [larg / 2, mini ? 226 : 207]
-  const posts = mini ? [0, 3, 1, 4].map((i, k) => [...POSTS[i].slice(0, 5), k % 2 ? 192 : 8, k < 2 ? 4 : 366]) : POSTS
-  const [ref, s] = useFit(larg)
+  const estreito = useMedia('(max-width: 900px)')
+  const larg = mini ? 350 : W, alt = mini ? 562 : H, meio = [larg / 2, mini ? 244 : 207]
+  const posts = mini ? [0, 3, 1, 4].map((i, k) => [...POSTS[i].slice(0, 5), k % 2 ? 192 : 8, k < 2 ? 4 : 404]) : POSTS
+  // em telas largas a cena cresce para ocupar o quadro
+  const [ref, s] = useFit(larg, estreito ? 1 : 1.15)
   const ligado = f >= 1, n = Math.max(0, Math.min(posts.length, f - 1))
   return (
     <div ref={ref} className={'pm p1' + (mini ? ' mini' : '')} style={{ minHeight: alt * s }}>
@@ -54,7 +56,6 @@ function Conectar() {
         <div className={'p1-no' + (ligado ? ' on' : '')}><Logo w={82} /></div>
         <div className={'p1-chave' + (ligado ? ' on' : '')}><i />{ligado ? 'Conta conectada' : 'Autorizar leitura'}</div>
         <div className="p1-conta"><b>{n}</b> de {posts.length} publicações lidas</div>
-        <div className="p1-regras"><span><b>Lemos</b> legenda, local e data</span><span className="nao"><b>Nunca</b> senha nem mensagens</span></div>
       </div>
     </div>
   )
