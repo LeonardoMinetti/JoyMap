@@ -167,3 +167,11 @@
 @media (prefers-reduced-motion:reduce){.st-camada,.st-camada.on{transition:none}}
 .st .p4-bio{top:50%;translate:0 -50%}
 @media (min-width:901px){.st .p4-bio{scale:1.12}}
+
+/* passo 1 no celular */
+.p1.mini .p1-post{width:150px}.p1.mini .p1-post .foto img{width:138px;height:80px}
+.p1.mini .p1-post b{font-size:12.5px}.p1.mini .p1-post span{font-size:11.5px}.p1.mini .p1-post small{font-size:11px}.p1.mini .p1-post em{font-size:10.5px}
+.p1.mini .p1-no{left:121px;top:172px;width:108px;height:108px}
+.p1.mini .p1-chave{left:81px;top:290px;width:188px;font-size:13px}
+.p1.mini .p1-conta{left:60px;width:230px;top:335px;font-size:13px}
+.p1.mini .p1-regras{top:532px;gap:5px;flex-direction:column;align-items:center}.p1.mini .p1-regras span{font-size:12.5px;padding:6px 14px}

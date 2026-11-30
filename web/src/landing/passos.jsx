@@ -3,7 +3,7 @@ import MapCanvas from '../MapCanvas.jsx'
 import raw from '../brand/logo.svg?raw'
 import { applyTemplate, catOf, TEMPLATES } from '../theme.jsx'
 import { DEMO_THEME, PLACES, makeTheme } from './pubpreview.jsx'
-import { useCycle, useEver, useFit, useScene } from './motion.jsx'
+import { useCycle, useEver, useFit, useMedia, useScene } from './motion.jsx'
 import './passos.css'
 
 // TESTE LOCAL (versão 6): os quatro passos sem moldura de celular, com o mapa, os pinos e os modelos do próprio app.
@@ -28,28 +28,32 @@ const POSTS = [
 function Conectar() {
   const cena = useScene()
   const f = useCycle([1200, 800, 420, 420, 420, 420, 420, 420, 3600], cena)
-  const [ref, s] = useFit(W)
-  const ligado = f >= 1, n = Math.max(0, Math.min(6, f - 1))
+  // no celular: quatro publicações maiores, em duas fileiras, para o texto ficar legível
+  const mini = useMedia('(max-width: 600px)')
+  const larg = mini ? 350 : W, alt = mini ? 592 : H, meio = [larg / 2, mini ? 226 : 207]
+  const posts = mini ? [0, 3, 1, 4].map((i, k) => [...POSTS[i].slice(0, 5), k % 2 ? 192 : 8, k < 2 ? 4 : 366]) : POSTS
+  const [ref, s] = useFit(larg)
+  const ligado = f >= 1, n = Math.max(0, Math.min(posts.length, f - 1))
   return (
-    <div ref={ref} className="pm p1" style={{ minHeight: H * s }}>
-      <div className="p1-in" role="img" aria-label="Depois da autorização, publicações de demonstração se ligam ao JoyMap. A senha não passa pelo JoyMap." style={{ width: W, height: H, transform: `translateX(-50%) scale(${s})` }}>
-        <svg className="p1-fios" viewBox={`0 0 ${W} ${H}`}>
-          {POSTS.map((p, i) => {
-            const x = p[5] < 200 ? p[5] + 130 : p[5], y = p[6] + 63
+    <div ref={ref} className={'pm p1' + (mini ? ' mini' : '')} style={{ minHeight: alt * s }}>
+      <div className="p1-in" role="img" aria-label="Depois da autorização, publicações de demonstração se ligam ao JoyMap. A senha não passa pelo JoyMap." style={{ width: larg, height: alt, transform: `translateX(-50%) scale(${s})` }}>
+        <svg className="p1-fios" viewBox={`0 0 ${larg} ${alt}`}>
+          {posts.map((p, i) => {
+            const x = p[5] < larg / 3 ? p[5] + (mini ? 150 : 130) : p[5], y = p[6] + (mini ? 78 : 63)
             return <g key={i} className={i < n ? 'on' : ''}>
-              <line x1="240" y1="207" x2={x} y2={y} pathLength="1" />
+              <line x1={meio[0]} y1={meio[1]} x2={x} y2={y} pathLength="1" />
               <circle className="ponta" cx={x} cy={y} r="4.5" />
             </g>
           })}
         </svg>
-        {POSTS.map(([img, quando, leg, onde, tipo, x, y], i) => (
+        {posts.map(([img, quando, leg, onde, tipo, x, y], i) => (
           <figure key={leg} className={'p1-post' + (i < n ? ' on' : '')} style={{ left: x, top: y }}>
             <div className="foto"><img src={img} alt="" /><em>{tipo === 'Reel' ? '▶ Reel' : 'Foto'}</em></div>
             <figcaption><b>{leg}</b><span><Lugar />{onde}</span><small>{quando}</small></figcaption>
           </figure>))}
         <div className={'p1-no' + (ligado ? ' on' : '')}><Logo w={82} /></div>
         <div className={'p1-chave' + (ligado ? ' on' : '')}><i />{ligado ? 'Conta conectada' : 'Autorizar leitura'}</div>
-        <div className="p1-conta"><b>{n}</b> de 6 publicações lidas</div>
+        <div className="p1-conta"><b>{n}</b> de {posts.length} publicações lidas</div>
         <div className="p1-regras"><span><b>Lemos</b> legenda, local e data</span><span className="nao"><b>Nunca</b> senha nem mensagens</span></div>
       </div>
     </div>

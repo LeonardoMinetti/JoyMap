@@ -2,11 +2,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link } from '../lib/router.jsx'
 import LogoWrite from '../lib/LogoWrite.jsx'
 import { Phone, Native } from './device.jsx'
-import { PubPreview, MAP_THEME, PLACES6, PLACES, DEMO_THEME } from './pubpreview.jsx'
-import MapCanvas from '../MapCanvas.jsx'
+import { PubPreview, MAP_THEME, PLACES6, DEMO_THEME } from './pubpreview.jsx'
 import MapSnippet from '../lib/MapSnippet.jsx'
-import { SAMPLE_ICON } from '../iconcat.js'
-import { comVista } from './passos.jsx'
 import './entrada.css'
 
 // Abertura da página inicial: colagem com paradas em foto ligadas por uma rota.
@@ -59,10 +56,6 @@ const REELS = [
 ]
 const foto = (n) => `${import.meta.env.BASE_URL}photos/${n}.jpg`
 const emoji = (n) => `lib:fluent3d:${n}`
-const NO_MAPA = comVista(DEMO_THEME, { lat: -23.572, lon: -46.652, zoom: 12.6 }, { mapLabels: true })
-// o mapa de fundo mostra os mesmos pins em emoji
-const CHAO = { ...NO_MAPA, cluster: false, pinSize: 90, categories: NO_MAPA.categories.map((c) => (SAMPLE_ICON.fluent3d[c.id] ? { ...c, icon: emoji(SAMPLE_ICON.fluent3d[c.id]) } : c)) }
-const NO_CHAO = PLACES.slice(0, 12)
 // paradas ligadas pela rota: um recorte de mapa real com o pin em emoji [categoria, x %, y %, rótulo, emoji, cor, lat, lon]
 const PARADAS = [
   ['comer', 8, 34, 'Comer', 'hamburger', '#E0391C', -23.5666, -46.6908],
@@ -96,13 +89,12 @@ export function Entrada() {
     <section ref={ref} className={'sec en' + (fase ? ' en-fase' : '')} aria-label="Abertura">
       <div className="en-palco" style={{ '--some': 1 - suave(0.28, 0.46) }}>
         <div className="en-pontos" />
-        {/* o fundo acompanha o movimento: céu inteiro e, ao rolar, o amarelo da marca com o desenho das ruas */}
+        {/* o fundo acompanha o movimento: céu inteiro e, ao rolar, o amarelo da marca */}
         <div className="en-ceu" aria-hidden="true">
           <i className="en-nuvens" style={{ translate: `${p * -12}vw 0`, opacity: 0.85 * (1 - suave(0.18, 0.36)) }} />
           {/* o amarelo da marca sobe de baixo e toma o céu */}
           <i className="en-sol" style={{ clipPath: `circle(${suave(0.16, 0.52) * 150}% at 50% 108%)` }} />
         </div>
-        <div className="en-chao" style={{ '--chao': suave(0.42, 0.7) * 0.42 }} aria-hidden="true">{p > 0.2 && <MapCanvas places={NO_CHAO} theme={CHAO} symbols={{}} interactive={false} />}</div>
         {PECAS.map(([n, lado, x, y, w, z, giro, d, cel], i) => (
           <div key={n + lado} className={'en-peca en-p-' + n + (cel ? ' en-cel' : '') + ' en-' + lado}
             style={{ [lado === 'l' ? 'left' : 'right']: `${x}vw`, bottom: `${y}vh`, width: `calc(${w}vw * var(--esc, 1))`, zIndex: z,
@@ -113,7 +105,7 @@ export function Entrada() {
 
         {REELS.map(([n, lado, x, y, w, giro, legenda, cel], i) => (
           <figure key={n} className={'en-reel ' + lado + (cel ? ' en-cel' : '')} aria-hidden="true"
-            style={{ [lado === 'l' ? 'left' : 'right']: `${x}vw`, top: `${y}%`, '--w': `${w}vw`, '--giro': `${giro}deg`, animationDelay: `${2.5 + i * 0.22}s`, translate: `${(lado === 'l' ? -1 : 1) * abre * 12}vw ${-abre * 6}vh` }}>
+            style={{ [lado === 'l' ? 'left' : 'right']: `${x}vw`, top: `calc(var(--topo) + (100% - var(--topo)) * ${y / 100})`, '--w': `${w}vw`, '--giro': `${giro}deg`, animationDelay: `${2.5 + i * 0.22}s`, translate: `${(lado === 'l' ? -1 : 1) * abre * 12}vw 0` }}>
             <img src={foto(n)} alt="" draggable="false" /><i /><figcaption>{legenda}</figcaption>
           </figure>
         ))}
@@ -122,7 +114,7 @@ export function Entrada() {
           <path d={ROTA} />
         </svg>
         {PARADAS.map(([id, x, y, t, , , lat, lon], i) => (
-          <div key={id} className="en-parada" style={{ left: `clamp(52px, ${x}%, calc(100% - 52px))`, top: `${y}%`, animationDelay: `${2.2 + i * 0.18}s` }} aria-hidden="true">
+          <div key={id} className={'en-parada en-pa-' + id} style={{ left: `clamp(52px, ${x}%, calc(100% - 52px))`, top: `calc(var(--topo) + (100% - var(--topo)) * ${y / 100})`, animationDelay: `${2.2 + i * 0.18}s` }} aria-hidden="true">
             <span><MapSnippet place={{ name: t, category: id, lat, lon }} theme={TEMA_PARADAS} symbols={{}} pinSize={190} /></span><b>{t}</b>
           </div>
         ))}

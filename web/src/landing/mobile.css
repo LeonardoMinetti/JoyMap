@@ -1,0 +1,29 @@
+/* Celular: lido em movimento e a um braço de distância. Respiro, leitura e alvos de toque. */
+@media (max-width:760px){
+  /* ritmo entre seções; o título não nasce escondido atrás do cabeçalho flutuante */
+  .lp.novo .sec:not(.en):not(.fc){padding-top:88px;padding-bottom:80px;scroll-margin-top:0}
+  .lp.novo .sec-h{gap:14px;margin-bottom:8px}
+  .lp.novo .sec h2{text-wrap:balance;line-height:1.12}
+  .lp.novo .sec-h p,.lp.novo .sec-h .lead,.lp.novo .cp-sub{font-size:17px;line-height:1.55;text-wrap:pretty}
+  .lp.novo .eb,.lp.novo .tag{font-size:12px}
+  /* planos: texto longo alinhado à esquerda, como o resto da página */
+  .lp.novo #planos .sec-h.c{text-align:left;align-items:flex-start}
+  /* rodapé em duas colunas, com área de toque confortável */
+  .lp.novo .sf{flex-direction:column;align-items:flex-start;gap:20px;padding:40px 24px 64px}
+  .lp.novo .sf-l{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;width:100%;font-size:15px}
+  .lp.novo .sf-l a{display:flex;align-items:center;gap:6px;min-height:44px;padding:0}
+  /* abertura: menos coisa disputando o centro */
+  .lp.novo .en .en-logo{height:clamp(96px,14vh,130px)}
+  .lp.novo .en.en-fase .en-logo{height:74px}
+  .lp.novo .en .en-meio{top:43%;gap:20px}
+  .lp.novo .en .en-tx{gap:24px}
+  .lp.novo .en h1{font-size:34px;line-height:1.1}
+  .lp.novo .en .en-tx .row{flex-direction:column;align-items:center}
+  .lp.novo .en .en-tx .btn{min-width:250px;justify-content:center}
+  .lp.novo .en .en-peca:not(.en-p-ponte){margin-bottom:-5vh}
+  .lp.novo .en .en-reel.en-cel{top:70%!important}
+  .lp.novo .en .en-role{bottom:34px}
+  /* nada disputa com o logo e o título: pins, rota e ponte ficam só nas telas grandes */
+  .lp.novo .en .en-parada,.lp.novo .en .en-rota,.lp.novo .en .en-p-ponte{display:none}
+}
+@media (max-width:600px){.lp.novo .st-palco{height:600px}}

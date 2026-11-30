@@ -15,6 +15,7 @@ import { PauseCtx } from '../landing/motion.jsx'
 import { InsightsControl } from '../landing/bento.jsx'
 import { Entrada } from '../landing/entrada.jsx'
 import '../landing/visual.css'
+import '../landing/mobile.css'
 import { SHAPES, TONES, num } from '../theme.jsx'
 import { SAMPLE_ICON, EMOJI } from '../iconcat.js'
 
