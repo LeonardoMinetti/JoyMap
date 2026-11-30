@@ -8,9 +8,9 @@ import './story.css'
 // Feed x mapa. Mensagens, publicações e lugares são de demonstração.
 // o seguidor pergunta no direct; à esquerda quem cria procura nos próprios posts, à direita o mapa dele responde
 const PERGUNTAS = [
-  { id: 1, busca: 'japonês', foto: 'sushi', texto: 'Qual era aquele japonês que você postou?', duvidas: ['Acho que foi em março…', 'Ou foi só nos stories?'] },
+  { id: 1, busca: 'japonês', foto: 'sushi', texto: 'Qual era aquele japonês que você postou?', duvidas: ['Acho que foi em março…', 'Ou foi em outro post?'] },
   { id: 4, busca: 'café', foto: 'latte', texto: 'Me passa aquele café que você indicou?', duvidas: ['Era o daquele domingo?', 'Não lembro o nome…'] },
-  { id: 9, busca: 'pizza', foto: 'pizza', texto: 'E a pizza daquele story, onde é?', duvidas: ['O story já saiu do ar…', 'Será que eu salvei?'] },
+  { id: 9, busca: 'pizza', foto: 'pizza', texto: 'E a pizza daquele reel, onde é?', duvidas: ['Faz tanto tempo…', 'Será que eu salvei?'] },
 ]
 const MEUS = ['pizza', 'latte', 'burger', 'bolo', 'drink', 'massa', 'sushi', 'brunch', 'croissant', 'ramen', 'espresso', 'sorvete', 'tacos', 'cafe', 'petisco'].map(foto)
 const NO_MAPA = [1, 4, 9, 5, 6, 3, 12, 7].map(porId)

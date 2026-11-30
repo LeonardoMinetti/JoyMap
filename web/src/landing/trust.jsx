@@ -74,7 +74,7 @@ const T = {
   recent: 'O mapa mostra os lugares dos posts mais recentes. O histórico completo é dos planos pagos.',
   manual: 'Você cola o link e a legenda de cada post, ou busca o lugar, e revisa tudo antes de publicar.',
   brand: 'Nos planos Grátis e Criador, um selo "Mapa feito com JoyMap" aparece no rodapé da sua página pública. No Pro, ele some.',
-  full: 'Todos os lugares que você já indicou entram no mapa, não só os dos posts recentes.',
+  full: 'Os lugares do seu histórico de posts e reels entram no mapa, não só os recentes. Indicações feitas em stories você pode adicionar à mão.',
   auto: 'Seus posts novos entram sozinhos no mapa, depois que você conecta a conta. Depende das integrações oficiais das plataformas, que ainda estão sendo liberadas.',
   limite: 'No plano Grátis o mapa tem até 20 lugares. Nos planos pagos não há limite.',
   studio: 'Cores, fonte, categorias, pins e símbolos do seu mapa. No plano Grátis, o mapa usa o tema padrão do JoyMap (Solar, com cor principal preta).',

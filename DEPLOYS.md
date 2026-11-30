@@ -106,3 +106,4 @@ Os deploys anteriores a esta convenção (repositório antigo `wagli-demo`) não
 | 098 | 2026-11-30 11:46 | site | hamburguer novo, fundo amarelo na abertura e aparelho na frente | `deploy/site/098-hamburguer-novo-fundo-amarelo-na-abertur` |
 | 099 | 2026-11-30 11:56 | site | abertura limpa no celular, fundo amarelo liso e revisao mobile | `deploy/site/099-abertura-limpa-no-celular-fundo-amarelo-` |
 | 100 | 2026-11-30 17:47 | site | passo 1 sem pilulas e cena maior | `deploy/site/100-passo-1-sem-pilulas-e-cena-maior` |
+| 101 | 2026-11-30 17:54 | conteudo | textos sem prometer stories | `deploy/conteudo/101-textos-sem-prometer-stories` |
