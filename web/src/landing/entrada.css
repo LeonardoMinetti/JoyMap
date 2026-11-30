@@ -10,6 +10,7 @@
 .en-rota{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
 .en-rota path{fill:none;stroke:#E0391C;stroke-width:3;stroke-dasharray:2 11;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .en-parada{position:absolute;z-index:9;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-50%);animation:enPino .7s cubic-bezier(.2,1.5,.4,1) backwards}
+.en-parada:nth-of-type(odd) span{background:#FFC400}
 .en-parada span{width:clamp(54px,6vw,96px);aspect-ratio:1;border-radius:50%;background:#fff;padding:5px;box-shadow:0 10px 24px rgba(23,23,19,.22);overflow:hidden}
 .en-parada img{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#FFC400}
 .en-parada b{font:800 12px var(--body);letter-spacing:.1em;text-transform:uppercase;background:#171713;color:#fff;padding:5px 10px;border-radius:99px}
@@ -29,6 +30,12 @@
   .en-peca{--esc:2.1}
   .en-peca:not(.en-cel){display:none}
   .en-p-pedal{bottom:9vh!important;z-index:9!important}
+  .en-p-tacos{left:-9vw!important;bottom:10vh!important}
+  .en-p-sorvete{left:21vw!important;bottom:7vh!important}
+  .en-p-ramen{left:20vw!important;bottom:-2vh!important}
+  .en-p-donut{left:41vw!important;bottom:8vh!important}
+  .en-p-pizza{right:21vw!important;bottom:-2vh!important}
+  .en-p-acai{right:-6vw!important;bottom:10vh!important;z-index:5!important}
   .en-p-ponte{left:24vw!important;bottom:74vh!important}
   .en-meio{top:46%;width:88vw}
   .en-parada b{display:none}

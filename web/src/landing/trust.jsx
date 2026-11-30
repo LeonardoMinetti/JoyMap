@@ -6,7 +6,6 @@ import { Icon } from '../lib/icons.jsx'
 import { num } from '../theme.jsx'
 import { Switch } from '../lib/ui.jsx'
 import { Scene } from './motion.jsx'
-import { Floaters } from './doodles.jsx'
 import { FAQ } from './faq.js'
 
 const em = (n) => ({ lib: `lib:fluent3d:${n}` })
@@ -222,15 +221,14 @@ export function FaqTeaser() {
 }
 
 // Seção 13 · CTA final com rota animada
-export function FinalCta({ inicio = false }) {
+export function FinalCta() {
   return (
-    <section className={'sec fc' + (inicio ? ' fc-adesivos' : '')} aria-labelledby="fim" style={{ overflow: 'hidden', paddingBottom: 110 }}>
-      {inicio ? <Adesivos /> : <Floaters set="g" />}
+    <section className="sec fc fc-adesivos" aria-labelledby="fim" style={{ overflow: 'hidden', paddingBottom: 110 }}>
+      <Adesivos />
       <div className="w col" style={{ alignItems: 'center', textAlign: 'center', gap: 22, position: 'relative' }}>
         <span className="tag" style={{ background: 'var(--cream)' }}>Seu jeito. Seu mapa.</span>
         <h2 id="fim" className="d h-sec" style={{ maxWidth: 760 }}>Você já tem o conteúdo. Falta o mapa.</h2>
-        {!inicio && <p className="lead" style={{ maxWidth: 560 }}>Dê um novo destino às suas recomendações e descubra até onde elas podem levar sua audiência.</p>}
-        <div className="row wrap" style={{ gap: 12, justifyContent: 'center' }}><Link className="btn dk btn-lg" to="/entrar?criar=1">Pedir convite</Link><Link className="btn ln btn-lg" to="/@demo">Ver um mapa de exemplo</Link></div>
+          <div className="row wrap" style={{ gap: 12, justifyContent: 'center' }}><Link className="btn dk btn-lg" to="/entrar?criar=1">Pedir convite</Link><Link className="btn ln btn-lg" to="/@demo">Ver um mapa de exemplo</Link></div>
       </div>
     </section>
   )

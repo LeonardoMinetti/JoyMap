@@ -3,9 +3,26 @@ import { Link } from '../lib/router.jsx'
 import { Icon } from '../lib/icons.jsx'
 import { Top, SiteFooter } from '../lib/ui.jsx'
 import { Accordion, FinalCta } from './trust.jsx'
-import { Floaters, DoodleDefs } from './doodles.jsx'
+import { Adesivos } from './adesivos.jsx'
 import { FAQ } from './faq.js'
 
+// adesivos à direita do título; no celular, uma faixa no pé da abertura
+const RECORTES = [
+  ['coquetel', 'r', 31, 11, 62, -8],
+  ['pizza', 'r', 21.5, 13, 150, -9, ['l', 20, 'b', 18, 92]],
+  ['bola', 'r', 16, 11, 76, 12],
+  ['burger', 'r', 3, 13, 172, 8, ['r', -3, 'b', 12, 112]],
+  ['latte', 'r', 32, 31, 112, 10],
+  ['sorvete', 'r', 20, 32, 88, -9, ['r', 25, 'b', 22, 52]],
+  ['donut', 'r', 11, 36, 104, 14, ['l', 44, 'b', 14, 70]],
+  ['trilha', 'r', 1.5, 32, 90, 6],
+  ['tacos', 'r', 23, 55, 176, -7],
+  ['acai', 'r', 11.5, 54, 138, 9],
+  ['ramen', 'r', 1, 57, 132, -8, ['l', -3, 'b', 20, 100]],
+  ['croissant', 'r', 34, 63, 104, -12],
+  ['sushi', 'r', 9.5, 79, 112, 7],
+  ['bonde', 'r', 2, 76, 142, -5],
+]
 // Tema de cada pergunta, na ordem de faq.js
 const CAT = ['Começar', 'Conexão', 'Conexão', 'Mapa', 'Mapa', 'Mapa', 'Seguidores', 'Seguidores', 'Seguidores', 'Seguidores', 'Insights', 'Privacidade', 'Privacidade', 'Privacidade', 'Privacidade', 'Planos', 'Planos', 'Planos', 'Planos']
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -17,14 +34,13 @@ export function FaqPage() {
   const cats = useMemo(() => ['Todas', ...Array.from(new Set(all.map((x) => x.c)))], [all])
   const list = all.filter((x) => (cat === 'Todas' || x.c === cat) && (!q.trim() || norm(x.q + ' ' + x.a).includes(norm(q.trim()))))
   return (
-    <div className="page lp fqp">
-      <DoodleDefs />
-      <Top active={4} overlay dark />
-      <header className="fqp-hero fl-host">
-        <Floaters set="q" />
+    <div className="page lp fqp novo">
+      <Top active={5} overlay dark />
+      <header className="fqp-hero">
+        <Adesivos cola={RECORTES} />
         <div className="w fqp-in">
           <span className="tag">Perguntas frequentes</span>
-          <h1 className="d h-hero">Tudo o que um criador quer saber antes de começar.</h1>
+          <h1 className="d h-hero">Tudo o que um criador quer saber <span>antes de começar.</span></h1>
           <p className="lead">Integrações, privacidade, personalização e planos, sem letras miúdas. Busque pelo que você precisa.</p>
           <label className="fqp-search"><Icon n="search" s={20} c="currentColor" /><span className="sr">Buscar uma pergunta</span>
             <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setCat('Todas') }} placeholder="Buscar uma pergunta" autoComplete="off" />

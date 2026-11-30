@@ -1,0 +1,46 @@
+/* visual das páginas inicial, planos e perguntas */
+.page.lp{position:relative}
+/* roteiros com texto curto: o espaço se ajusta ao que ficou */
+.curto .md-idea{display:none}
+.curto .gd-c{min-height:230px}
+/* sem marca-texto, perguntas sem cor e planos no mesmo desenho dos outros cartões */
+
+/* destaque dos títulos por peso: a parte comum em letra normal, a parte importante em negrito, na mesma cor */
+.lp.novo h2:has(>span[style]){font-weight:400!important}
+.lp.novo h2 span[style]{background:none!important;padding:0!important;color:inherit;font-weight:700}
+.lp.novo .p2-post mark{background:none!important;text-decoration:underline 2px transparent;text-underline-offset:3px;transition:text-decoration-color .4s}
+.lp.novo .p2-post.lido mark{text-decoration-color:#171713}
+
+/* perguntas: números simples */
+.lp.novo .faq-n{background:none!important;border-radius:0;width:24px;justify-content:start;color:#85847c;font-size:13px}
+
+/* planos: blocos chapados de canto grande, como os de Insights e Roteiros */
+.lp.novo .pn .pn-c{border-radius:34px;padding:30px;gap:14px;background:#fff;color:var(--ink);box-shadow:0 14px 34px rgba(23,23,19,.08);opacity:1;transform:none}
+.lp.novo .pn .pn-creator{background:var(--acc)}
+.lp.novo .pn .pn-pro{background:var(--ink);color:#fff}
+.lp.novo .pn-free:before,.lp.novo .pn .pn-badge{position:static;align-self:flex-start;background:none;color:inherit;padding:0;margin:0;border-radius:0;font:700 11px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;opacity:.65}
+.lp.novo .pn-free:before{content:'Por convite'}
+.lp.novo .pn-em{display:none}
+.lp.novo .pn-head b{font:800 clamp(28px,2.6vw,34px)/1 var(--disp);letter-spacing:-.03em}
+.lp.novo .pn .pn-who{opacity:.82;min-height:44px}
+.lp.novo .pn-price b{letter-spacing:-.04em}
+.lp.novo .pn .pn-ul i{background:#fff}
+.lp.novo .pn .pn-free .pn-ul i{background:#F1F1EE}
+.lp.novo .pn .pn-pro .pn-cta.pn-wait{color:#fff}
+.lp.novo .pn-cmp{border-radius:34px}
+/* "Em breve" já está na etiqueta e no botão: a terceira repetição sai, sem desalinhar as listas */
+.lp.novo .pn .pn-off .pn-note{visibility:hidden}
+
+/* galeria: sem o nome do perfil e o botão repetidos sob o celular */
+.lp.novo .gx-cap{display:none}
+/* títulos de duas frases: a parte em negrito começa em linha própria */
+.lp.novo :is(.gx h2,.fqt h2,#comparativo)>span[style]{display:block}
+
+/* abertura de Perguntas: o mesmo destaque por peso e os recortes em foto no lugar dos desenhos */
+.lp.novo .fqp-hero h1{font-weight:400;text-wrap:balance}
+.lp.novo .fqp-hero h1 span{display:block;font-weight:700}
+.fqp-hero{position:relative}
+.fqp-hero .ad-i{filter:drop-shadow(0 16px 20px rgba(0,0,0,.45))}
+@media (max-width:1360px){.fqp-hero .ad-i[src*="coquetel"],.fqp-hero .ad-i[src*="latte"],.fqp-hero .ad-i[src*="croissant"]{display:none}}
+@media (max-width:1100px) and (min-width:901px){.fqp-hero .ad{display:none}}
+@media (max-width:900px){.lp.fqp .fqp-hero{padding-bottom:150px}.fqp-hero .ad{--k:1}}

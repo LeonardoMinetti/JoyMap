@@ -99,3 +99,4 @@ Os deploys anteriores a esta convenção (repositório antigo `wagli-demo`) não
 | 091 | 2026-11-29 15:35 | ajuste | icones por categoria revisados | `deploy/ajuste/091-icones-por-categoria-revisados` |
 | 092 | 2026-11-29 17:23 | ajuste | previa maior e filtro de categorias | `deploy/ajuste/092-previa-maior-e-filtro-de-categorias` |
 | 093 | 2026-11-29 22:45 | site | nova pagina inicial | `deploy/site/093-nova-pagina-inicial` |
+| 094 | 2026-11-30 07:33 | site | adesivos novos, planos e perguntas | `deploy/site/094-adesivos-novos-planos-e-perguntas` |

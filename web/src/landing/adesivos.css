@@ -8,12 +8,7 @@
 .ad.rm .ad-i{transition:none}
 @media (max-width:1280px){.ad{--k:.72}}
 @media (max-width:900px){
-  .lp .sec.fc.fc-adesivos{min-height:0;padding:210px 0 220px!important}
+  .lp .sec.fc.fc-adesivos{min-height:0;padding:230px 0 230px!important}
   .ad-i{display:none}
-  .ad-i.ad-cel{display:block;width:calc(var(--w) * .6)}
-  .ad-i[src*="pedal"]{left:-2%!important;top:5%!important}
-  .ad-i[src*="surfe"]{right:-3%!important;top:7%!important}
-  .ad-i[src*="croissant"]{left:2%!important;top:auto!important;bottom:5%}
-  .ad-i[src*="burger2"]{right:3%!important;top:auto!important;bottom:5%}
+  .ad-i.ad-cel{display:block;width:var(--mw);left:var(--ml,auto)!important;right:var(--mr,auto)!important;top:var(--mt,auto)!important;bottom:var(--mb,auto)}
 }
-

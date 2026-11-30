@@ -71,3 +71,20 @@ folhas | File:Monstera deliciosa, Hawaii close-up.jpg | autor: Alison Pockat | C
 copan | File:Edifício Copan (3407108759).jpg | autor: Rodrigo Soldon | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan_(3407108759).jpg
 
 Na página inicial, algumas das fotos acima (inclusive as de comida) aparecem com o fundo removido ou recortadas (pasta /art). As versões modificadas seguem a mesma licença da foto original.
+
+Adesivos de comida e bebida (pasta /art). Fonte: Pexels, Licença Pexels (uso livre, sem atribuição obrigatória). Modificadas: fundo removido, borda e brilho de adesivo.
+burger | Pexels #12325277 | autor: ver a página da foto | https://www.pexels.com/photo/12325277/
+pizza | Pexels #20115308 | autor: ver a página da foto | https://www.pexels.com/photo/20115308/
+massa | Pexels #10456299 | autor: ver a página da foto | https://www.pexels.com/photo/10456299/
+sushi | Pexels #3763618 | autor: ver a página da foto | https://www.pexels.com/photo/3763618/
+ramen | Pexels #15873246 | autor: ver a página da foto | https://www.pexels.com/photo/15873246/
+tacos | Pexels #10296421 | autor: ver a página da foto | https://www.pexels.com/photo/10296421/
+acai | Pexels #14167805 | autor: ver a página da foto | https://www.pexels.com/photo/14167805/
+panquecas | Pexels #30892888 | autor: ver a página da foto | https://www.pexels.com/photo/30892888/
+croissant | Pexels #6207315 | autor: ver a página da foto | https://www.pexels.com/photo/6207315/
+donut | Pexels #35081225 | autor: ver a página da foto | https://www.pexels.com/photo/35081225/
+latte | Pexels #16166188 | autor: ver a página da foto | https://www.pexels.com/photo/16166188/
+fritas | Pexels #8879369 | autor: ver a página da foto | https://www.pexels.com/photo/8879369/
+sorvete | Pexels #7761650 | autor: ver a página da foto | https://www.pexels.com/photo/7761650/
+martini | Pexels #15082369 | autor: ver a página da foto | https://www.pexels.com/photo/15082369/
+coquetel | Pexels #22882570 | autor: ver a página da foto | https://www.pexels.com/photo/22882570/

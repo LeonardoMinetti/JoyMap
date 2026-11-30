@@ -9,6 +9,7 @@ import './entrada.css'
 // 1) o logo se escreve  2) os recortes sobem das bordas  3) ao rolar, a colagem se abre e o mapa aparece no meio.
 
 const art = (n) => `${import.meta.env.BASE_URL}art/entrada/${n}.webp`
+const adesivo = (n) => `${import.meta.env.BASE_URL}art/adesivos/${n}.webp`
 
 // [foto, lado, distância da borda vw, base vh, largura vw, camada, giro°, entrada s, celular?]
 const PECAS = [
@@ -16,29 +17,37 @@ const PECAS = [
   ['palmeiras', 'l', -1, 42, 11, 0, -4, 0.8],
   ['ponte', 'l', 1, 37, 25, 1, 0, 0.6, true],
   ['copan', 'r', -1, 37, 14, 0, 0, 0.7],
-  ['torre', 'r', 24, 14, 8, 1, 0, 0.9],
+  ['torre', 'r', 23, 15, 8, 1, 0, 0.9],
   // esquerda, de trás para a frente
-  ['duda-lu', 'l', -3, 13, 21, 3, 0, 1.2, true],
-  ['trilha', 'l', 15, 13, 10, 4, -3, 1.6],
-  ['sorvete', 'l', 17, -3, 12, 5, 8, 1.65],
-  ['croissant', 'l', -6, -6, 22, 5, -6, 1.0, true],
+  ['duda-lu', 'l', -3, 14, 21, 3, 0, 1.2, true],
+  ['fritas', 'l', 22, 20, 7, 2, 9, 1.55],
+  ['trilha', 'l', 15, 12, 10, 4, -3, 1.6],
+  ['sushi', 'l', 1, 7, 12, 6, -8, 1.4],
+  ['latte', 'l', 22, 5, 10, 5, -10, 1.7],
+  ['sorvete', 'l', 17, -4, 10, 6, 8, 1.65, true],
+  ['croissant', 'l', -5, -7, 18, 7, -8, 1.0, true],
   // base
-  ['paodequeijo', 'l', 14, -9, 17, 6, 3, 1.3],
-  ['bonde', 'l', 27, -3, 13, 7, 0, 1.35],
-  ['ramen', 'l', 40, -11, 17, 7, -3, 1.1, true],
-  ['bola', 'l', 56, -5, 9, 8, -12, 1.5],
-  ['pedal', 'r', 20, -2, 17, 7, 0, 1.45, true],
+  ['tacos', 'l', 9, -7, 19, 7, 7, 1.3, true],
+  ['bonde', 'l', 27, -3, 13, 8, 0, 1.35],
+  ['ramen', 'l', 39, -11, 15, 8, -5, 1.1, true],
+  ['donut', 'l', 53, -5, 9, 9, 12, 1.55, true],
+  ['bola', 'l', 61, -6, 8, 8, -12, 1.5],
+  ['pizza', 'r', 27, -13, 16, 7, 6, 1.2, true],
+  ['pedal', 'r', 19, -1, 15, 8, 0, 1.45, true],
+  ['acai', 'r', 11, -8, 14, 9, -8, 1.35, true],
   // direita
-  ['surfe', 'r', 5, 48, 19, 4, -5, 1.9],
-  ['bia-caio', 'r', -2, 12, 21, 3, 0, 1.25, true],
-  ['matcha', 'r', 17, 6, 11, 4, -10, 1.75],
-  ['burger2', 'r', -4, -6, 22, 5, 7, 1.05, true],
+  ['surfe', 'r', 5, 49, 19, 4, -5, 1.9],
+  ['bia-caio', 'r', -2, 14, 21, 3, 0, 1.25, true],
+  ['martini', 'r', 16, 9, 9, 4, -10, 1.75],
+  ['coquetel', 'r', 25, 6, 6, 5, 8, 1.8],
+  ['panquecas', 'r', 6, 4, 13, 6, 5, 1.5],
+  ['burger', 'r', -3, -6, 20, 10, 7, 1.05, true],
   // folhas na frente, fechando os cantos
-  ['folhas', 'l', -6, -3, 21, 8, 16, 0.95, true],
-  ['folhas', 'r', -6, -3, 19, 8, -16, 1.0],
+  ['folhas', 'l', -8, -5, 17, 9, 16, 0.95, true],
+  ['folhas', 'r', -8, -5, 16, 11, -16, 1.0],
 ]
 // paradas ligadas pela rota [foto, x %, y %, rótulo]
-const PARADAS = [['feijoada', 8, 34, 'Comer'], ['cafe', 20, 18, 'Cafés'], ['p-balao', 80, 18, 'Viajar'], ['p-bola', 92, 34, 'Jogar']]
+const PARADAS = [['p-massa', 8, 34, 'Comer'], ['p-latte', 20, 18, 'Cafés'], ['p-balao', 80, 18, 'Viajar'], ['p-bola', 92, 34, 'Jogar']]
 const ROTA = 'M8 34 C4 22 14 26 20 18 S32 6 40 12 S56 18 62 10 S76 10 80 18 S96 22 92 34'
 
 export function Entrada() {
@@ -68,7 +77,7 @@ export function Entrada() {
           <div key={n + lado} className={'en-peca en-p-' + n + (cel ? ' en-cel' : '') + ' en-' + lado}
             style={{ [lado === 'l' ? 'left' : 'right']: `${x}vw`, bottom: `${y}vh`, width: `calc(${w}vw * var(--esc, 1))`, zIndex: z,
               translate: `${(lado === 'l' ? -1 : 1) * abre * (y > 20 ? 9 : 5)}vw ${abre * (y < 0 ? 5 : -z * 1.1)}vh` }}>
-            <img src={art(n)} alt="" draggable="false" style={{ '--giro': `${giro}deg`, animationDelay: `${d}s, ${d + 1.2}s`, animationDuration: `1.1s, ${7 + (i % 4)}s` }} />
+            <img src={n === 'folhas' ? art(n) : adesivo(n)} alt="" draggable="false" style={{ '--giro': `${giro}deg`, animationDelay: `${d}s, ${d + 1.2}s`, animationDuration: `1.1s, ${7 + (i % 4)}s` }} />
           </div>
         ))}
 

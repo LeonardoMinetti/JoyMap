@@ -14,7 +14,7 @@ import { FaqPage } from '../landing/faqpage.jsx'
 import { PauseCtx } from '../landing/motion.jsx'
 import { InsightsControl } from '../landing/bento.jsx'
 import { Entrada } from '../landing/entrada.jsx'
-import '../landing/inicio.css'
+import '../landing/visual.css'
 import { SHAPES, TONES, num } from '../theme.jsx'
 import { SAMPLE_ICON, EMOJI } from '../iconcat.js'
 
@@ -41,7 +41,7 @@ export function Landing() {
   useTitle('')
   return (
     <PauseCtx.Provider value={{ paused, setPaused }}>
-      <div className={'page lp inicio' + (paused ? ' nomo' : '')}>
+      <div className={'page lp novo' + (paused ? ' nomo' : '')}>
         <Top active={-1} overlay />
         <Entrada />
         <FeedVsMap />
@@ -51,7 +51,7 @@ export function Landing() {
         <Monetize />
         <PlansBlock min={min} />
         <FaqTeaser />
-        <FinalCta inicio />
+        <FinalCta />
         <SiteFooter />
       </div>
     </PauseCtx.Provider>
@@ -63,8 +63,8 @@ export function Plans() {
   useTitle('Planos')
   const min = useMin()
   return (
-    <div className="page lp">
-      <Top active={3} />
+    <div className="page lp novo">
+      <Top active={4} />
       <PlansBlock min={min} />
       <SiteFooter />
     </div>
