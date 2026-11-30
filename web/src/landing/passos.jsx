@@ -39,7 +39,6 @@ function Conectar() {
             return <g key={i} className={i < n ? 'on' : ''}>
               <line x1="240" y1="207" x2={x} y2={y} pathLength="1" />
               <circle className="ponta" cx={x} cy={y} r="4.5" />
-              <circle className="dado" r="4" style={{ offsetPath: `path('M${x} ${y}L240 207')`, animationDelay: `${i * 0.23}s` }} />
             </g>
           })}
         </svg>
@@ -99,7 +98,6 @@ function Pontos() {
     <div ref={ref} className="pm pm-mapa p2" role="img" aria-label="O nome do lugar é reconhecido em cada publicação e marcado no mapa.">
       {ever && <MapCanvas key={vista.zoom} places={lista} theme={tema} symbols={{}} interactive={false} />}
       {!fim && etapa >= 1 && <>
-        <svg className="p2-liga"><line key={k} x1={estreito ? 96 : 118} y1="130" x2={px} y2={py} pathLength="1" className={etapa === 2 ? 'some' : ''} /></svg>
         <i key={'o' + k} className="p2-onda" style={{ left: px, top: py }} />
       </>}
       {!fim && <div key={k} className={'p2-post' + (etapa >= 1 ? ' lido' : '')}>

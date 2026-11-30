@@ -102,3 +102,4 @@ Os deploys anteriores a esta convenção (repositório antigo `wagli-demo`) não
 | 094 | 2026-11-30 07:33 | site | adesivos novos, planos e perguntas | `deploy/site/094-adesivos-novos-planos-e-perguntas` |
 | 095 | 2026-11-30 09:45 | site | adesivos sobrepostos como na abertura | `deploy/site/095-adesivos-sobrepostos-como-na-abertura` |
 | 096 | 2026-11-30 11:24 | site | abertura com reels, ceu e mapa, pins em emoji e credito discreto | `deploy/site/096-abertura-com-reels-ceu-e-mapa-pins-em-em` |
+| 097 | 2026-11-30 11:36 | site | sem notas de demonstracao e motions com menos tracos | `deploy/site/097-sem-notas-de-demonstracao-e-motions-com-` |

@@ -64,7 +64,6 @@ export function FeedVsMap() {
       <div className="w col" style={{ gap: 36 }}>
         <div className="sec-h c"><h2 id="comparativo" className="d h-sec">O mesmo conteúdo. <span>Muito mais possibilidades.</span></h2><p className="cp-sub">Perguntaram de novo? Mande o link do seu mapa.</p></div>
         <Cena />
-        <p className="xs mut c">Mensagens, publicações e lugares de demonstração. Créditos das fotos: /creditos-fotos.txt.</p>
       </div>
     </section>
   )

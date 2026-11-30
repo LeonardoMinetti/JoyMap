@@ -86,7 +86,6 @@ export function Gallery() {
           </div>
         </div>
       </div>
-      <p className="xs gx-note c">Criadores e lugares fictícios. As pessoas das fotos não têm relação com o JoyMap. Créditos: /creditos-fotos.txt.</p>
     </section>
   )
 }

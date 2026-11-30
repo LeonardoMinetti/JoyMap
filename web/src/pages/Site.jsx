@@ -93,7 +93,7 @@ export function Examples() {
     <div className="page lp">
       <Top active={1} />
       <div className="w col" style={{ paddingTop: 48, paddingBottom: 56, gap: 28 }}>
-        <div className="col" style={{ gap: 10 }}><h1 className="d s56">Mapas de criadores</h1><p className="mut" style={{ maxWidth: 560 }}>Cada criador escolhe o próprio visual. Exemplos fictícios para mostrar a variedade de estilos.</p><Link className="link sm" to="/@demo">Abrir o mapa de demonstração</Link></div>
+        <div className="col" style={{ gap: 10 }}><h1 className="d s56">Mapas de criadores</h1><p className="mut" style={{ maxWidth: 560 }}>Cada criador escolhe o próprio visual.</p><Link className="link sm" to="/@demo">Abrir o mapa de demonstração</Link></div>
         <div className="row wrap">{['Todos', 'Restaurantes', 'Cafés', 'Bares', 'Doces', 'Viagem'].map((c) => <button key={c} className={'chip' + (f === c ? ' on' : '')} onClick={() => setF(c)}>{c}</button>)}</div>
         <div className="g3" style={{ gap: 24 }}>
           {list.map((e, i) => {

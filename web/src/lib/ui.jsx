@@ -45,7 +45,7 @@ export function SiteFooter() {
   return (
     <footer className="w sf">
       <Logo size={26} />
-      <nav className="sf-l" aria-label="Rodapé">{exp}<Link to="/roteirosjoy">RoteirosJoy</Link><Link to="/termos">Termos e privacidade</Link><Link to="/perguntas">Perguntas</Link><Link to="/para-restaurantes">Para restaurantes</Link></nav>
+      <nav className="sf-l" aria-label="Rodapé">{exp}<Link to="/roteirosjoy">RoteirosJoy</Link><Link to="/termos">Termos e privacidade</Link><Link to="/perguntas">Perguntas</Link><Link to="/para-restaurantes">Para restaurantes</Link><a href={`${import.meta.env.BASE_URL}creditos-fotos.txt`} target="_blank" rel="noopener">Créditos das fotos</a></nav>
     </footer>
   )
 }

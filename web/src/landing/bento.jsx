@@ -33,7 +33,7 @@ export function InsightsControl() {
       <div className="w col" style={{ gap: 36 }}>
         <div className="sec-h"><span className="tag" style={{ alignSelf: 'flex-start' }}>Insights</span>
           <h2 id="ins" className="d h-sec">O que sua audiência <span style={hl}>procura?</span></h2>
-          <p className="lead">O JoyMap pode mostrar, sem identificar ninguém. Dados ilustrativos.</p></div>
+          <p className="lead">O JoyMap pode mostrar, sem identificar ninguém.</p></div>
         <div ref={ref} className={'bt' + (visto || rm ? ' on' : '') + (rm || paused ? ' parado' : '')}>
 
           <article className="bt-c bt-ins">

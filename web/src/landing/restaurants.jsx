@@ -115,7 +115,7 @@ function PanelMock() {
         <div className="rs-kpis"><div><b>3</b><span>criadores indicaram</span></div><div><b>5</b><span>indicações</span></div><div><b>1</b><span>com publi declarada</span></div></div>
         <div className="rs-list"><b className="sm">Indicações recebidas</b>
           {[[a.name, '12/11', false], [b.name, '04/11', true], ['Mapa de exemplo', '27/10', false]].map(([n, d, ad]) => <div key={n} className="rs-row"><i style={{ background: ad ? 'var(--acc)' : '#171713' }} /><span className="sp">{n} · {d}</span>{ad && <span className="tag wn">Publi</span>}</div>)}</div>
-        <div className="rs-flag"><span className="tag wn">Bandeira da semana</span><b className="sm">Sobremesa em dobro às quintas</b><span className="xs">Aparece no seu lugar nos mapas dos criadores que indicaram você. Exemplo ilustrativo.</span></div>
+        <div className="rs-flag"><span className="tag wn">Bandeira da semana</span><b className="sm">Sobremesa em dobro às quintas</b><span className="xs">Aparece no seu lugar nos mapas dos criadores que indicaram você.</span></div>
         <div className="rs-lock"><Icon n="lock" s={16} /><span><b>Aberturas e pedidos de rota</b> <em>em desenvolvimento</em></span></div>
       </div>
     </Browser>
@@ -130,7 +130,7 @@ function How() {
           <ol className="rs-steps">{STEPS.map(([t, d], i) => <li key={t}><b className="rs-n">{i + 1}</b><div><h3 className="d s26">{t}</h3><p>{d}</p></div></li>)}</ol>
           <div className="row wrap" style={{ gap: 12 }}><Link className="btn dk btn-lg" to={CLAIM}>Reivindicar meu restaurante</Link></div>
         </div>
-        <div className="rs-mockwrap"><PanelMock /><p className="xs mut c" style={{ marginTop: 14 }}>Exemplo ilustrativo, com restaurante e criadores fictícios.</p></div>
+        <div className="rs-mockwrap"><PanelMock /></div>
       </div>
     </section>
   )
