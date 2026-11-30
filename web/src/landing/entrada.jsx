@@ -2,7 +2,11 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link } from '../lib/router.jsx'
 import LogoWrite from '../lib/LogoWrite.jsx'
 import { Phone, Native } from './device.jsx'
-import { PubPreview, MAP_THEME, PLACES6 } from './pubpreview.jsx'
+import { PubPreview, MAP_THEME, PLACES6, PLACES, DEMO_THEME } from './pubpreview.jsx'
+import MapCanvas from '../MapCanvas.jsx'
+import MapSnippet from '../lib/MapSnippet.jsx'
+import { SAMPLE_ICON } from '../iconcat.js'
+import { comVista } from './passos.jsx'
 import './entrada.css'
 
 // Abertura da página inicial: colagem com paradas em foto ligadas por uma rota.
@@ -46,8 +50,27 @@ const PECAS = [
   ['folhas', 'l', -8, -5, 17, 9, 16, 0.95, true],
   ['folhas', 'r', -8, -5, 16, 11, -16, 1.0],
 ]
-// paradas ligadas pela rota [foto, x %, y %, rótulo]
-const PARADAS = [['p-massa', 8, 34, 'Comer'], ['p-latte', 20, 18, 'Cafés'], ['p-balao', 80, 18, 'Viajar'], ['p-bola', 92, 34, 'Jogar']]
+// miniaturas de reels (demonstração) [foto, lado, distância vw, topo %, largura vw, giro°, legenda, celular?]
+const REELS = [
+  ['sushi', 'l', 23.5, 35, 6.6, -8, 'Japonês', true],
+  ['latte', 'l', 10.5, 13, 5.8, 7, 'Café'],
+  ['pizza', 'r', 10.5, 13, 5.8, -7, 'Pizza'],
+  ['burger', 'r', 23.5, 34, 6.6, 8, 'Smash', true],
+]
+const foto = (n) => `${import.meta.env.BASE_URL}photos/${n}.jpg`
+const emoji = (n) => `lib:fluent3d:${n}`
+const NO_MAPA = comVista(DEMO_THEME, { lat: -23.572, lon: -46.652, zoom: 12.6 }, { mapLabels: true })
+// o mapa de fundo mostra os mesmos pins em emoji
+const CHAO = { ...NO_MAPA, cluster: false, pinSize: 90, categories: NO_MAPA.categories.map((c) => (SAMPLE_ICON.fluent3d[c.id] ? { ...c, icon: emoji(SAMPLE_ICON.fluent3d[c.id]) } : c)) }
+const NO_CHAO = PLACES.slice(0, 12)
+// paradas ligadas pela rota: um recorte de mapa real com o pin em emoji [categoria, x %, y %, rótulo, emoji, cor, lat, lon]
+const PARADAS = [
+  ['comer', 8, 34, 'Comer', 'hamburger', '#E0391C', -23.5666, -46.6908],
+  ['cafes', 20, 18, 'Cafés', 'hot-beverage', '#8A5A2B', -23.5546, -46.6903],
+  ['viajar', 80, 18, 'Viajar', 'balloon', '#1F6FE5', -23.5868, -46.6590],
+  ['jogar', 92, 34, 'Jogar', 'trophy', '#1E8E4E', -23.5486, -46.6650],
+]
+const TEMA_PARADAS = { ...DEMO_THEME, tone: 'light', shape: 'drop', categories: PARADAS.map(([id, , , name, e, color]) => ({ id, name, color, icon: emoji(e) })) }
 const ROTA = 'M8 34 C4 22 14 26 20 18 S32 6 40 12 S56 18 62 10 S76 10 80 18 S96 22 92 34'
 
 export function Entrada() {
@@ -71,8 +94,14 @@ export function Entrada() {
   const abre = suave(0.05, 0.6), mapa = suave(0.18, 0.62), rota = suave(0.3, 0.85), texto = 1 - suave(0.08, 0.3)
   return (
     <section ref={ref} className={'sec en' + (fase ? ' en-fase' : '')} aria-label="Abertura">
-      <div className="en-palco">
+      <div className="en-palco" style={{ '--some': 1 - suave(0.28, 0.46) }}>
         <div className="en-pontos" />
+        {/* o fundo acompanha o movimento: céu inteiro, fim de tarde e, no fim, só o mapa (o céu some) */}
+        <div className="en-ceu" style={{ opacity: 1 - suave(0.4, 0.6) }} aria-hidden="true">
+          <i className="en-tarde" style={{ opacity: suave(0.14, 0.36) }} />
+          <i className="en-nuvens" style={{ translate: `${p * -12}vw 0` }} />
+        </div>
+        <div className="en-chao" style={{ '--chao': suave(0.42, 0.7) * 0.5 }} aria-hidden="true">{p > 0.2 && <MapCanvas places={NO_CHAO} theme={CHAO} symbols={{}} interactive={false} />}</div>
         {PECAS.map(([n, lado, x, y, w, z, giro, d, cel], i) => (
           <div key={n + lado} className={'en-peca en-p-' + n + (cel ? ' en-cel' : '') + ' en-' + lado}
             style={{ [lado === 'l' ? 'left' : 'right']: `${x}vw`, bottom: `${y}vh`, width: `calc(${w}vw * var(--esc, 1))`, zIndex: z,
@@ -81,12 +110,19 @@ export function Entrada() {
           </div>
         ))}
 
+        {REELS.map(([n, lado, x, y, w, giro, legenda, cel], i) => (
+          <figure key={n} className={'en-reel ' + lado + (cel ? ' en-cel' : '')} aria-hidden="true"
+            style={{ [lado === 'l' ? 'left' : 'right']: `${x}vw`, top: `${y}%`, '--w': `${w}vw`, '--giro': `${giro}deg`, animationDelay: `${2.5 + i * 0.22}s`, translate: `${(lado === 'l' ? -1 : 1) * abre * 12}vw ${-abre * 6}vh` }}>
+            <img src={foto(n)} alt="" draggable="false" /><i /><figcaption>{legenda}</figcaption>
+          </figure>
+        ))}
+
         <svg className="en-rota" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style={{ clipPath: `inset(0 ${100 - (6 + rota * 90)}% 0 0)` }}>
           <path d={ROTA} />
         </svg>
-        {PARADAS.map(([n, x, y, t], i) => (
-          <div key={n} className="en-parada" style={{ left: `clamp(46px, ${x}%, calc(100% - 46px))`, top: `${y}%`, animationDelay: `${2.2 + i * 0.18}s` }} aria-hidden="true">
-            <span><img src={art(n)} alt="" /></span><b>{t}</b>
+        {PARADAS.map(([id, x, y, t, , , lat, lon], i) => (
+          <div key={id} className="en-parada" style={{ left: `clamp(52px, ${x}%, calc(100% - 52px))`, top: `${y}%`, animationDelay: `${2.2 + i * 0.18}s` }} aria-hidden="true">
+            <span><MapSnippet place={{ name: t, category: id, lat, lon }} theme={TEMA_PARADAS} symbols={{}} pinSize={190} /></span><b>{t}</b>
           </div>
         ))}
 

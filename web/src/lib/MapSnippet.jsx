@@ -109,7 +109,7 @@ function snapshot(lat, lon, dark) {
   return cache.get(key)
 }
 
-export default function MapSnippet({ place, theme, symbols, size, style, aspect, onWatch }) {
+export default function MapSnippet({ place, theme, symbols, size, style, aspect, onWatch, pinSize }) {
   const showCover = place.cover && (!size || size >= 80)
   const ref = useRef(null)
   const [src, setSrc] = useState('')
@@ -138,7 +138,7 @@ export default function MapSnippet({ place, theme, symbols, size, style, aspect,
   const cat = catOf(theme, place.category)
   const { n, sym } = symOf(cat, symbols)
   const color = /^#[0-9a-f]{3,8}$/i.test(cat.color) ? cat.color : '#171713'
-  const pin = big ? pinHtml({ color: cat.color, shape: theme.shape, n, sym, size: 70, border: true })
+  const pin = big || pinSize ? pinHtml({ color: cat.color, shape: theme.shape, n, sym, size: pinSize || 70, border: true })
     : `<i style="display:block;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:${color};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)"></i>`
   return (
     <div ref={ref} className="pph msnip" role={onWatch ? 'group' : 'img'} aria-label={`Localização de ${place.name} no mapa`} style={{ ...(size ? { width: size, height: size } : {}), ...(aspect ? { aspectRatio: aspect } : {}), ...style }}>

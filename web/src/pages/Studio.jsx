@@ -363,7 +363,7 @@ export function StudioMap() {
         {[['agenda', 'Agenda e próximo evento', 'Seus encontros e eventos'], ['brands', 'Marcas', 'Os logos das marcas']].map(([k, l, d]) => { const off = T.hide?.includes(k); return (
           <div key={k} className="row"><div className="sp"><b className="sm">{l}</b><div className="xs mut">{d}</div></div><Switch on={!off} onChange={(v) => setTheme({ hide: v ? (T.hide || []).filter((x) => x !== k) : [...(T.hide || []), k] })} label={l} /></div>) })}
       </Sec>
-      <Note>Os estilos de mapa são do OpenFreeMap (Positron, Bright, Fiord e Dark), sobre dados do OpenStreetMap. Revise o uso dos tiles antes do lançamento. Créditos dos símbolos: <a className="link" href="/licencas-simbolos.txt" target="_blank" rel="noopener">licenças</a>.</Note>
+      <Note>Créditos dos símbolos: <a className="link" href="/licencas-simbolos.txt" target="_blank" rel="noopener">licenças</a>.</Note>
     </Shell>
   )
 }

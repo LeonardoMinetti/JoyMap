@@ -10,11 +10,14 @@ export const styleName = (tone) => STYLES[tone] || STYLES[LEGACY[tone]] || 'posi
 const cache = {}
 const load = (name) => (cache[name] ||= fetch(`https://tiles.openfreemap.org/styles/${name}`).then((r) => { if (!r.ok) throw new Error('style'); return r.json() }).catch((e) => { delete cache[name]; throw e }))
 
-export const ATTRIBUTION = '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org" target="_blank" rel="noopener">OpenMapTiles</a> · dados © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>'
+export const ATTRIBUTION = '© <a href="https://openmaptiles.org" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
 
-// O crédito é obrigatório pela licença dos dados, mas não precisa ficar sempre aberto: aparece ao abrir o mapa,
-// recolhe num botão "i" depois de 5 segundos (ou ao primeiro toque no mapa) e volta ao tocar no botão.
+// REGRA DO PRODUTO: em qualquer mapa (principalmente no celular) o crédito pesa o mínimo possível.
+// O nome OpenFreeMap é opcional (README deles) e não aparece. OpenMapTiles e OpenStreetMap são obrigatórios:
+// aparecem pequenos só no primeiro mapa da visita, recolhem no botão "i" em 5 segundos ou ao primeiro toque,
+// e os mapas seguintes já abrem recolhidos.
 const credited = new WeakSet()
+let shown = false // o crédito aberto já foi apresentado nesta visita
 function foldCredit(map) {
   const box = map.attributionControl?.getContainer()
   if (!box || credited.has(map)) return
@@ -22,6 +25,7 @@ function foldCredit(map) {
   let timer
   const fold = (on) => {
     clearTimeout(timer)
+    if (on) shown = true
     box.classList.toggle('folded', on)
     for (const [k, v] of [['role', 'button'], ['tabindex', '0'], ['aria-label', 'Créditos do mapa'], ['title', 'Créditos do mapa']]) on ? box.setAttribute(k, v) : box.removeAttribute(k)
   }
@@ -33,8 +37,13 @@ function foldCredit(map) {
   L.DomEvent.disableClickPropagation(box)
   box.addEventListener('click', open)
   box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e) })
-  timer = setTimeout(() => fold(true), 5000)
-  map.once('mousedown dragstart click', () => fold(true))
+  if (shown) fold(true)
+  else {
+    timer = setTimeout(() => fold(true), 5000)
+    const el = map.getContainer(), kinds = ['pointerdown', 'touchstart', 'wheel']
+    const touched = (e) => { if (box.contains(e.target)) return; kinds.forEach((k) => el.removeEventListener(k, touched, true)); fold(true) }
+    kinds.forEach((k) => el.addEventListener(k, touched, { capture: true, passive: true }))
+  }
   map.once('unload', () => clearTimeout(timer))
 }
 

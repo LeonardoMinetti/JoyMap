@@ -306,7 +306,7 @@ export default function DeskAscend({ data: original, slug, ctx, initialTab = 'lu
           {found.length > shown.length && <button type="button" className="as-more" onClick={() => setLimit(limit + 12)}>Mostrar mais {Math.min(12, found.length - shown.length)}</button>}
           {!found.length && (q.trim() && onRequest ? <NoResult term={q.trim()} cats={cats.slice(0, 4)} onPick={(id) => { setQ(''); setCat(id) }} onRequest={() => onRequest(q.trim())} requested={requested} /> : filters?.openNow ? <NoneOpen onClear={() => filters.setOpenNow(false)} /> : <p className="as-empty">{filters?.near ? 'Nenhum lugar a menos de 5 km de você.' : 'Nada encontrado.'} <button type="button" onClick={() => { setQ(''); setCat(''); setHood(''); filters?.clear() }}>Limpar filtros</button></p>)}
         </div>}
-        <div className="pfoot">{showBrand && <>Mapa feito com <b>JoyMap</b><br /></>}<a className="as-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Mapas © colaboradores do OpenStreetMap</a></div>
+        <div className="pfoot">{showBrand && <>Mapa feito com <b>JoyMap</b><br /></>}<a className="as-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Mapas © OpenStreetMap</a></div>
       </main>
 
       <aside className="as-side">{(!mobile || showMap) && <CardMap view={data.fixedView} places={mapped} theme={theme} symbols={creator.symbols} active={place ? place.id : active} path={path} me={filters?.near} onPick={mobile ? setActive : see} onHover={mobile ? undefined : tab === 'sobre' || tab === 'lugares' || route ? setActive : undefined} />}
