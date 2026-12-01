@@ -1,0 +1,23 @@
+# Worker do JoyMap. Dentro de worker/: npx wrangler dev   |   npx wrangler deploy
+name = "joymap"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+BASE_HOST = "joymap.com.br"
+# PostHog sem cookies e sem IP (o proxy não repassa o IP). Troque para a região do projeto.
+POSTHOG_HOST = "https://us.i.posthog.com"
+POSTHOG_ASSETS_HOST = "https://us-assets.i.posthog.com"
+
+# Versão da SPA: gerada por `bash scripts/build-pages.sh /` (inclui o demo.json). Sem 404 em rotas como /@demo.
+[assets]
+directory = "../pages-dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+# Snapshots do mapa, domínios próprios e redirecionamentos (spec 8.4).
+# Crie com: npx wrangler kv namespace create JOYMAP_KV   e cole o id abaixo.
+[[kv_namespaces]]
+binding = "JOYMAP_KV"
+id = "COLOQUE_O_ID_DO_KV"

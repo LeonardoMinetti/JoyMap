@@ -11,3 +11,4 @@ data/base/
 # extração de lugares (dados de criadores) e arquivos do macOS
 saida/
 .DS_Store
+.wrangler/
