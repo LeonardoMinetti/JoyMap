@@ -12,3 +12,6 @@ data/base/
 saida/
 .DS_Store
 .wrangler/
+.env.*.local
+supabase/.temp/
+supabase/.branches/
