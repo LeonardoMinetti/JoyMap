@@ -51,6 +51,8 @@ npm test
 npm run dev   # http://localhost:4300
 ```
 
+Product specs (Portuguese): [backend](docs/backend_joymap.md), [frontend](docs/frontend_joymap.md), [stack decision](docs/DECISOES-STACK.md) and [backend roadmap](docs/ROADMAP-BACKEND.md).
+
 Product rules, business model, structure and deploy process (in Portuguese): [docs/PRODUCT.md](docs/PRODUCT.md).
 
 ---

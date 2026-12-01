@@ -2,6 +2,8 @@
 
 **JoyMap** é uma plataforma para quem indica lugares (criadores de conteúdo) transformarem essas indicações num **mapa público, com a sua identidade**, para usar na bio. Quem segue explora o mapa e salva lugares. Restaurantes veem quem os indica.
 
+> **Specs do produto alvo:** [backend](backend_joymap.md) · [frontend](frontend_joymap.md) · [decisão de stack (Supabase + Cloudflare)](DECISOES-STACK.md) · [roadmap do backend](ROADMAP-BACKEND.md). Este documento descreve o protótipo atual.
+
 - **Demonstração (sem servidor, dados fictícios):** https://joymap.com.br/
 - **Página de vendas para restaurantes:** https://joymap.com.br/para-restaurantes
 - Código: Vite + React (`web/`), servidor Hono + SQLite (`server/`), testes `node --test` (`tests/`).
