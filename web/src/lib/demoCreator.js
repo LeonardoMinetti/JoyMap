@@ -2,7 +2,7 @@
 // Um criador fictício já aprovado, com lugares fictícios. O que a pessoa muda fica só na aba do navegador
 // (sessionStorage): fechar a aba, ou tocar em "Recomeçar", volta ao início. Nada é enviado a lugar nenhum.
 import { sanitizeTheme, sanitizeSvg, accentProblem, freeTheme } from '../../../server/theme.js'
-import { extract, tiktokId } from '../../../server/extract.js'
+import { extract, tiktokId } from '../../../supabase/functions/_shared/extract.js'
 import { cleanGoogleUrl, cleanInstagramUrl } from '../../../server/placelinks.js'
 import { cleanStops } from '../../../server/stops.js'
 import { planView, TIERS, can, limitStats, roomFor } from '../../../server/plans.js'

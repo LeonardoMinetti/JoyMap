@@ -1,31 +1,6 @@
-// Regras puras da extração de lugares (sem rede): junção de repetidos, decisão de revisão e CSV.
-export const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
-
-const GENERIC = new Set(['bar', 'cafe', 'padaria', 'cozinha', 'confeitaria', 'restaurante', 'boteco', 'chocolates', 'e'])
-const key = (nome) => { const w = norm(nome).split(' '); const core = w.filter((x) => !GENERIC.has(x)); return (core.length ? core : w).join('') }
-// mesmo nome na mesma cidade é um lugar só; fica a menção que traz mais informação
-export function dedupe(list) {
-  const out = new Map()
-  const score = (p) => (p.rua ? 2 : 0) + (p.numero ? 1 : 0) + (p.bairro ? 1 : 0)
-  for (const p of list) {
-    const k = `${key(p.nome)}|${norm(p.cidade)}`
-    const old = out.get(k)
-    if (!old) out.set(k, p)
-    else if (score(p) > score(old)) out.set(k, { ...p, publi: p.publi || old.publi })
-    else old.publi = old.publi || p.publi
-  }
-  return [...out.values()]
-}
-
-// Só entra direto o que o próprio criador informou (rua na legenda) e o mapa localizou na cidade certa.
-// A "certeza" que a IA declara não é usada: nos testes ela veio alta também nos erros.
-export function decide(p) {
-  if (!p.rua) return { status: 'sem-endereco', motivo: 'nenhum endereço encontrado' }
-  if (p.lat == null) return { status: 'revisar', motivo: 'endereço não localizado no mapa' }
-  if (p.origem === 'legenda') return { status: 'ok', motivo: 'endereço da legenda' }
-  const bairro = p.bairroLegenda && norm(p.bairro) !== norm(p.bairroLegenda) ? `; a legenda fala em ${p.bairroLegenda} e a busca em ${p.bairro || '?'}` : ''
-  return { status: 'revisar', motivo: `endereço achado por busca${bairro}` }
-}
+// Parte pura movida para supabase/functions/_shared/match.js (norm, dedupe, decide). Aqui ficam só o CSV e a junção ao mapa do protótipo.
+import { norm } from '../../supabase/functions/_shared/match.js'
+export { norm, dedupe, decide } from '../../supabase/functions/_shared/match.js'
 
 export const COLS = ['aprovar', 'status', 'motivo', 'nome', 'categoria', 'rua', 'numero', 'bairro', 'cidade', 'lat', 'lon', 'publi', 'post', 'fonte']
 // célula que começa como fórmula é neutralizada: o texto vem de legendas e da web e vai abrir numa planilha

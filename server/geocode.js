@@ -1,6 +1,6 @@
 // Geocodificação via Nominatim (OSM, ODbL): 1 req/s, User-Agent genérico, cache em SQLite,
 // rejeita logradouro homônimo em outro município e nunca marca "exato" sem número. Portado da PoC.
-import { municipalityHint, strip } from './extract.js'
+import { municipalityHint, strip } from '../supabase/functions/_shared/extract.js'
 
 const UA = 'mapa-sp-mvp/0.1 (research prototype)'
 let last = 0

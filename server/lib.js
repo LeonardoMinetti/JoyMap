@@ -1,7 +1,7 @@
 import { planView, can, effectiveTier, trialActive } from './plans.js'
 import { getCookie } from 'hono/cookie'
 import { createHash } from 'node:crypto'
-import { normalizeAddress, strip } from './extract.js'
+import { normalizeAddress, strip } from '../supabase/functions/_shared/extract.js'
 import { sanitizeTheme, freeTheme } from './theme.js'
 import { safeUrl } from './placelinks.js'
 import { makeLimiter, clientIp } from './limits.js'

@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import { randomBytes } from 'node:crypto'
-import { extract, tiktokId, dateFromTiktokId } from '../extract.js'
+import { extract, tiktokId, dateFromTiktokId } from '../../supabase/functions/_shared/extract.js'
 import { enqueueGeocode, searchPlaces } from '../geocode.js'
 import { sanitizeTheme, sanitizeSvg, accentProblem } from '../theme.js'
 import { RESERVED, j, placeKey } from '../lib.js'

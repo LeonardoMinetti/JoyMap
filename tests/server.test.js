@@ -4,7 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { openDb } from '../server/db.js'
 import { createApp, sanitizeTheme, sanitizeSvg } from '../server/app.js'
-import { extract, normalizeAddress, tiktokId, dateFromTiktokId } from '../server/extract.js'
+import { extract, normalizeAddress, tiktokId, dateFromTiktokId } from '../supabase/functions/_shared/extract.js'
 import { pickResult, simplify } from '../server/geocode.js'
 
 test('extração: @ do lugar + endereço, hashtags não viram nome', () => {

@@ -10,7 +10,7 @@
 // Opções: --ator apify/instagram-post-scraper   --entrada '{"username":["{{usuario}}"],"resultsLimit":{{limite}}}'
 //         --app http://localhost:4300           --preco 2.30 (US$ por 1.000 resultados, conforme a listagem do ator)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
-import { extract } from '../server/extract.js'
+import { extract } from '../supabase/functions/_shared/extract.js'
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : (process.argv[i + 1]?.startsWith('--') || process.argv[i + 1] == null ? true : process.argv[i + 1]) }
 const usuario = String(arg('usuario', '')).replace(/^@/, '')

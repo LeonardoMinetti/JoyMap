@@ -2,7 +2,7 @@ import { getCookie, setCookie, deleteCookie } from 'hono/cookie'
 import { randomBytes } from 'node:crypto'
 import { sha, j, RESERVED, TERMS_VERSION } from '../lib.js'
 import { DEFAULT_THEME } from '../theme.js'
-import { humanize } from '../extract.js'
+import { humanize } from '../../supabase/functions/_shared/extract.js'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // volta só para páginas do próprio site: um mapa (/@criador...) ou a lista de salvos
