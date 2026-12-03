@@ -51,6 +51,8 @@ npm test
 npm run dev   # http://localhost:4300
 ```
 
+All keys live in one file, `.env` at the repo root (git-ignored). Copy it from `.env.example`, which lists every variable. The server and `npm run dev` load it with `--env-file-if-exists`. For Supabase: `supabase db push --password "$SUPABASE_DB_PASSWORD"` and `supabase secrets set --env-file .env`. `npm test` does not load it, so tests never touch real keys.
+
 Product specs (Portuguese): [backend](docs/backend_joymap.md), [frontend](docs/frontend_joymap.md), [stack decision](docs/DECISOES-STACK.md) and [backend roadmap](docs/ROADMAP-BACKEND.md).
 
 Product rules, business model, structure and deploy process (in Portuguese): [docs/PRODUCT.md](docs/PRODUCT.md).
